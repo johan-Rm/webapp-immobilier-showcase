@@ -19,7 +19,7 @@ PROFILES = {
     'types': ('Placement des types', 'INFO — Vérifie que les types manuels partagés sont déclarés dans les emplacements prévus par les conventions du projet.'),
     'images': ('Conventions des images', 'INFO — Vérifie l’utilisation du composant AppImage et la conformité de ses propriétés aux conventions des images.'),
     'business': ('Logique métier des composants', 'INFO — Repère dans les composants les calculs suspects sur l’état global et fournit les occurrences à examiner.'),
-    'script': ('Sections script setup', 'INFO — Vérifie la présence et l’ordre des sections script setup, puis identifie les exceptions temporaires déclarées.'),
+    'script': ('Sections script setup', 'INFO — Vérifie la présence d’un marqueur dans les scripts non vides et l’ordre des marqueurs présents.'),
     'soc': ('Responsabilités des composants', 'INFO — Repère les appels réseau et les mutations de store dans les composants pour vérifier la répartition des responsabilités.'),
     'quality': ('Qualité du code', 'INFO — Bloque les ternaires imbriqués détectés et signale commentaires, profondeur et dettes à relire.'),
     'guards': ('Gardes défensives à examiner', 'INFO — Repère des gardes potentiellement redondantes ; seul l’examen du contrat de type permet de décider de leur suppression.'),

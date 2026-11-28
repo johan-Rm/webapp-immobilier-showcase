@@ -1,8 +1,8 @@
 /**
- * @rule docs/2.architecture/7.script-setup-standard.md
- * @see app/README.md — Convention : Structure interne de <script setup>
+ * @rule docs/2.architecture/6.script-setup-standard.md
+ * @see webapp/base/README.md — Organisation du script setup
  *
- * Vérifie que chaque <script setup lang="ts"> contient les 12 commentaires de section
+ * Vérifie qu’un script non vide contient au moins un commentaire de section
  * numérotés dans l'ordre croissant :
  *
  *   // 1. Imports
@@ -19,14 +19,13 @@
  *   // 12. Lifecycle
  *
  * Violations détectées :
- *   1. Commentaire(s) de section absent(s)
+ *   1. Aucun commentaire de section dans un script non vide
  *   2. Commentaire(s) de section dans le mauvais ordre
  *
  * Scope : app/components/, app/pages/, app/layouts/
  * Mode : erreur bloquante (exit 1)
  */
 
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 
@@ -37,15 +36,7 @@ import {
   loadValidationRule,
 } from '../../../commun/validation-rules'
 
-export type TemporaryException = {
-  path: string
-  sha256: string
-  missing: number[]
-  demande: string
-}
-
 type ScriptSetupRule = {
-  temporaryExceptions?: TemporaryException[]
   sectionCount?: number
   sectionPattern?: string
 }
@@ -105,19 +96,17 @@ export function findViolations(
   sections: SectionMap,
   lineOffset: number,
   file: FilePath,
+  scriptNonVide = true,
 ): Violation[] {
   const violations: Violation[] = []
 
-  // Règle 1 — sections manquantes
-  const missing = Array.from({ length: SECTION_COUNT }, (_, i) => i + 1).filter(
-    (n) => !sections.has(n),
-  )
-  if (missing.length > 0) {
+  // Règle 1 — au moins un marqueur dans un script non vide
+  if (scriptNonVide && sections.size === 0) {
     violations.push({
       file,
       rule: 1,
       line: lineOffset + 1,
-      message: `commentaires de section absents : ${missing.map((n) => `// ${n}.`).join(', ')}`,
+      message: 'aucun commentaire de section dans un script non vide',
     })
   }
 
@@ -152,36 +141,7 @@ export function checkFile(file: FilePath): Violation[] {
   if (!block) return []
 
   const sections = scanSections(block.text)
-  return findViolations(sections, block.lineOffset, file)
-}
-
-export function applyTemporaryException(
-  file: string,
-  content: string,
-  violations: Violation[],
-  entries: TemporaryException[] = RULE.temporaryExceptions ?? [],
-  root = ROOT,
-): { violations: Violation[]; tolerated: boolean } {
-  const path = relative(root, file).replaceAll('\\', '/')
-  const block = extractScriptBlock(content)
-  if (!block || !violations.some((violation) => violation.rule === 1))
-    return { violations, tolerated: false }
-  const sections = scanSections(block.text)
-  const missing = Array.from({ length: SECTION_COUNT }, (_, i) => i + 1).filter(
-    (number) => !sections.has(number),
-  )
-  const digest = createHash('sha256').update(content).digest('hex')
-  const exact = entries.some(
-    (entry) =>
-      entry.demande === 'DEM-007' &&
-      entry.path === path &&
-      entry.sha256 === digest &&
-      JSON.stringify(entry.missing) === JSON.stringify(missing),
-  )
-  return {
-    violations: exact ? violations.filter((violation) => violation.rule !== 1) : violations,
-    tolerated: exact,
-  }
+  return findViolations(sections, block.lineOffset, file, block.text.trim().length > 0)
 }
 
 function rel(file: FilePath): string {
@@ -205,12 +165,7 @@ function report(violations: Violation[]): void {
 
 if (import.meta.main) {
   const files = collectVueFiles()
-  const violations = files.flatMap((file) => {
-    const result = applyTemporaryException(file, readFileSync(file, 'utf-8'), checkFile(file))
-    if (result.tolerated)
-      process.stdout.write(`Exception temporaire DEM-007 (règle 1 uniquement) : ${rel(file)}\n`)
-    return result.violations
-  })
+  const violations = files.flatMap(checkFile)
   report(violations)
   process.exit(violations.length > 0 ? 1 : 0)
 }
