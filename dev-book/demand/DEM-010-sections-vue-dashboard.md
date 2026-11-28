@@ -4,7 +4,7 @@
 - Référence : [dev-book](../README.md).
 - Session de création : 01a1d56d-446b-7931-bf53-7687a7d10912
 - Date : 2026-11-13
-- État : découpée ; implémentation et vérification humaines en attente.
+- État : vérification globale validée ; livraison en attente.
 - Identifiant réservé : DEM-010 ; aucun conflit trouvé dans les références Git locales,
   demandes et brouillons du principal et des worktrees le 2026-11-14 ; aucun fetch.
 - Cadrage initial : brouillon dans le principal, hors des missions de couche.
@@ -244,3 +244,11 @@ corrections de Vue et l’actualisation de TEST.md seront ajoutées seulement si
   "sans_correction": ""
 }
 ```
+
+## Verdict global du 28 novembre 2026
+
+L’humain valide DEM-010 complète, incluant [OPS-111](../tasks/OPS-111-aligner-sections-script-setup.md),
+sur le contenu du commit `bc072395a548bb36dd15ed8fc1633c8361df4a3d` et ses deux
+commits de tâche et correctif `51867b2b5278c0b33e7bea8414ce05f2de283461` et
+`bc072395a548bb36dd15ed8fc1633c8361df4a3d`. Les tests et leurs limites sont tracés
+dans la carte. La livraison reste une étape distincte.

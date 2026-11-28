@@ -3,11 +3,13 @@
 - Demande : DEM-010
 - Type : consolidation
 - Session de création : 01a21cff-20e5-7403-aba2-ff58f164e5e7
-- Couche : devops ; branche : `demands/DEM-010-sections-script-setup-dashboard`
+- Couche : devops
+- Branche : `demands/DEM-010-sections-script-setup-dashboard`
 - Worktree : `worktree/DEM-010-sections-script-setup-dashboard`
-- État : préparée ; implémentation et verdict humain en attente
-- Base : `53ef9d662fa0bce1a9b7a604721b3956036678a0` ; dépendance de réalisation : aucune.
-- Chemins prévisionnels : `webapp/base/README.md`, `webapp/dashboard/README.md`, `docs/2.architecture/6.script-setup-standard.md`, `codebase-integrity/conventions.json`, `codebase-integrity/domaines/qualite-code/regles.yaml`, `codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts`, `codebase-integrity/domaines/qualite-code/tests/verify-script-setup-standard.test.ts`, `codebase-integrity/commun/check_presentation.py`, `codebase-integrity/commun/run_check_output.py`, demande et carte. Les Vue couverts ne sont corrigés que si strictement nécessaire ; actualiser `TEST.md` si les tests CI/CD changent.
+- État : validée globalement ; livraison en attente
+- Base : `53ef9d662fa0bce1a9b7a604721b3956036678a0`
+- Dépendances : aucune dépendance de réalisation.
+- Périmètre autorisé : `webapp/base/README.md`, `webapp/dashboard/README.md`, `docs/2.architecture/6.script-setup-standard.md`, `codebase-integrity/conventions.json`, `codebase-integrity/domaines/qualite-code/regles.yaml`, `codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts`, `codebase-integrity/domaines/qualite-code/tests/verify-script-setup-standard.test.ts`, `codebase-integrity/commun/check_presentation.py`, `codebase-integrity/commun/run_check_output.py`, demande et carte. Les Vue couverts ne sont corrigés que si strictement nécessaire ; actualiser `TEST.md` si les tests CI/CD changent.
 
 ## Résultat et critères
 
@@ -47,6 +49,20 @@ l’arbre de travail testé, pas le seul SHA de base.
 
 ## Verdict humain
 
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-010 complète, carte OPS-111 et ses commits 51867b2b5278c0b33e7bea8414ce05f2de283461 et bc072395a548bb36dd15ed8fc1633c8361df4a3d, vérifiés le 28 novembre 2026.",
+  "contenu": {
+    "type": "git",
+    "valeur": "bc072395a548bb36dd15ed8fc1633c8361df4a3d"
+  }
+}
+```
+
+Verdict global formulé dans le chat : « validé ». Le contrôle lexical ne prouve
+pas la pertinence des libellés ni le classement du code.
+
 Le 28 novembre 2026, l’humain répond « validé » au changement présenté pour OPS-111.
 Empreinte SHA-256 du diff des fichiers suivis présenté :
 `3ec14a520793d075a484ebb614c24902414be327ca62c5523fc1320122f8a1bc`.
@@ -75,3 +91,12 @@ Le 28 novembre 2026, l’humain répond « validé » au correctif présenté.
 Empreinte SHA-256 du diff présenté :
 `0909807e259297d22c8f1c8dec2f7018504da4b7edb0d1c5741c8528bd7dd63e`.
 La vérification finale de la demande reste distincte.
+
+## Vérification globale au commit examiné
+
+Le 28 novembre 2026, l’humain a exécuté `make checks-rebuild`,
+`make conventions-tests-script-setup` et `make internal-tests-verifiers` sur
+`bc072395a548bb36dd15ed8fc1633c8361df4a3d` : code 0 pour les trois commandes ;
+203 tests Python, 102 Vitest et 37 Bun réussis. Rapports :
+`webapp/.tmp/quality/console/conventions-tests-script-setup-xcl2xwl0/output.log` et
+`webapp/.tmp/quality/console/internal-tests-verifiers-5syzxuk2/output.log`.
