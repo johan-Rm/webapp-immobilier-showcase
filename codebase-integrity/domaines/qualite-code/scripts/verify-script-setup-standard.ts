@@ -50,8 +50,8 @@ const SECTION_COUNT = RULE.sectionCount ?? 12
 const SECTION_PATTERN = new RegExp(RULE.sectionPattern ?? '^\\s*\\/\\/\\s*(\\d+)\\.\\s')
 
 export type FilePath = string
-// section number (1-12) → numéro de ligne dans le bloc script (1-based)
-export type SectionMap = Map<number, number>
+// Numéro et ligne de chaque marqueur, dans l’ordre d’apparition.
+export type Section = { num: number; line: number }
 export type Violation = {
   file: FilePath
   line: number
@@ -76,16 +76,16 @@ export function extractScriptBlock(content: string): { text: string; lineOffset:
   return { text: match[1], lineOffset }
 }
 
-export function scanSections(script: string): SectionMap {
-  const sections: SectionMap = new Map()
+export function scanSections(script: string): Section[] {
+  const sections: Section[] = []
   const lines = script.split('\n')
 
   for (let i = 0; i < lines.length; i++) {
     const match = lines[i]!.match(SECTION_PATTERN)
     if (!match) continue
     const num = parseInt(match[1]!, 10)
-    if (num >= 1 && num <= SECTION_COUNT && !sections.has(num)) {
-      sections.set(num, i + 1)
+    if (num >= 1 && num <= SECTION_COUNT) {
+      sections.push({ num, line: i + 1 })
     }
   }
 
@@ -93,7 +93,7 @@ export function scanSections(script: string): SectionMap {
 }
 
 export function findViolations(
-  sections: SectionMap,
+  sections: Section[],
   lineOffset: number,
   file: FilePath,
   scriptNonVide = true,
@@ -101,7 +101,7 @@ export function findViolations(
   const violations: Violation[] = []
 
   // Règle 1 — au moins un marqueur dans un script non vide
-  if (scriptNonVide && sections.size === 0) {
+  if (scriptNonVide && sections.length === 0) {
     violations.push({
       file,
       rule: 1,
@@ -111,9 +111,8 @@ export function findViolations(
   }
 
   // Règle 2 — sections dans le mauvais ordre (parcourir par ordre d'apparition dans le fichier)
-  const byLine = [...sections.entries()].sort((a, b) => a[1] - b[1])
   let lastNum = 0
-  for (const [num, scriptLine] of byLine) {
+  for (const { num, line: scriptLine } of sections) {
     if (num < lastNum) {
       violations.push({
         file,

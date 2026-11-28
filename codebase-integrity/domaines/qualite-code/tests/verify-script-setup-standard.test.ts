@@ -66,84 +66,31 @@ describe('extractScriptBlock', () => {
 
 // --- scanSections ---
 
-describe('scanSections', () => {
-  test('détecte les 12 sections présentes', () => {
-    const sections = scanSections(ALL_SECTIONS)
-    expect(sections.size).toBe(12)
-    for (let n = 1; n <= 12; n++) expect(sections.has(n)).toBe(true)
+describe('scanSections et findViolations', () => {
+  test('accepte les sections facultatives en ordre, y compris répétées', () => {
+    const sections = scanSections('// 1. Imports\n// 1. Imports\n// 5. Etat')
+    expect(sections).toEqual([{ num: 1, line: 1 }, { num: 1, line: 2 }, { num: 5, line: 3 }])
+    expect(findViolations(sections, 0, 'f.vue')).toEqual([])
   })
 
-  test('retourne une map vide si aucun commentaire de section', () => {
-    expect(scanSections('const x = 1\nconst y = 2')).toEqual(new Map())
-  })
-
-  test('ignore les nombres hors plage 1-12', () => {
-    const sections = scanSections('// 0. Before\n// 13. After\n// 1. Imports')
-    expect(sections.has(0)).toBe(false)
-    expect(sections.has(13)).toBe(false)
-    expect(sections.has(1)).toBe(true)
-  })
-
-  test('conserve la première occurrence en cas de doublon', () => {
-    const sections = scanSections('// 1. Imports\nconst a = 1\n// 1. Imports again')
-    expect(sections.get(1)).toBe(1)
-  })
-
-  test('accepte les espaces avant le commentaire', () => {
-    const sections = scanSections('  // 5. Etat local')
-    expect(sections.has(5)).toBe(true)
-  })
-
-  test('enregistre le numéro de ligne correct (1-based)', () => {
-    const sections = scanSections('\n// 1. Imports\n// 2. Types')
-    expect(sections.get(1)).toBe(2)
-    expect(sections.get(2)).toBe(3)
-  })
-})
-
-// --- findViolations ---
-
-describe('findViolations', () => {
-  test("aucune violation si les 12 sections sont présentes dans l'ordre", () => {
-    const sections = scanSections(ALL_SECTIONS)
-    expect(findViolations(sections, 0, 'f.vue')).toHaveLength(0)
-  })
-
-  test('accepte des sections facultatives dans leur ordre', () => {
-    expect(findViolations(new Map([[1, 1], [5, 3]]), 0, 'f.vue')).toEqual([])
-  })
-
-  test('refuse un script non vide sans marqueur', () => {
-    expect(findViolations(new Map(), 10, 'f.vue')).toEqual([
-      { file: 'f.vue', rule: 1, line: 11, message: 'aucun commentaire de section dans un script non vide' },
+  test('refuse un marqueur répété après un numéro supérieur', () => {
+    const sections = scanSections('// 1. Imports\n// 2. Types\n// 1. Imports')
+    expect(findViolations(sections, 10, 'f.vue')).toEqual([
+      { file: 'f.vue', rule: 2, line: 13, message: "// 1. apparaît après // 2. — les sections doivent être dans l'ordre croissant" },
     ])
   })
 
-  test('accepte un script vide sans marqueur', () => {
-    expect(findViolations(new Map(), 0, 'f.vue', false)).toEqual([])
+  test('accepte un marqueur indenté et conserve sa ligne', () => {
+    expect(scanSections('\n  // 5. Etat')).toEqual([{ num: 5, line: 2 }])
   })
 
-  test('règle 2 — violation si une section apparaît avant une section de numéro inférieur', () => {
-    // sections 1-12 présentes mais 5 apparaît après 6
-    const sections = new Map<number, number>([
-      [1, 1],
-      [2, 2],
-      [3, 3],
-      [4, 4],
-      [6, 5],
-      [5, 6],
-      [7, 7],
-      [8, 8],
-      [9, 9],
-      [10, 10],
-      [11, 11],
-      [12, 12],
-    ])
-    const v = findViolations(sections, 0, 'f.vue')
-    expect(v.some((x) => x.rule === 2)).toBe(true)
-    const orderViolation = v.find((x) => x.rule === 2)!
-    expect(orderViolation.message).toContain('// 5.')
-    expect(orderViolation.message).toContain('// 6.')
+  test('ignore les nombres hors plage', () => {
+    expect(scanSections('// 0. Avant\n// 13. Après\n// 1. Imports')).toEqual([{ num: 1, line: 3 }])
+  })
+
+  test('refuse un script non vide sans marqueur et accepte un script vide', () => {
+    expect(findViolations([], 10, 'f.vue')[0]).toMatchObject({ rule: 1, line: 11 })
+    expect(findViolations([], 0, 'f.vue', false)).toEqual([])
   })
 })
 

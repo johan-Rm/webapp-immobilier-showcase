@@ -221,7 +221,8 @@ corrections de Vue et l’actualisation de TEST.md seront ajoutées seulement si
         "codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts",
         "codebase-integrity/domaines/qualite-code/tests/verify-script-setup-standard.test.ts",
         "codebase-integrity/commun/check_presentation.py",
-        "codebase-integrity/commun/run_check_output.py"
+        "codebase-integrity/commun/run_check_output.py",
+        "webapp/scripts/quality/run.ts"
       ],
       "convention": "webapp/base/README.md#organisation-du-script-setup",
       "controles": [

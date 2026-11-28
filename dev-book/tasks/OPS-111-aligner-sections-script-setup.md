@@ -54,3 +54,24 @@ Empreintes des documents présentés : demande
 `8c307e7c3d6c2cdbccdc25e315169449f522cdced98e99e90ff2418a9a940120`,
 carte `65e76ed66b33d7cf263f614ad2caac9e48619af08f244a4d088670cb946ee38e`.
 La vérification finale de la demande reste distincte.
+
+## Correctif préparé après vérification
+
+La vérification a révélé qu’une répétition décroissante, par exemple 1, 2, 1,
+était ignorée : seule la première occurrence était enregistrée. Le correctif
+contrôle chaque occurrence dans son ordre, sans interdire les répétitions en
+ordre ; des tests couvrent les deux cas. Le message périmé du lanceur est aligné.
+Le registre et TEST.md décrivent cette couverture.
+
+Inventaire lexical indépendant sur les 142 fichiers Git sélectionnés : aucun écart
+de présence ou d’ordre ; ce constat ne remplace pas l’exécution du contrôle réel.
+Le 28 novembre 2026, l’humain a reconstruit l’image puis exécuté sur la base
+`51867b2b5278c0b33e7bea8414ce05f2de283461`, avec le correctif non commité :
+`make conventions-tests-script-setup` réussi sans exception et
+`make internal-tests-verifiers` réussi (203 Python, 102 Vitest, 37 Bun). Journaux :
+`webapp/.tmp/quality/console/conventions-tests-script-setup-ipfhmnqe/output.log`
+et `webapp/.tmp/quality/console/internal-tests-verifiers-9_86jcr5/output.log`.
+Le 28 novembre 2026, l’humain répond « validé » au correctif présenté.
+Empreinte SHA-256 du diff présenté :
+`0909807e259297d22c8f1c8dec2f7018504da4b7edb0d1c5741c8528bd7dd63e`.
+La vérification finale de la demande reste distincte.

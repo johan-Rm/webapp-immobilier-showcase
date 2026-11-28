@@ -66,7 +66,7 @@
           "etat": "implémenté",
           "mode": "automatique",
           "fichier": "codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts",
-          "limite": "Périmètre frontend incluant Dashboard et cibles inactives. Vérification lexicale des numéros présents et de leur ordre ; les libellés, doublons et le classement du code exigent une revue humaine."
+          "limite": "Périmètre frontend incluant Dashboard et cibles inactives. Vérification lexicale des numéros présents et de leur ordre ; les libellés et le classement du code exigent une revue humaine ; les répétitions sont contrôlées pour leur ordre."
         }
       ]
     },

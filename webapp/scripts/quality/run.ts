@@ -250,7 +250,7 @@ const explanations: Record<Family, string> = {
   'business-logic':
     'Recherche la logique métier interdite dans les composants selon les conventions documentées.',
   'script-setup':
-    'Vérifie les sections documentées du script setup et leurs exceptions explicites.',
+    'Vérifie les marqueurs présents et leur ordre dans les scripts couverts.',
   responsibilities: 'Vérifie la séparation des responsabilités entre pages et composants.',
   'code-quality': 'Vérifie les conventions de code propres au projet sur les sources frontend.',
   solid: 'Vérifie les seuils documentés de responsabilités des composables, composants et types.',
