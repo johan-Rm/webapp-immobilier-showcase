@@ -3,7 +3,7 @@
 - Demande : DEM-030
 - Type : consolidation
 - Session de création : 01a22261-ff6c-7923-bbca-50d0dac5f777
-- Couche : devops ; convention applicative Web incluse explicitement
+- Couche : devops
 - Branche : `demands/DEM-030-seuil-composables`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-030-seuil-composables`
 - État : prête
@@ -39,6 +39,8 @@ Attention : `make -n internal-tests-demand-management` a lancé le présentateur
 Le 29 novembre 2026, l’humain répond « validé » au changement présenté pour OPS-112. Le diff des fichiers suivis présenté a pour empreinte SHA-256 `f2f24f9cc10ac1e47cb2251f45edf581e6a73a22630572a48a02186274ff23c6` ; la demande et la carte présentées ont respectivement pour empreintes `e34a2635271833c05c0e2e0e17f02d0eef682847ab9f4a4b82a827f9f20a46f6` et `59cc24b58c58365c430b3307ac41bf612b084e080cd300434c1543cc2e657b29`. Ce verdict concerne la tâche ; la vérification de la demande complète reste distincte.
 
 Le 29 novembre 2026, l’humain valide DEM-030 complète et OPS-112 sur le commit ci-dessous, avec les limites présentées : simulation `make -n` susceptible d'afficher un bilan trompeur et absence de contrôle général des commandes publiques Make.
+
+Après l’échec du contrôle Dev-book, l’humain valide la correction documentaire de la métadonnée de couche : valeur `devops` seule. Le contrôle ciblé a réussi sur cette correction non commitée.
 
 ```verdict-json
 {
