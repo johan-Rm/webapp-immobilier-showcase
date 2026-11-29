@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
 import { isFrontendFile } from '../../../commun/validation-rules'
-
 import {
   checkFile,
   extractScriptBlock,
@@ -69,14 +68,23 @@ describe('extractScriptBlock', () => {
 describe('scanSections et findViolations', () => {
   test('accepte les sections facultatives en ordre, y compris répétées', () => {
     const sections = scanSections('// 1. Imports\n// 1. Imports\n// 5. Etat')
-    expect(sections).toEqual([{ num: 1, line: 1 }, { num: 1, line: 2 }, { num: 5, line: 3 }])
+    expect(sections).toEqual([
+      { num: 1, line: 1 },
+      { num: 1, line: 2 },
+      { num: 5, line: 3 },
+    ])
     expect(findViolations(sections, 0, 'f.vue')).toEqual([])
   })
 
   test('refuse un marqueur répété après un numéro supérieur', () => {
     const sections = scanSections('// 1. Imports\n// 2. Types\n// 1. Imports')
     expect(findViolations(sections, 10, 'f.vue')).toEqual([
-      { file: 'f.vue', rule: 2, line: 13, message: "// 1. apparaît après // 2. — les sections doivent être dans l'ordre croissant" },
+      {
+        file: 'f.vue',
+        rule: 2,
+        line: 13,
+        message: "// 1. apparaît après // 2. — les sections doivent être dans l'ordre croissant",
+      },
     ])
   })
 
@@ -144,7 +152,10 @@ describe('checkFile', () => {
   })
 
   test('accepte un sous-ensemble de sections en ordre', () => {
-    const file = write('components/Partiel.vue', '<script setup lang="ts">\n// 4. Composables\nconst x = 1\n</script>')
+    const file = write(
+      'components/Partiel.vue',
+      '<script setup lang="ts">\n// 4. Composables\nconst x = 1\n</script>',
+    )
     expect(checkFile(file)).toEqual([])
   })
 
@@ -166,8 +177,13 @@ describe('périmètre frontend indépendamment de la cible active', () => {
       'dashboard/app/pages/index.vue',
       'sites/client-2/app/components/Probe.vue',
       'base/real-estate/layouts/Probe.vue',
-    ]) expect(isFrontendFile(`${root}/${path}`, sections, root)).toBe(true)
-    for (const path of ['dashboard/app/app.vue', 'sites/client-2/app/error.vue', 'dashboard/app/composables/Probe.vue'])
+    ])
+      expect(isFrontendFile(`${root}/${path}`, sections, root)).toBe(true)
+    for (const path of [
+      'dashboard/app/app.vue',
+      'sites/client-2/app/error.vue',
+      'dashboard/app/composables/Probe.vue',
+    ])
       expect(isFrontendFile(`${root}/${path}`, sections, root)).toBe(false)
   })
 })

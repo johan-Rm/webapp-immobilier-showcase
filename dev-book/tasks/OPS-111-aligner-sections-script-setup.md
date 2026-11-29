@@ -100,3 +100,17 @@ Le 28 novembre 2026, l’humain a exécuté `make checks-rebuild`,
 203 tests Python, 102 Vitest et 37 Bun réussis. Rapports :
 `webapp/.tmp/quality/console/conventions-tests-script-setup-xcl2xwl0/output.log` et
 `webapp/.tmp/quality/console/internal-tests-verifiers-5syzxuk2/output.log`.
+
+## Correction de mise en forme après ouverture de la PR
+
+Les trois jobs quality de la PR #27 ont signalé le même écart Prettier dans
+le lanceur. Après cette correction, le lint local a révélé six écarts de forme
+dans les tests du vérificateur ; ils ont été corrigés sans changer les assertions.
+L’humain a reconstruit l’image puis exécuté `make third-party-tests-lint
+GD_TARGET=showcase-immobilier` avec succès dans ce worktree. Rapport :
+`webapp/.tmp/quality/console/third-party-tests-lint-5gjb3yzf/output.log`.
+
+Le 29 novembre 2026, l’humain a répondu « validé » sur le correctif de mise en
+forme présenté, d’empreinte SHA-256
+`7e423bdbad4b09871925ea1ee880b6b8d339b92521ad6e97c8009739227c92df`.
+Les contrôles CI de la PR restent à vérifier sur le nouveau commit publié.
