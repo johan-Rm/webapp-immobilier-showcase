@@ -46,10 +46,10 @@ Le composable **orchestre les données et leur réactivité**. Les règles, calc
 
 ### Taille de l’API
 
-Un composable expose au maximum **8 propriétés dans son objet de retour**, données et fonctions comprises.
+Au-delà de **8 propriétés dans son objet de retour**, données et fonctions comprises, examiner la cohésion des responsabilités, la lisibilité de l’API et les usages réels.
 
-- Séparer les responsabilités lorsque cette limite est dépassée.
-- Ne pas regrouper artificiellement les propriétés dans des objets imbriqués pour contourner la limite.
+- Séparer les responsabilités lorsque cet examen le justifie.
+- Ne pas regrouper artificiellement les propriétés dans des objets imbriqués pour réduire le nombre exposé.
 
 ### État local et partagé
 

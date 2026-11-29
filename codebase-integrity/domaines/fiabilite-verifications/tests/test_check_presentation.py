@@ -76,6 +76,18 @@ class PresentationTest(unittest.TestCase):
         self.assertNotEqual(presentation.paint('x', 'brand', True), presentation.paint('x', 'green', True))
         self.assertEqual(presentation.paint('marque', 'brand', False), 'marque')
 
+    def test_demand_management_make_command_selects_the_three_suites(self):
+        root = Path(__file__).resolve().parents[4]
+        result = subprocess.run(
+            ['make', '-n', '_output-internal-tests-demand-management'],
+            cwd=root, text=True, capture_output=True, check=True,
+        )
+        for name in ('worktree', 'delivery', 'environment'):
+            self.assertIn(f'test_demand_{name}.py', result.stdout)
+        self.assertEqual(result.stdout.count('python3 -B -m unittest discover'), 3)
+        self.assertIn('internal-tests-demand-management', presentation.META)
+        self.assertIn('internal-tests-demand-management', presentation.DESCRIPTIONS)
+
     def test_verbose_is_opt_in_and_keeps_full_report_and_failure(self):
         for flag in (None, '0', '1'):
             with self.subTest(flag=flag), tempfile.TemporaryDirectory() as directory:

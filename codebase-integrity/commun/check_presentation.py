@@ -50,6 +50,7 @@ META = {
     'conventions-tests-docs': ('Documentation', 'Conventions', 'Registre, demandes et README', 'Python', 'Bloquant'),
     'conventions-tests-devbook': ('Traces', 'Conventions', 'Métadonnées et verdicts des cartes', 'Python', 'Bloquant'),
     'internal-tests-verifiers': ('Vérificateurs', 'Fiabilité des outils', 'Fonctionnement des vérificateurs', 'Python / Vitest / Bun', 'Bloquant'),
+    'internal-tests-demand-management': ('Demandes', 'Tests internes', 'Gestion des demandes', 'Python unittest', 'Bloquant'),
     'checks-prepare': ('Préparation', 'Environnement', 'Réutiliser ou construire l’image', 'Docker Compose', 'Prérequis'),
     'checks-rebuild': ('Préparation', 'Environnement', 'Construire explicitement l’image', 'Docker Compose', 'Prérequis'),
 }
@@ -125,6 +126,9 @@ DESCRIPTIONS = {
     ),
     'internal-tests-verifiers': (
         'Exécute les tests Python, Vitest et Bun de nos vérificateurs sur des exemples conformes, des violations et des exceptions pour contrôler leurs diagnostics et leurs codes de sortie.'
+    ),
+    'internal-tests-demand-management': (
+        'Vérifie la création des worktrees, la gestion des environnements et la livraison des demandes dans des dépôts temporaires avec Docker simulé.'
     ),
     'checks-prepare': (
         'Vérifie la présence de l’image Docker des contrôles et la construit lorsqu’elle est absente pour préparer les prochaines commandes.'

@@ -199,9 +199,9 @@
         {
           "id": "app-composable-many-returns",
           "etat": "implémenté",
-          "mode": "automatique",
+          "mode": "revue humaine",
           "fichier": "codebase-integrity/domaines/qualite-code/scripts/verify-solid.ts",
-          "limite": "AST des fonctions use* de premier niveau : propriétés et spreads statiques, retours par branches ; dépassement certain bloquant, retour dynamique en avertissement. La pertinence du découpage reste humaine."
+          "limite": "AST des fonctions use* de premier niveau : propriétés et spreads statiques, retours par branches ; dépassement et retour dynamique en avertissement. La pertinence du découpage reste humaine."
         }
       ]
     },

@@ -56,6 +56,7 @@ help:
 	@printf "  %-32s %s\n" "internal-tests-coverage" "Couverture Node ; résultat informatif"
 	@printf "  %-32s %s\n" "internal-tests-mutation-extended" "Mutation étendue inactive"
 	@printf "  %-32s %s\n" "internal-tests-verifiers" "Tests Python, Vitest et Bun des outils"
+	@printf "  %-32s %s\n" "internal-tests-demand-management" "Gestion et clôture des demandes"
 	@printf "\nContrôles runtime ; serveur requis\n"
 	@printf "  %-32s %s\n" "runtime-tests-browser" "Parcours et accessibilité"
 	@printf "  %-32s %s\n" "runtime-tests-load" "Charge k6"
