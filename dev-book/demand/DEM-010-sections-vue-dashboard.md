@@ -1,4 +1,4 @@
-# Consolider la convention des sections script setup du dashboard
+# DEM-010 — Consolider la convention des sections script setup du dashboard
 
 - Type : consolidation
 - Référence : [dev-book](../README.md).
