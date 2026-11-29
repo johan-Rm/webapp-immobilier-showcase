@@ -24,6 +24,7 @@ Les fichiers Vue présentent leurs blocs dans l’ordre **template, script setup
 
 Le script setup suit un **ordre de sections explicite**, afin de distinguer préparation des données et rendu.
 
+- Les sections inutiles sont facultatives ; un script non vide comporte au moins un marqueur numéroté et les marqueurs présents suivent cet ordre.
 - Imports ; types et constantes ; props et emits ; composables et stores ; état local ; entrées de données.
 - Fonctions pures ; valeurs calculées prêtes pour l’interface ; gestionnaires d’événements ; observateurs ; métadonnées de page ; cycle de vie.
 - Le template consomme des valeurs préparées et ne porte pas de logique métier.

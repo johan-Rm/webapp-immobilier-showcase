@@ -66,7 +66,7 @@
           "etat": "implémenté",
           "mode": "automatique",
           "fichier": "codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts",
-          "limite": "Périmètre frontend incluant Dashboard. Exception temporaire DEM-007 bornée aux sections manquantes de 18 contenus exacts (règles YAML), rapportée à chaque usage ; ordre et autres règles actifs. Divergence sur les blocs inutiles encore à arbitrer."
+          "limite": "Périmètre frontend incluant Dashboard et cibles inactives. Vérification lexicale des numéros présents et de leur ordre ; les libellés et le classement du code exigent une revue humaine ; les répétitions sont contrôlées pour leur ordre."
         }
       ]
     },

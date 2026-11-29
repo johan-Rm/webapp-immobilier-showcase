@@ -1,12 +1,11 @@
-import { createHash } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
+import { isFrontendFile } from '../../../commun/validation-rules'
 import {
-  applyTemporaryException,
   checkFile,
   extractScriptBlock,
   findViolations,
@@ -66,99 +65,40 @@ describe('extractScriptBlock', () => {
 
 // --- scanSections ---
 
-describe('scanSections', () => {
-  test('détecte les 12 sections présentes', () => {
-    const sections = scanSections(ALL_SECTIONS)
-    expect(sections.size).toBe(12)
-    for (let n = 1; n <= 12; n++) expect(sections.has(n)).toBe(true)
-  })
-
-  test('retourne une map vide si aucun commentaire de section', () => {
-    expect(scanSections('const x = 1\nconst y = 2')).toEqual(new Map())
-  })
-
-  test('ignore les nombres hors plage 1-12', () => {
-    const sections = scanSections('// 0. Before\n// 13. After\n// 1. Imports')
-    expect(sections.has(0)).toBe(false)
-    expect(sections.has(13)).toBe(false)
-    expect(sections.has(1)).toBe(true)
-  })
-
-  test('conserve la première occurrence en cas de doublon', () => {
-    const sections = scanSections('// 1. Imports\nconst a = 1\n// 1. Imports again')
-    expect(sections.get(1)).toBe(1)
-  })
-
-  test('accepte les espaces avant le commentaire', () => {
-    const sections = scanSections('  // 5. Etat local')
-    expect(sections.has(5)).toBe(true)
-  })
-
-  test('enregistre le numéro de ligne correct (1-based)', () => {
-    const sections = scanSections('\n// 1. Imports\n// 2. Types')
-    expect(sections.get(1)).toBe(2)
-    expect(sections.get(2)).toBe(3)
-  })
-})
-
-// --- findViolations ---
-
-describe('findViolations', () => {
-  test("aucune violation si les 12 sections sont présentes dans l'ordre", () => {
-    const sections = scanSections(ALL_SECTIONS)
-    expect(findViolations(sections, 0, 'f.vue')).toHaveLength(0)
-  })
-
-  test('règle 1 — violation si des sections sont absentes', () => {
-    const sections = new Map([
-      [1, 1],
-      [2, 2],
-    ]) // sections 3-12 manquantes
-    const v = findViolations(sections, 0, 'f.vue')
-    expect(v).toHaveLength(1)
-    expect(v[0]!.rule).toBe(1)
-    expect(v[0]!.message).toContain('// 3.')
-    expect(v[0]!.message).toContain('// 12.')
-  })
-
-  test('règle 1 — liste toutes les sections manquantes dans le message', () => {
-    const sections = new Map([
-      [1, 1],
-      [3, 3],
-      [5, 5],
+describe('scanSections et findViolations', () => {
+  test('accepte les sections facultatives en ordre, y compris répétées', () => {
+    const sections = scanSections('// 1. Imports\n// 1. Imports\n// 5. Etat')
+    expect(sections).toEqual([
+      { num: 1, line: 1 },
+      { num: 1, line: 2 },
+      { num: 5, line: 3 },
     ])
-    const v = findViolations(sections, 0, 'f.vue').filter((x) => x.rule === 1)
-    expect(v[0]!.message).toContain('// 2.')
-    expect(v[0]!.message).toContain('// 4.')
+    expect(findViolations(sections, 0, 'f.vue')).toEqual([])
   })
 
-  test('règle 2 — violation si une section apparaît avant une section de numéro inférieur', () => {
-    // sections 1-12 présentes mais 5 apparaît après 6
-    const sections = new Map<number, number>([
-      [1, 1],
-      [2, 2],
-      [3, 3],
-      [4, 4],
-      [6, 5],
-      [5, 6],
-      [7, 7],
-      [8, 8],
-      [9, 9],
-      [10, 10],
-      [11, 11],
-      [12, 12],
+  test('refuse un marqueur répété après un numéro supérieur', () => {
+    const sections = scanSections('// 1. Imports\n// 2. Types\n// 1. Imports')
+    expect(findViolations(sections, 10, 'f.vue')).toEqual([
+      {
+        file: 'f.vue',
+        rule: 2,
+        line: 13,
+        message: "// 1. apparaît après // 2. — les sections doivent être dans l'ordre croissant",
+      },
     ])
-    const v = findViolations(sections, 0, 'f.vue')
-    expect(v.some((x) => x.rule === 2)).toBe(true)
-    const orderViolation = v.find((x) => x.rule === 2)!
-    expect(orderViolation.message).toContain('// 5.')
-    expect(orderViolation.message).toContain('// 6.')
   })
 
-  test('lineOffset est ajouté au numéro de ligne absolu', () => {
-    const sections = new Map([[1, 3]]) // section 1 à la ligne 3 du script
-    const v = findViolations(sections, 10, 'f.vue').filter((x) => x.rule === 1)
-    expect(v[0]!.line).toBe(11) // lineOffset(10) + 1 (début du bloc)
+  test('accepte un marqueur indenté et conserve sa ligne', () => {
+    expect(scanSections('\n  // 5. Etat')).toEqual([{ num: 5, line: 2 }])
+  })
+
+  test('ignore les nombres hors plage', () => {
+    expect(scanSections('// 0. Avant\n// 13. Après\n// 1. Imports')).toEqual([{ num: 1, line: 3 }])
+  })
+
+  test('refuse un script non vide sans marqueur et accepte un script vide', () => {
+    expect(findViolations([], 10, 'f.vue')[0]).toMatchObject({ rule: 1, line: 11 })
+    expect(findViolations([], 0, 'f.vue', false)).toEqual([])
   })
 })
 
@@ -206,6 +146,19 @@ describe('checkFile', () => {
     expect(v.some((x) => x.rule === 2)).toBe(true)
   })
 
+  test('accepte un script vide', () => {
+    const file = write('components/Vide.vue', '<script setup lang="ts">  \n </script>')
+    expect(checkFile(file)).toEqual([])
+  })
+
+  test('accepte un sous-ensemble de sections en ordre', () => {
+    const file = write(
+      'components/Partiel.vue',
+      '<script setup lang="ts">\n// 4. Composables\nconst x = 1\n</script>',
+    )
+    expect(checkFile(file)).toEqual([])
+  })
+
   test("retourne [] si le fichier n'a pas de bloc script", () => {
     const file = write('components/NoScript.vue', '<template><div/></template>')
     expect(checkFile(file)).toHaveLength(0)
@@ -216,50 +169,21 @@ describe('checkFile', () => {
   })
 })
 
-describe('exception temporaire Dashboard DEM-007', () => {
-  const content = '<script setup lang="ts">\n// 1. Imports\n</script>'
-  const entry = {
-    path: 'dashboard/app/components/Probe.vue',
-    sha256: createHash('sha256').update(content).digest('hex'),
-    missing: Array.from({ length: 11 }, (_, i) => i + 2),
-    demande: 'DEM-007',
-  }
-  const inspect = (text = content, path = entry.path, entries = [entry]) => {
-    const file = write(path, text)
-    return applyTemporaryException(file, text, checkFile(file), entries, TMP)
-  }
-  test('seul le contenu exact et son constat sont tolérés', () => {
-    expect(inspect()).toEqual({ violations: [], tolerated: true })
-  })
-  test('contenu modifié, chemin voisin et sections différentes restent bloquants', () => {
-    for (const result of [
-      inspect(content + '\n'),
-      inspect(content, 'dashboard/app/pages/New.vue'),
-      inspect(content, entry.path, [{ ...entry, missing: [2] }]),
-      inspect(content, entry.path, [{ ...entry, demande: 'DEM-008' }]),
-    ]) {
-      expect(result.tolerated).toBe(false)
-      expect(result.violations.some((violation) => violation.rule === 1)).toBe(true)
-    }
-  })
-  test('un fichier corrigé sort de la tolérance', () => {
-    expect(inspect('<script setup lang="ts">' + ALL_SECTIONS + '</script>')).toEqual({
-      violations: [],
-      tolerated: false,
-    })
-  })
-  test('une référence exacte ne masque jamais le mauvais ordre', () => {
-    const text = '<script setup lang="ts">\n// 2. Types\n// 1. Imports\n</script>'
-    const file = write(entry.path, text)
-    const entries = [
-      {
-        ...entry,
-        sha256: createHash('sha256').update(text).digest('hex'),
-        missing: Array.from({ length: 10 }, (_, i) => i + 3),
-      },
-    ]
-    const result = applyTemporaryException(file, text, checkFile(file), entries, TMP)
-    expect(result.tolerated).toBe(true)
-    expect(result.violations.map((violation) => violation.rule)).toEqual([2])
+describe('périmètre frontend indépendamment de la cible active', () => {
+  test('inclut dashboard, site inactif et catalogue, exclut les racines', () => {
+    const root = '/workspace/webapp'
+    const sections = ['components', 'pages', 'layouts']
+    for (const path of [
+      'dashboard/app/pages/index.vue',
+      'sites/client-2/app/components/Probe.vue',
+      'base/real-estate/layouts/Probe.vue',
+    ])
+      expect(isFrontendFile(`${root}/${path}`, sections, root)).toBe(true)
+    for (const path of [
+      'dashboard/app/app.vue',
+      'sites/client-2/app/error.vue',
+      'dashboard/app/composables/Probe.vue',
+    ])
+      expect(isFrontendFile(`${root}/${path}`, sections, root)).toBe(false)
   })
 })

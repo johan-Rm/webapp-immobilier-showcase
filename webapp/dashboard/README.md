@@ -35,4 +35,4 @@ Les tests simulent le contrat BFF pour vérifier les interactions indépendammen
 
 ### Contrôles transverses
 
-La découverte des sources couvre également les applications inactives. Les alias de types restent locaux à l’application. Une exception de convention est limitée à des chemins, empreintes et sections explicitement déclarés ; chaque usage est signalé et aucune extension automatique n’est autorisée. Les autres règles restent actives.
+La découverte des sources couvre également les applications inactives. Les alias de types restent locaux à l’application. Les autres règles restent actives.

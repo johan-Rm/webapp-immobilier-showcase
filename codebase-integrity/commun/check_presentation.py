@@ -61,7 +61,7 @@ DESCRIPTIONS = {
     'conventions-tests-types-placement': 'Vérifie le placement des types partagés conformément aux conventions du socle.',
     'conventions-tests-images': 'Vérifie les composants et attributs d’image attendus dans les templates Vue.',
     'conventions-tests-business-logic': 'Recherche la logique métier interdite dans les composants selon les conventions documentées.',
-    'conventions-tests-script-setup': 'Vérifie les sections documentées du script setup et leurs exceptions explicites.',
+    'conventions-tests-script-setup': 'Vérifie les marqueurs présents et leur ordre dans les scripts couverts.',
     'conventions-tests-responsibilities': 'Vérifie la séparation des responsabilités entre pages et composants.',
     'conventions-tests-code-quality': 'Vérifie les conventions de code propres au projet sur les sources frontend.',
     'conventions-tests-solid': 'Vérifie les seuils documentés de responsabilités des composables, composants et types.',
