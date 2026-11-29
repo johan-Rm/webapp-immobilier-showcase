@@ -50,16 +50,6 @@ Les contrôles appliquent les **conventions techniques des README applicatifs** 
 - **Débogage** : bloquer les instructions `debugger` et signaler les journaux susceptibles de contenir des données de requête ou de réponse. Une exception est limitée à un fichier, une ligne et une empreinte ; elle indique justification, référence d’approbation humaine et date d’expiration. Une exception invalide, absente ou expirée est refusée.
 - **Duplication** : signaler les fragments d’au moins 10 lignes non vides et 200 caractères, espaces normalisés, dans la cible et par comparaison aux autres. Une ressemblance demande une revue, sans imposer une mutualisation.
 
-### Exceptions temporaires des composables
-
-Une exception au contrôle de **taille de l’API** exige un **arbitrage humain explicite** et une demande de correction identifiée, sans modifier le seuil général.
-
-- Borner chaque exception à un **fichier**, une **fonction**, une **empreinte SHA-256** et un **nombre exact de propriétés comptées avec certitude**.
-- Indiquer une **justification** et une **date d’expiration**, valable jusqu’à la fin du jour indiqué en UTC.
-- Refuser les déclarations invalides ou dupliquées, les fichiers modifiés ou absents, les écarts absents ou ambigus et les exceptions expirées.
-- Afficher séparément les **exceptions**, les **avertissements** et les **erreurs** ; conserver les autres dépassements bloquants.
-- Supprimer l’exception lorsque la correction est réalisée ; son existence ne prouve pas la conformité du composable.
-
 ### Classement des conventions
 
 Le **registre central** classe les conventions et décrit leurs contrôles, sans recopier les règles définies dans les README.
@@ -84,7 +74,7 @@ Les **vérificateurs**, leurs **tests** et leurs **paramètres** sont regroupés
 
 Chaque contrôle indique son **périmètre**, ses **prérequis** et ses **limites**, et produit un résultat fidèle à son exécution.
 
-- **Commandes publiques** : employer des noms anglais avec les préfixes `third-party-tests-` pour les tests et analyses des outils tiers, `conventions-tests-` pour appliquer les règles des README, `internal-tests-` pour les scénarios écrits pour le projet, dont les tests des vérificateurs, et `runtime-tests-` pour les contrôles nécessitant une application démarrée.
+- **Commandes publiques** : exposer les tests par Make et employer des noms anglais avec les préfixes `third-party-tests-` pour les tests et analyses des outils tiers, `conventions-tests-` pour appliquer les règles des README, `internal-tests-` pour les scénarios écrits pour le projet, dont les tests des vérificateurs, et `runtime-tests-` pour les contrôles nécessitant une application démarrée.
 - **CI** : organiser les contrôles automatiques par famille visible, couvrir les cibles pertinentes avec des environnements isolés et conserver les rapports même en cas d’échec. Les mesures informatives ne masquent pas une erreur technique ; les contrôles locaux exclus de la CI restent explicites.
 - **Séparation** : chaque contrôle préfixé `conventions-tests-` correspond à une convention écrite dans un README ; il ne lance pas les tests de fonctionnement des vérificateurs. Les commandes de préparation restent distinctes.
 - **Présentation** : annoncer catégorie, type, objet, commande, outils et niveau dans un bandeau ; rattacher progression et résultat à la commande et à la cible. Ajouter une **description pédagogique** de ce qui est vérifié, avec une formulation positive et un périmètre précis. Afficher les sorties des outils en direct uniquement sur activation explicite, en conservant leur contexte. Conserver les journaux détaillés sur l’hôte, sans couleur, avec code de sortie fidèle.

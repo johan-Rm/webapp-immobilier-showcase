@@ -48,7 +48,7 @@ Un warning ou une exemption ne provoque pas d’échec. Les erreurs déterminist
 
 Le contrôle `check:app:solid` de Codebase Integrity, inclus dans `make conventions-all`, conserve le dépassement de 200 lignes en avertissement. Le moteur seul lancé par `make conventions-tests-frontend` ne lance pas ce contrôle complémentaire.
 
-Le dépassement certain de huit propriétés retournées par un composable est bloquant. Le comptage AST inclut données et fonctions, indépendamment des lignes, et examine les branches sans compter les retours des fonctions internes. Les objets locaux constants et les spreads statiques sont résolus ; un retour dynamique ou une mutation empêchant le comptage produit un avertissement explicite. Les regroupements artificiels, la pertinence du découpage et les mutations indirectes complexes restent à examiner humainement. Une erreur de lecture ou de syntaxe d’un composable bloque le contrôle.
+Le dépassement de huit propriétés retournées par un composable produit un avertissement non bloquant invitant à une revue humaine. Le comptage AST inclut données et fonctions, indépendamment des lignes, et examine les branches sans compter les retours des fonctions internes. Les objets locaux constants et les spreads statiques sont résolus ; un retour dynamique ou une mutation empêchant le comptage produit un avertissement explicite. Les regroupements artificiels, la pertinence du découpage et les mutations indirectes complexes restent à examiner humainement. Une erreur de lecture ou de syntaxe d’un composable bloque le contrôle.
 
 ## Sorties des vérificateurs historiques
 

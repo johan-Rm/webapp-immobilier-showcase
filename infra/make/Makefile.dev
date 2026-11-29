@@ -463,6 +463,15 @@ conventions-tests-contracts:
 internal-tests-verifiers:
 	@python3 -B codebase-integrity/commun/check_presentation.py internal-tests-verifiers -- $(MAKE) --no-print-directory _output-internal-tests-verifiers
 
+.PHONY: internal-tests-demand-management _output-internal-tests-demand-management
+internal-tests-demand-management:
+	@python3 -B codebase-integrity/commun/check_presentation.py internal-tests-demand-management -- $(MAKE) --no-print-directory _output-internal-tests-demand-management
+
+_output-internal-tests-demand-management:
+	@python3 -B -m unittest discover -s infra/tests -p 'test_demand_worktree.py'
+	@python3 -B -m unittest discover -s infra/tests -p 'test_demand_delivery.py'
+	@python3 -B -m unittest discover -s infra/tests -p 'test_demand_environment.py'
+
 .PHONY: checks-prepare _output-checks-prepare
 checks-prepare:
 	@python3 -B codebase-integrity/commun/check_presentation.py checks-prepare -- $(MAKE) --no-print-directory _output-checks-prepare

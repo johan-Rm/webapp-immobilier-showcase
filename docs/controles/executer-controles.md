@@ -62,6 +62,7 @@ Ajouter `GD_TARGET=showcase-immobilier`, `GD_TARGET=client2-immobilier` ou `GD_T
 | Commande | Ce qui est vérifié | Limite ou prérequis |
 | --- | --- | --- |
 | `make internal-tests-unit` | Suite unitaire existante : logique applicative et outils internes, Vitest et Bun | Sélection mixte ; ne se limite pas aux vérificateurs |
+| `make internal-tests-demand-management` | Gestion des worktrees, environnements et livraison des demandes | Python sur l’hôte ; dépôts temporaires et Docker simulé |
 | `make internal-tests-integration` | Interactions entre modules et suites HTTP | Environnement isolé |
 | `make internal-tests-components GD_TARGET=dashboard` | Formulaire pilote Nuxt | Dashboard uniquement |
 | `make runtime-tests-browser` | Parcours Playwright et accessibilité axe-core | `WEBAPP_BASE_URL` explicite, serveur déjà démarré |

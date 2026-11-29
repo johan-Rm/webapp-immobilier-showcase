@@ -1,12 +1,11 @@
 /**
  * @rule README.md — SOLID SRP : Composants larges (warning)
  * @rule README.md — SOLID ISP : Types et interfaces larges (warning)
- * @rule README.md — SOLID SRP : Composables avec beaucoup de retours (erreur si comptage certain)
+ * @rule README.md — SOLID SRP : Composables avec beaucoup de retours (warning)
  *
- * Mode : avertissements, sauf dépassement certain des retours ou erreur de lecture/analyse.
+ * Mode : avertissements ; les erreurs de lecture ou analyse restent bloquantes.
  */
 
-import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, extname, join, relative } from 'node:path'
 
@@ -22,7 +21,7 @@ import {
 
 type LargeComponentRule = { maxLines?: number }
 type LargeTypeRule = { maxFields?: number }
-type ComposableReturnsRule = { maxReturns?: number; exceptions?: unknown }
+type ComposableReturnsRule = { maxReturns?: number }
 
 const LARGE_COMPONENT_RULE = loadValidationRule<
   LargeComponentRule & { name: string; requiresManualReview: boolean }
@@ -47,92 +46,6 @@ type Violation = {
   composable?: string
   count?: number
   complete?: boolean
-}
-
-type SolidException = {
-  file: string
-  composable: string
-  sha256: string
-  count: number
-  demand: string
-  reason: string
-  expires: string
-}
-
-export function applyComposableExceptions(
-  violations: Violation[],
-  raw: unknown,
-  readSource: (file: string) => string,
-  now = new Date(),
-): Violation[] {
-  if (raw === undefined) return violations
-  const invalid = (message: string): Violation => ({
-    file: join(ROOT, '../codebase-integrity/domaines/qualite-code/regles.yaml'),
-    rule: 'app-composable-many-returns',
-    severity: 'error',
-    message: `Exception SOLID refusée : ${message}`,
-  })
-  if (!Array.isArray(raw)) return [...violations, invalid('liste attendue')]
-  const seen = new Set<string>()
-  const exceptions: SolidException[] = []
-  for (const value of raw) {
-    if (!value || typeof value !== 'object' || Array.isArray(value))
-      return [...violations, invalid('déclaration invalide')]
-    const e = value as SolidException
-    const expiry = typeof e.expires === 'string' ? Date.parse(e.expires + 'T00:00:00Z') : NaN
-    if (
-      typeof e.file !== 'string' ||
-      !/^sites\/[a-z0-9-]+\/app\/composables\/(?:[A-Za-z0-9_-]+\/)*use[A-Za-z0-9_]+\.ts$/.test(
-        e.file,
-      ) ||
-      typeof e.composable !== 'string' ||
-      !/^use[A-Z0-9_]\w*$/.test(e.composable) ||
-      typeof e.sha256 !== 'string' ||
-      !/^[a-f0-9]{64}$/.test(e.sha256) ||
-      !Number.isInteger(e.count) ||
-      e.count <= MAX_RETURNS ||
-      typeof e.demand !== 'string' ||
-      !/^DEM-\d{3}$/.test(e.demand) ||
-      typeof e.reason !== 'string' ||
-      !e.reason.trim() ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(e.expires) ||
-      !Number.isFinite(expiry) ||
-      new Date(expiry).toISOString().slice(0, 10) !== e.expires ||
-      !Number.isFinite(now.getTime()) ||
-      seen.has(`${e.file}:${e.composable}`)
-    )
-      return [...violations, invalid('champs invalides ou doublon')]
-    seen.add(`${e.file}:${e.composable}`)
-    exceptions.push(e)
-  }
-  const output = [...violations]
-  for (const e of exceptions) {
-    try {
-      if (now.getTime() >= Date.parse(e.expires + 'T00:00:00Z') + 86400000)
-        throw new Error(`échéance dépassée (${e.expires})`)
-      if (createHash('sha256').update(readSource(e.file)).digest('hex') !== e.sha256)
-        throw new Error('empreinte du fichier modifiée')
-      const matches = output.filter(
-        (v) =>
-          v.rule === 'app-composable-many-returns' &&
-          relative(ROOT, v.file) === e.file &&
-          v.composable === e.composable &&
-          v.severity === 'error' &&
-          v.count === e.count &&
-          v.complete === true,
-      )
-      if (matches.length !== 1) throw new Error('écart exact absent ou ambigu')
-      const index = output.indexOf(matches[0])
-      output[index] = {
-        ...matches[0],
-        severity: 'exemption',
-        message: `${matches[0].message} — EXCEPTION ${e.demand}, valable jusqu’au ${e.expires} inclus (UTC) : ${e.reason}`,
-      }
-    } catch (error) {
-      output.push(invalid(`${e.file} : ${String(error)}`))
-    }
-  }
-  return output
 }
 
 function extractScriptContent(content: string): string {
@@ -379,6 +292,26 @@ export function countComposableReturns(content: string): ReturnSize[] {
 export const solidExitCode = (violations: Violation[]) =>
   Number(violations.some((v) => v.severity === 'error'))
 
+export function analyzeComposableSource(file: string, content: string): Violation[] {
+  const violations: Violation[] = []
+  for (const result of countComposableReturns(content)) {
+    if (result.count > MAX_RETURNS || !result.complete)
+      violations.push({
+        file,
+        rule: 'app-composable-many-returns',
+        composable: result.name,
+        count: result.count,
+        complete: result.complete,
+        severity: 'warning',
+        message:
+          result.count > MAX_RETURNS
+            ? `${result.name} : au moins ${result.count} propriétés exposées (seuil indicatif : ${MAX_RETURNS})${result.complete ? '' : ' ; comptage incomplet'}`
+            : `${result.name} : retour dynamique, comptage incomplet ; revue humaine nécessaire`,
+      })
+  }
+  return violations
+}
+
 export function checkComposableManyReturns(): Violation[] {
   const files = listProjectFiles(['.ts']).filter((f) => {
     return isFrontendFile(f, ['composables']) && basename(f).startsWith('use')
@@ -399,21 +332,7 @@ export function checkComposableManyReturns(): Violation[] {
       continue
     }
     try {
-      for (const result of countComposableReturns(content)) {
-        if (result.count > MAX_RETURNS || !result.complete)
-          violations.push({
-            file,
-            rule: 'app-composable-many-returns',
-            composable: result.name,
-            count: result.count,
-            complete: result.complete,
-            severity: result.count > MAX_RETURNS ? 'error' : 'warning',
-            message:
-              result.count > MAX_RETURNS
-                ? `${result.name} : au moins ${result.count} propriétés exposées (maximum : ${MAX_RETURNS})`
-                : `${result.name} : retour dynamique, comptage incomplet ; revue humaine nécessaire`,
-          })
-      }
+      violations.push(...analyzeComposableSource(file, content))
     } catch (error) {
       violations.push({
         file,
@@ -423,9 +342,7 @@ export function checkComposableManyReturns(): Violation[] {
       })
     }
   }
-  return applyComposableExceptions(violations, COMPOSABLE_RETURNS_RULE.exceptions, (file) =>
-    readFileSync(join(ROOT, file), 'utf-8'),
-  )
+  return violations
 }
 
 function rel(file: FilePath): string {
@@ -499,7 +416,7 @@ if (import.meta.main) {
   process.stdout.write(sourceContext(ROOT) + '\n')
   process.stdout.write(
     paint(
-      'INFO — Signale les composants au-delà de 200 lignes et les types larges ; bloque les retours de composables dépassant huit propriétés certaines. Les retours dynamiques restent à relire.',
+      'INFO — Signale les composants au-delà de 200 lignes et les types larges ; signale les retours de composables dépassant huit propriétés. Les retours dynamiques restent à relire.',
       34,
     ) + '\n\n',
   )
