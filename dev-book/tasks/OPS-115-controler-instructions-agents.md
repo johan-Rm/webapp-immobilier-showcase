@@ -26,6 +26,8 @@ Après la suite manuelle, le contrôle Dev Book a signalé 24 écarts sur les ca
 
 ## Verdict humain
 
+Le 30 novembre 2026, l’humain valide également DEM-031 complète sur `eea64dc6395d09fb6846dbbd4ee3d61d498ef34b`, avec les limites consignées dans la demande.
+
 ```verdict-json
 {
   "decision": "validé",

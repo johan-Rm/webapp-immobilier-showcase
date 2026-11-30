@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : `01a22835-4260-78f2-a803-64addb9a632c`
-- État : découpée, à implémenter et vérifier.
+- État : consolidation vérifiée et validée ; livraison en préparation.
 - Base vérifiée : `b703f4c11348528313558a31ba80d5782796f0f8` ; branche `demands/DEM-031-instructions-agents`.
 
 ## Besoin et décisions
@@ -37,4 +37,4 @@ La validation d’ensemble examine aussi les interactions entre les cartes et le
 
 ## Vérification et livraison
 
-Aucune implémentation, preuve de tests ni validation du résultat. Verdict humain et livraison en attente.
+Le 30 novembre 2026, l’humain valide la consolidation complète examinée sur `eea64dc6395d09fb6846dbbd4ee3d61d498ef34b`, avec les limites présentées : activation effective du hook et de l’instruction conditionnelle, et disponibilité des agents dans l’interface non démontrées. Les 30 contrôles de la suite manuelle transmis réussissent sur ce SHA. Le test Dev Book précédemment échoué sur `735444b0a4a41a91d3e039d613bb1817910afeef` a été corrigé puis réussi. La livraison reste à réaliser.
