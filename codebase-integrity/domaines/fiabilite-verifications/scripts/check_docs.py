@@ -311,6 +311,31 @@ def check_documentation_tree(root, paths):
     return errors, notices
 
 
+AGENT_HEADINGS = [
+    '## 1. Contexte du projet', '## 2. Documentation',
+    '## 3. Architecture et conventions', '## 4. Agents et orchestration',
+    '## 5. Responsabilités et restrictions', '## 6. Processus de développement',
+    '## 7. Tests et validation', '## 8. Git et traçabilité',
+    '## 9. Critères de finalisation',
+]
+
+
+def check_agents(root, paths):
+    errors = []
+    present = [p for p in paths if p.name == 'AGENTS.md' and (root / p).is_file()]
+    if present != [Path('AGENTS.md')]:
+        errors.append('AGENTS.md : un seul fichier racine est autorisé')
+    path = root / 'AGENTS.md'
+    if not path.is_file():
+        return errors
+    lines = path.read_text(encoding='utf-8').splitlines()
+    if len(lines) > 50:
+        errors.append('AGENTS.md : maximum 50 lignes')
+    if [line for line in lines if line.startswith('## ')] != AGENT_HEADINGS:
+        errors.append('AGENTS.md : les neuf rubriques doivent être présentes et ordonnées')
+    return errors
+
+
 def main():
     root = REPO_ROOT
     try:
@@ -320,6 +345,7 @@ def main():
         paths = [Path(os.fsdecode(name)) for name in output.split(b'\0') if name]
         from check_readmes import check_readmes
         readme_errors, readme_count = check_readmes(root, paths)
+        agent_errors = check_agents(root, paths)
         tree_errors, tree_notices = check_documentation_tree(root, paths)
         # Les liens hors README et hors guides conservent leur adoption bornée.
         paths = [p for p in paths if p.parts[:2] == ('dev-book', 'templates') or p.as_posix() in (
@@ -328,7 +354,7 @@ def main():
             (p.parent.as_posix() in ('dev-book/demand', 'dev-book/tasks') and
              re.match(r'(DEM|OPS|WEB|BFF|DOM|DASH)-[0-9]+-', p.name))]
         errors, notices = check(root, paths)
-        errors.extend(readme_errors + tree_errors)
+        errors.extend(readme_errors + tree_errors + agent_errors)
         notices = sorted(set(notices + tree_notices))
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f'Contrôle documentaire impossible : {exc}', file=sys.stderr)

@@ -37,6 +37,10 @@ Chaque mission utilise une **couche disponible** et un **environnement isolé**,
 
 ### Contrôles existants
 
+Les instructions des agents disposent d’un contrôle de structure ; leur contenu reste soumis à la revue humaine.
+
+- Vérifier l’unicité du fichier d’instructions présent, l’ordre des neuf rubriques et la limite de 50 lignes.
+
 Les contrôles appliquent les **conventions techniques des README applicatifs** sur un périmètre explicite, indépendamment de la cible exécutée.
 
 - **Organisation** : regrouper les vérificateurs et leurs tests par domaine, sans duplication.

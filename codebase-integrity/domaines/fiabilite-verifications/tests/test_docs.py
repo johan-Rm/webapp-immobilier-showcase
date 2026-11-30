@@ -28,6 +28,25 @@ class DocumentsTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.paths = []
 
+    def test_agent_rules_cover_missing_extra_lines_and_order(self):
+        content = '# AGENTS.md\n' + '\n'.join(docs.AGENT_HEADINGS) + '\n'
+        root = self.write('AGENTS.md', content)
+        self.assertEqual(docs.check_agents(self.root, self.paths), [])
+        extra = self.write('nested/AGENTS.md', '# Extra\n')
+        self.assertTrue(any('seul' in error for error in docs.check_agents(self.root, self.paths)))
+        extra.unlink()
+        self.assertEqual(docs.check_agents(self.root, self.paths), [])
+        root.write_text(content + '\n' * 41)
+        self.assertTrue(any('50 lignes' in error for error in docs.check_agents(self.root, self.paths)))
+        root.write_text(content.replace(docs.AGENT_HEADINGS[0], '## Autre'))
+        self.assertTrue(any('rubriques' in error for error in docs.check_agents(self.root, self.paths)))
+        swapped = list(docs.AGENT_HEADINGS)
+        swapped[0], swapped[1] = swapped[1], swapped[0]
+        root.write_text('# AGENTS.md\n' + '\n'.join(swapped) + '\n')
+        self.assertTrue(any('rubriques' in error for error in docs.check_agents(self.root, self.paths)))
+        root.unlink()
+        self.assertTrue(docs.check_agents(self.root, self.paths))
+
     def test_documentation_tree_checks_navigation_and_local_links(self):
         self.write('docs/README.md', '# Documentation')
         self.write('docs/index.md', '[Guide](1.guide/index.md)')
@@ -98,6 +117,7 @@ class DocumentsTest(unittest.TestCase):
         return docs.check(self.root, self.paths)
 
     def test_dashboard_cards_are_discovered_by_cli(self):
+        self.write('AGENTS.md', '# AGENTS.md\n' + '\n'.join(docs.AGENT_HEADINGS) + '\n')
         self.write('docs/README.md', '# Documentation\n\n## Rôle et responsabilités\n\n- Expliquer.\n\n## Conventions techniques\n\n### Sources\n\nUne référence par règle.\n')
         self.write('docs/index.md', '# Sommaire\n')
         card = self.write('dev-book/tasks/DASH-001-exemple.md',
