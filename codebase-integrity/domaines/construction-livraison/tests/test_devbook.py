@@ -79,6 +79,11 @@ class DevbookTest(unittest.TestCase):
             card = VALID.replace('worktree/DEM-999-sujet', path)
             self.assertTrue(control.card_errors(card, self.root, new=True), path)
 
+    def test_current_worktree_reference_requires_matching_directory(self):
+        card = VALID.replace('worktree/DEM-999-sujet', '.')
+        self.assertEqual(control.card_errors(card, self.root / 'DEM-999-sujet', new=True), [])
+        self.assertTrue(control.card_errors(card, self.root / 'DEM-998-autre', new=True))
+
     def test_historical_card_can_be_updated_without_new_identity(self):
         legacy = VALID.replace('- Demande : DEM-999\n', '').replace('- Couche : devops\n', '')
         legacy = legacy.replace('demands/DEM-999-sujet', 'layers/devops')

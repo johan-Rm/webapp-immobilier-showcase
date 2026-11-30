@@ -22,8 +22,10 @@ def plain(text):
     return re.sub(r'^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1\s*$', '', text, flags=re.M | re.S)
 
 
-def request_worktree_path(value, leaf):
+def request_worktree_path(value, leaf, root=None):
     """Valider la forme seulement ; Git vérifie l'identité effective ailleurs."""
+    if value == '.':
+        return root is not None and root.name == leaf
     path = Path(value)
     if '..' in path.parts or path.name != leaf:
         return False
@@ -40,7 +42,7 @@ def card_errors(text, root, new=False):
     fields = {
         'session réelle': rf'Session de création\s*:\s*`?({SESSION})`?(?:\s|$)',
         'branche': r'Branche\s*:\s*`?(?:layers|demands)/[\w.-]+',
-        'worktree': r'Worktree\s*:\s*`?(?:/[^\n`]+|worktree/[\w.-]+)',
+        'worktree': r'Worktree\s*:\s*`?(?:/[^\n`]+|worktree/[\w.-]+|\.(?=`|\s|$))',
         'dépendances': r'Dépendances[^:\n]*:\s*\S',
     }
     for name, pattern in fields.items():
@@ -52,14 +54,14 @@ def card_errors(text, root, new=False):
             errors.append('couche technique requise')
         demand = re.findall(r'^-\s*Demande\s*:\s*`?(DEM-[0-9]{3,})`?\s*$', header, re.M)
         branch = re.findall(r'^-\s*Branche\s*:\s*`?(demands/(DEM-[0-9]{3,})-([a-z0-9]+(?:-[a-z0-9]+)*))`?\s*$', header, re.M)
-        worktree = re.findall(r'^-\s*Worktree\s*:\s*`?(worktree/[^`\s]+|/[^`\n]+)`?\s*$', header, re.M)
+        worktree = re.findall(r'^-\s*Worktree\s*:\s*`?(worktree/[^`\s]+|/[^`\n]+|\.)`?\s*$', header, re.M)
         if len(demand) != 1 or len(re.findall(r'^-\s*Demande\s*:', header, re.M)) != 1:
             errors.append('une demande DEM unique est requise')
         if (len(branch) != 1 or len(re.findall(r'^-\s*Branche\s*:', header, re.M)) != 1
                 or len(demand) != 1 or branch[0][1] != demand[0]):
             errors.append('branche descriptive de la demande requise')
         if (len(worktree) != 1 or len(re.findall(r'^-\s*Worktree\s*:', header, re.M)) != 1
-                or len(branch) != 1 or not request_worktree_path(worktree[0], branch[0][0].split('/')[-1])):
+                or len(branch) != 1 or not request_worktree_path(worktree[0], branch[0][0].split('/')[-1], root)):
             errors.append('worktree de demande cohérent requis')
     if not re.search(r'(?:Chemins autorisés|Périmètre(?: autorisé)?)\s*(?:\([^\n]*\))?\s*:\s*\S', visible, re.I):
         errors.append('périmètre autorisé explicite absent')

@@ -1,10 +1,13 @@
 # OPS-114 — Aligner les agents et conserver les configurations
 
-- Demande : DEM-031 ; type : consolidation ; couche : devops.
-- Session de création : `01a22835-4260-78f2-a803-64addb9a632c`.
-- Branche : `demands/DEM-031-instructions-agents` ; worktree : celui de DEM-031.
-- État : changement validé par l’humain, commit en préparation.
-- Chemins : `.github/agents/development.agent.md`, `.github/agents/consolidation.agent.md`, `.codex/hooks.json`, `.codex/instructions/readme-test.instructions.md`.
+- Demande : DEM-031
+- Type : consolidation
+- Couche : devops
+- Session de création : `01a22835-4260-78f2-a803-64addb9a632c`
+- Branche : `demands/DEM-031-instructions-agents`
+- Worktree : `.`
+- État : changement validé par l’humain et commité.
+- Chemins autorisés : `.github/agents/development.agent.md`, `.github/agents/consolidation.agent.md`, `.codex/hooks.json`, `.codex/instructions/readme-test.instructions.md`.
 - Dépendances : aucune.
 
 ## Résultat et critères
@@ -19,8 +22,19 @@ Le JSON du hook est lisible et sa commande exécutée localement retourne la phr
 
 ## Verdict humain
 
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "Changement OPS-114 présenté avant son commit ; validation globale de DEM-031 en attente",
+  "contenu": {
+    "type": "git",
+    "valeur": "735444b0a4a41a91d3e039d613bb1817910afeef"
+  }
+}
+```
+
 Le 30 novembre 2026, l’humain indique « validé » pour OPS-114. Empreintes SHA-256 des fichiers présentés : hook `87cbb9b1e0cfabc93fc569ffae5b5b1dc380521ad98e77cebc9ffcaa702bb209`, instruction `be085749f5f94ae546bbaefa2d6caca68005882a568fa79a2f1808bf0f8679e3`, consolidation `d7bc0e68489fcf164e2ed01ec3b7f854125b38d29ffb9b1558d946c3dbabebf7`, développement `517315ca992555ed76dbc494aeb02073cd6dcff2775fa35e3ea7096b893c7f21`.
 
 ## Commits
 
-Aucun commit de tâche.
+Commit de tâche : `735444b0a4a41a91d3e039d613bb1817910afeef`.

@@ -13,6 +13,10 @@ Les références externes utilisent des URL stables lorsqu’elles existent ; re
 
 Le contrôle automatisé vérifie l’unicité, les neuf titres et le nombre de lignes, avec tests. Son périmètre couvre les fichiers suivis ou non ignorés présents, hors dépendances, dossier temporaire et copies de worktrees. La revue humaine examine le sens, les doublons et les ambiguïtés.
 
+Après l’échec du contrôle Dev Book sur les cartes, l’humain choisit d’adapter ce contrôle pour accepter une référence relative réelle au worktree courant, sans chemin absolu. Les métadonnées et verdicts des cartes sont corrigés en conservant les décisions déjà données.
+
+Le 30 novembre 2026, l’humain valide le correctif présenté avant commit. Empreinte SHA-256 du diff binaire présenté : `4b0ad7a6f5dfcdb6bc42c26255032a10ffda339fd26571407a1b753397ff4562`. La vérification globale de DEM-031 reste distincte.
+
 ## Analyse et limites
 
 Le fichier racine contient des règles locales et des rappels couverts par les skills ; toute suppression doit être justifiée par une référence effective ou par une décision humaine. La règle actualisée concernant `TEST.md` figure dans la base. Les guides `docs/1.getting-started/worktrees.md` et `docs/1.getting-started/ai-workflow.md` pointent vers l’ancienne ancre `conventions-de-workflow` ; leurs liens devront suivre le nouveau titre. Le contrôle `check_docs.py` vérifie déjà les liens documentaires, pas les nouvelles contraintes de structure.

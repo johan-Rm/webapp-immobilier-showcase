@@ -1,10 +1,13 @@
 # OPS-113 — Consolider les instructions du projet
 
-- Demande : DEM-031 ; type : consolidation ; couche : devops.
-- Session de création : `01a22835-4260-78f2-a803-64addb9a632c`.
-- Branche : `demands/DEM-031-instructions-agents` ; worktree : celui de DEM-031.
-- État : changement validé par l’humain, commit en préparation.
-- Chemins : `AGENTS.md`, `docs/1.getting-started/worktrees.md`, `docs/1.getting-started/ai-workflow.md` ; suppression déjà présente de `.codex/AGENTS.md` à reprendre selon les autorisations.
+- Demande : DEM-031
+- Type : consolidation
+- Couche : devops
+- Session de création : `01a22835-4260-78f2-a803-64addb9a632c`
+- Branche : `demands/DEM-031-instructions-agents`
+- Worktree : `.`
+- État : changement validé par l’humain et commité.
+- Chemins autorisés : `AGENTS.md`, `docs/1.getting-started/worktrees.md`, `docs/1.getting-started/ai-workflow.md` ; suppression déjà présente de `.codex/AGENTS.md` à reprendre selon les autorisations.
 - Dépendances : aucune.
 
 ## Résultat et critères
@@ -19,8 +22,19 @@ Proposition préparée : neuf rubriques H2 et 49 lignes, suppression du second f
 
 ## Verdict humain
 
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "Changement OPS-113 présenté avant son commit ; validation globale de DEM-031 en attente",
+  "contenu": {
+    "type": "git",
+    "valeur": "4d02fc195604294c94e0cbe7682c066a070af82b"
+  }
+}
+```
+
 Le 30 novembre 2026, l’humain indique « lets go, c’est validé » pour le changement OPS-113 présenté. Empreinte SHA-256 du diff binaire des quatre fichiers de la tâche : `272af4dbecedc7182551a78e27297b1b472a01fc22c705bd7b6015ceeb6aeee9`.
 
 ## Commits
 
-Aucun commit de tâche.
+Commit de tâche : `4d02fc195604294c94e0cbe7682c066a070af82b`.
