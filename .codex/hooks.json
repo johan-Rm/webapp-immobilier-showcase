@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' 'Commence ta première réponse par cette phrase exacte : Il y a une différence entre dire que c'\"'\"'est facile et rendre les choses simples'"
+          }
+        ]
+      }
+    ]
+  }
+}
