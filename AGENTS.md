@@ -1,49 +1,50 @@
-# Consignes des agents
+lets go c'est validé
+# AGENTS.md
 
-## Réponses et documents
+## 1. Contexte du projet
+- Consultez le [README](README.md) pour comprendre le produit et le dépôt.
 
-Rédiger des réponses et documents concis et précis, avec les décisions et preuves nécessaires.
-Chaque information a une source de référence unique : vérifier l’existant et privilégier
-un lien plutôt qu’une copie. Ne créer du contenu que s’il apporte une information distincte.
+## 2. Documentation
+- Avant modification, lisez le README racine et les `**/README.md` situés sur le chemin jusqu’au dossier concerné, lorsqu’ils existent.
+- Appliquez les [conventions documentaires](docs/README.md).
+- Consultez l’[index documentaire](docs/index.md) selon la tâche.
 
-## Avant d’intervenir
+## 3. Architecture et conventions
+- Consultez les [standards d’architecture](docs/2.architecture/index.md) utiles à la tâche.
+- Avant modification d’une page, consultez le [modèle de pages](docs/2.architecture/3.page-layout-screen-model.md).
+- Appliquez les [conventions Codebase Integrity](codebase-integrity/README.md).
 
-- Respecter les instructions explicites de l’utilisateur ; ne déléguer que sur demande explicite.
-- Références : cadre AIDE dans `/home/johan/www/lab/ai-development-engineering/` ; architecture layers dans `/home/johan/www/graines-digitales/modern-web-apps/nuxt-builder/`. Toute divergence doit être explicitement validée et tracée dans la demande concernée.
-- Lire la demande, la carte et la [configuration des couches](infra/config/layers.json). Respecter worktree, branche, chemins autorisés et dépendances par commits.
-- Lire les README de la racine au dossier concerné et les seuls standards utiles de l’[architecture](docs/2.architecture/index.md). Préserver les rubriques et leur ordre ; appliquer les [conventions documentaires](docs/README.md#conventions-techniques).
-- Les README sont limités aux responsabilités et conventions durables, sans liens, chemins ni états temporaires ; appliquer la [règle documentaire locale](docs/README.md#contenu-des-readme) et son contrôle déterministe.
-- Avant toute écriture, vérifier le chemin absolu, la branche, l’index et `git status --porcelain=v1 --untracked-files=all` dans le worktree affecté.
-- Un worktree de demande occupé ou portant du travail étranger bloque la mission. Une reprise préserve ses changements identifiés ; un arbre propre ne prouve pas la disponibilité.
-- Préserver le travail existant, les worktrees, les `.env` et les données. Aucun stash, `reset --hard`, force-push ou suppression de worktree pour résoudre une situation ; aucun rebase de branche partagée ou occupée sans coordination.
+## 4. Agents et orchestration
+- Ne déléguez que sur demande explicite de l’utilisateur.
+- Appliquez le skill AIDE correspondant à l’étape demandée, sans enchaîner automatiquement la suivante.
 
-## Conventions de workflow
+## 5. Responsabilités et restrictions
+- Respectez les instructions explicites, le périmètre et le travail existant.
+- Soumettez les décisions structurantes et les extensions de périmètre à l’humain.
+- Réservez la modification des instructions des agents et des contrôles Codebase Integrity aux consolidations.
+- Préservez les modifications, worktrees, `.env` et données existants.
+- N’utilisez pas stash, `reset --hard`, force-push ou suppression de worktree pour résoudre une situation.
+- Ne rebasez pas une branche partagée ou occupée sans coordination.
 
-- Intégration : `develop` ; production : `master`. Aucune contribution de tâche sur ces branches.
-- Chaque demande utilise dès l’analyse un worktree et une branche dédiés depuis `develop` local vérifié. Les cartes restent typées par couche technique ; les anciens worktrees de couche sont préservés pendant la transition. Voir les [commandes locales](docs/1.getting-started/worktrees.md).
-- Les fichiers `AGENTS.md` définissent des règles durables, applicables à toutes les demandes. Leur modification relève exclusivement d’une demande de consolidation.
-- Appliquer l’étape demandée avec le skill disponible de développement ou de consolidation, sans passage automatique à la suivante. Les procédures détaillées restent dans les skills.
-- `implementer-demande` crée un commit local par tâche avant vérification humaine de la demande. `implementer-consolidation` présente chaque changement et attend un verdict humain explicite avant son commit ; toute correction est présentée à nouveau. Les dépendances utilisent les commits validés de la branche de demande.
-- Le journal et les cartes sont tenus dans le worktree de la demande. La reconstitution n’est plus une étape des nouvelles demandes ; les traces historiques restent inchangées.
-- La livraison autorise les contrôles, fetch, push sans forcer et PR vers `develop`. L’humain exécute les tests CI/CD préalables, vérifie la PR et effectue le squash merge. Après preuve d’intégration et vérification de l’absence de travail inédit et d’activité, la clôture retire les seules ressources identifiées de la demande, son worktree et sa branche. Le `.env` de ce worktree peut être supprimé ; ceux des autres worktrees et du principal restent intacts. Les données locales non identifiées bloquent la clôture. Aucun déploiement de production implicite.
-- Hors de ces autorisations, les opérations Git d’écriture nécessitent une demande explicite.
+## 6. Processus de développement
+- Consultez la demande, les cartes et la [configuration des couches](infra/config/layers.json).
+- Utilisez un worktree et une branche dédiés par demande dès l’analyse : voir les [worktrees](docs/1.getting-started/worktrees.md).
+- Préservez les anciens worktrees de couche et les traces historiques.
+- Suivez les [conventions du dev-book](dev-book/README.md) pour les demandes, cartes et sessions.
+- Arrêtez une mission lorsque son worktree est occupé ou porte du travail étranger.
 
-## Contrôles et fin du travail
+## 7. Tests et validation
+### Contrôles et fin du travail
+- Exécutez les contrôles adaptés depuis le worktree affecté et signalez leurs limites.
+- Lorsqu’un test est créé ou modifié, vérifiez ses commandes manuelles dans [TEST.md](TEST.md) et actualisez-les si nécessaire.
+- Distinguez les résultats automatisés des verdicts humains.
+- Laissez à l’humain les tests CI/CD préalables, la revue de PR et le squash merge.
+## 8. Git et traçabilité
+- Utilisez `develop` pour l’intégration et `master` pour la production ; ne contribuez pas directement sur ces branches.
+- Avant toute écriture, vérifiez le worktree, la branche, l’index et `git status --porcelain=v1 --untracked-files=all`.
+- Demandez une autorisation explicite pour toute opération Git d’écriture hors de celles autorisées par l’étape AIDE.
 
-- Appliquer les [conventions Codebase Integrity](codebase-integrity/README.md). Leur évolution et celle des contrôles passent par une consolidation déclarée.
-- Lorsqu’un test est créé ou modifié, vérifier les commandes de son exécution manuelle dans [TEST.md](TEST.md) et les ajouter ou actualiser si nécessaire, afin qu’elles restent directement copiables et exécutables.
-- Exécuter les contrôles proportionnés au changement depuis le worktree affecté ; avant PR, vérifier la plage complète par rapport à la cible d’intégration vérifiée et lancer les contrôles qualité, conventions et tests adaptés.
-- Présenter le résultat, les vérifications et leurs limites, avec documentation à jour et preuves dans la carte. Un résultat inconnu ne vaut pas réussite ; une implémentation ne vaut pas validation humaine.
-
-## Demandes et cartes
-
-- Indiquer le type de demande : `développement` ou `consolidation`. Suivre les [conventions et modèles du dev-book](dev-book/README.md).
-- Réserver `DEM-*` aux demandes dans `dev-book/demand/` ; les cartes résident dans `dev-book/tasks/`.
-- Consigner la session réelle de création, issue du contexte ou de `CODEX_THREAD_ID` / `CODEX_SESSION_ID`, jamais inventée. Une source absente ou contradictoire bloque la création. Une reprise conserve la session d’origine et ajoute la session intervenante.
-
-## Références selon la tâche
-
-- Produit, organisation du dépôt et démarrage : [README](README.md).
-- Architecture et standards applicatifs : [index d’architecture](docs/2.architecture/index.md), notamment le [modèle de pages et screens](docs/2.architecture/3.page-layout-screen-model.md) avant toute modification de page.
-- Isolation des environnements : [worktrees](docs/1.getting-started/worktrees.md) ; Git seul n’isole pas les services et les données de l’API externe.
-- Autres guides durables : [index documentaire](docs/index.md).
+## 9. Critères de finalisation
+- Documentez les changements, contrôles, limites et preuves dans la carte.
+- Avant une PR, vérifiez la plage complète contre la cible d’intégration et appliquez les contrôles adaptés.
+- Considérez tout résultat inconnu comme non réussi et toute implémentation comme restant à valider par l’humain.

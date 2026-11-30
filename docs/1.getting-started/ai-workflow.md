@@ -83,7 +83,7 @@ source au lieu de recopier le contenu.
 ## Skills
 
 La liste des skills disponibles est fournie par la session. Les invoquer selon
-les [règles du projet](../../AGENTS.md#conventions-de-workflow), sans recopier leurs procédures dans cette documentation.
+les [règles du projet](../../AGENTS.md#6-processus-de-développement), sans recopier leurs procédures dans cette documentation.
 
 ## Points de vigilance
 

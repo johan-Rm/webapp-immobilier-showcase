@@ -11,7 +11,7 @@ make worktree-list
 
 Le créateur ne lance pas de services et ne copie aucun secret. Une relance réutilise la branche déjà sortie et conserve les fichiers. Les dossiers occupés ou étrangers sont refusés.
 
-Le routage des missions est défini dans [AGENTS.md](../../AGENTS.md#conventions-de-workflow).
+Le routage des missions est défini dans [AGENTS.md](../../AGENTS.md#6-processus-de-développement).
 
 Depuis la racine, sans changer de dossier :
 
