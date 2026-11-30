@@ -38,3 +38,28 @@ La validation d’ensemble examine aussi les interactions entre les cartes et le
 ## Vérification et livraison
 
 Le 30 novembre 2026, l’humain valide la consolidation complète examinée sur `eea64dc6395d09fb6846dbbd4ee3d61d498ef34b`, avec les limites présentées : activation effective du hook et de l’instruction conditionnelle, et disponibilité des agents dans l’interface non démontrées. Les 30 contrôles de la suite manuelle transmis réussissent sur ce SHA. Le test Dev Book précédemment échoué sur `735444b0a4a41a91d3e039d613bb1817910afeef` a été corrigé puis réussi. La livraison reste à réaliser.
+
+```contribution-json
+{
+  "version": 1,
+  "corrections": [
+    {
+      "chemins": ["AGENTS.md", ".codex/AGENTS.md", "codebase-integrity/README.md", "codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py", "codebase-integrity/domaines/fiabilite-verifications/tests/test_docs.py"],
+      "convention": "codebase-integrity/README.md#contrôles-existants",
+      "controles": ["codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py", "codebase-integrity/domaines/fiabilite-verifications/tests/test_docs.py"]
+    },
+    {
+      "chemins": ["codebase-integrity/domaines/construction-livraison/scripts/check_devbook.py", "codebase-integrity/domaines/construction-livraison/tests/test_devbook.py"],
+      "convention": "codebase-integrity/README.md#contributions",
+      "controles": ["codebase-integrity/domaines/construction-livraison/scripts/check_devbook.py", "codebase-integrity/domaines/construction-livraison/tests/test_devbook.py"]
+    }
+  ],
+  "accompagnements": [
+    {
+      "chemins": [".codex/hooks.json", ".codex/instructions/readme-test.instructions.md", ".github/agents/consolidation.agent.md", ".github/agents/development.agent.md", "docs/1.getting-started/ai-workflow.md", "docs/1.getting-started/worktrees.md"],
+      "motif": "Adapter les agents et les liens, et conserver les configurations de test demandées."
+    }
+  ],
+  "sans_correction": ""
+}
+```
