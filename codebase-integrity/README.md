@@ -20,7 +20,7 @@ Les contributions respectent leur **boucle de travail**, leur **périmètre** et
 - **Protection des contrôles** : une contribution de développement ne modifie pas l’outillage Codebase Integrity. Les modifications des conventions et des contrôles passent par une consolidation.
 - **Déclaration de consolidation** : chaque chemin modifié est associé à sa convention et à un contrôle ajouté ou modifié. Les accompagnements sont justifiés séparément ; seules les demandes et cartes référencées sont exemptées de cette déclaration.
 - **Plage vérifiée** : la plage de commits est explicite. Les commits antérieurs hors plage ne sont pas contrôlés rétroactivement ; les commits de fusion sont refusés dans la contribution.
-- **Indépendance du vérificateur** : le contrôle local de contribution utilise le vérificateur extrait de la base d’intégration, jamais celui proposé par la contribution candidate.
+- **Indépendance du vérificateur** : le contrôle local de contribution utilise le vérificateur extrait de la base d’intégration. Pour la transition de DEM-032 uniquement, il vérifie d’abord le commit de contrôle avec la base, puis la suite avec le contrôle de ce commit après examen humain explicite.
 - **Intégrité des résultats** : ne pas modifier un contrôle pour contourner un échec. Une réussite technique ne vaut pas validation humaine.
 
 ### Worktrees et environnements

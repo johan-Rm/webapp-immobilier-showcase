@@ -209,6 +209,50 @@ class Contributions(unittest.TestCase):
             with self.subTest(control=control), self.assertRaises(ValueError):
                 self.check()
 
+    def test_migrated_convention_requires_safe_existing_source_and_anchor(self):
+        self.corrective()
+        self.write('docs/10.conventions-techniques/infra.md',
+                   '# Infrastructure\n\n## Conventions techniques\n\n### Contrat\nRègle.\n')
+        self.manifest['corrections'][0]['convention'] = 'docs/10.conventions-techniques/infra.md#contrat'
+        self.manifest['accompagnements'] = [{'chemins': ['docs/10.conventions-techniques/infra.md'],
+                                            'motif': 'Convention migrée'}]
+        self.metadata()
+        self.commit()
+        self.assertEqual(self.check(), 1)
+        for target in ('docs/10.conventions-techniques/infra.md#absente',
+                       'docs/10.conventions-techniques/absent.md#contrat',
+                       'docs/10.conventions-techniques/index.md#contrat',
+                       'docs/10.conventions-techniques/../infra.md#contrat',
+                       'docs/autre.md#contrat'):
+            self.manifest['corrections'][0]['convention'] = target
+            self.metadata()
+            self.commit()
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.check()
+
+    def test_transition_uses_two_policies_and_refuses_unrelated_commit(self):
+        path = trusted.MODULE_PATHS['check_contributions.py']
+        self.write(path, (self.root / path).read_text() + '\n# transition\n')
+        policy = self.commit('refactor(OPS-121): adapter le contrôle\n\nDemande : DEM-032')
+        self.write('code.py', 'next\n')
+        head = self.commit('refactor(OPS-122): migrer les conventions\n\nDemande : DEM-032')
+        with patch.object(trusted, 'run') as check:
+            trusted.run_transition(self.root, self.base, head, policy)
+            self.assertEqual(check.call_count, 2)
+            self.assertEqual(check.call_args_list[0].args, (self.root, self.base, policy))
+            self.assertEqual(check.call_args_list[1].args, (self.root, policy, head))
+        with self.assertRaises(ValueError):
+            trusted.run_transition(self.root, self.base, head, 'court')
+        with patch.object(trusted, 'run', side_effect=ValueError('échec')) as check:
+            with self.assertRaisesRegex(ValueError, 'échec'):
+                trusted.run_transition(self.root, self.base, head, policy)
+            self.assertEqual(check.call_count, 1)
+        with self.assertRaisesRegex(ValueError, 'non vides'):
+            trusted.run_transition(self.root, self.base, head, head)
+        self.write('code.py', 'unrelated\n')
+        other = self.commit('feat(OPS-079): modifier\n\nDemande : DEM-001')
+        with self.assertRaisesRegex(ValueError, 'réservée'):
+            trusted.run_transition(self.root, self.base, other, policy)
     def test_coverage_unknown_and_duplicate_paths(self):
         self.corrective()
         for paths in (['code.py'], ['code.py', 'test.py', 'absent'], ['code.py', 'code.py']):

@@ -111,7 +111,12 @@ def paths_list(value):
 def convention(repo, tree, target):
     require(isinstance(target, str) and target.count('#') == 1, 'référence de convention invalide')
     name, anchor = target.split('#')
-    require(PurePosixPath(name).name == 'README.md' and anchor, 'convention attendue dans un README avec ancre')
+    path_name(name)
+    path = PurePosixPath(name)
+    migrated = (path.is_relative_to('docs/10.conventions-techniques')
+                and path.suffix == '.md' and path.name != 'index.md')
+    require((path.name == 'README.md' or migrated) and anchor,
+            'convention attendue dans un README ou le dossier des conventions avec ancre')
     text = docs.without_fences(content(repo, tree, name))
     section = re.search(r'^## Conventions techniques\s*\n(.*?)(?=^#{1,2} |\Z)', text, re.M | re.S)
     # Garder le préfixe conserve les suffixes des titres déjà rencontrés.

@@ -120,3 +120,67 @@ Le workflow GitHub `ai-development-engineering.yml` extrait le contrôle des com
 Les cartes couvrent les six axes confirmés. OPS-121 précède OPS-122 et appartient à la même livraison. La compatibilité du contrôle final avec la base doit être démontrée ; elle n’est pas acquise. Les dépendances indiquées sont des tâches à valider, sans SHA inventé. La migration de la configuration conserve l’emplacement comme option à examiner, sans décision imposée. Aucun travail d’implémentation, verdict ou commit n’a été effectué.
 
 Précision humaine : le déplacement des README et l’adaptation des contrôles documentaires, du registre, des liens et de leurs tests sont consignés dans la même tâche OPS-122. OPS-121 reste la tâche préalable de contrôle de contribution demandée avant la migration.
+
+## Déclaration de contribution
+
+```contribution-json
+{
+  "version": 1,
+  "corrections": [
+    {
+      "chemins": [
+        "Makefile",
+        "codebase-integrity/domaines/construction-livraison/scripts/check_runtime.py",
+        "codebase-integrity/domaines/construction-livraison/scripts/environment.py",
+        "codebase-integrity/domaines/construction-livraison/scripts/worktrees.py",
+        "codebase-integrity/domaines/construction-livraison/tests/test_environment.py",
+        "codebase-integrity/domaines/construction-livraison/tests/test_layer_routing.py",
+        "codebase-integrity/domaines/construction-livraison/tests/test_worktrees.py",
+        "infra/config/layer-routing.json",
+        "infra/config/layers.json",
+        "infra/make/Makefile.ai-development-engineering",
+        "infra/make/Makefile.dev",
+        "infra/scripts/check-dashboard-lane.py",
+        "infra/scripts/demand_environment.py",
+        "infra/scripts/fixture_container.py",
+        "infra/scripts/lanes.py",
+        "infra/tests/test_lanes.py"
+      ],
+      "convention": "codebase-integrity/README.md#worktrees-et-environnements",
+      "controles": [
+        "codebase-integrity/domaines/construction-livraison/tests/test_worktrees.py",
+        "infra/tests/test_lanes.py"
+      ]
+    },
+    {
+      "chemins": [
+        "codebase-integrity/domaines/construction-livraison/scripts/check_contributions.py",
+        "codebase-integrity/domaines/construction-livraison/scripts/contribution.py",
+        "codebase-integrity/domaines/construction-livraison/tests/test_contributions.py"
+      ],
+      "convention": "codebase-integrity/README.md#contributions",
+      "controles": [
+        "codebase-integrity/domaines/construction-livraison/tests/test_contributions.py"
+      ]
+    }
+  ],
+  "accompagnements": [
+    {
+      "chemins": [
+        "dev-book/tasks/OPS-120-verifier-configuration-codex.md",
+        "dev-book/tasks/OPS-122-migrer-readme-conventions.md",
+        "AGENTS.md",
+        "codebase-integrity/README.md",
+        "codebase-integrity/conventions.json",
+        "docs/1.getting-started/worktrees.md",
+        "docs/2.architecture/14.site-layers.md",
+        "docs/controles/controle-contributions.md",
+        "docs/controles/executer-controles.md",
+        "docs/controles/perimetre-controles-frontend.md"
+      ],
+      "motif": "Actualiser les conventions, le registre et les guides pour les changements de la demande"
+    }
+  ],
+  "sans_correction": ""
+}
+```

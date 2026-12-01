@@ -8,6 +8,16 @@ Depuis la racine du worktree concerné, la commande `make contribution-check BAS
 
 Les [conventions de contribution](../../codebase-integrity/README.md#contributions) définissent les exigences applicables. Les résultats du contrôle ne remplacent pas le verdict humain.
 
+## Transition des conventions DEM-032
+
+Pour cette seule demande, après examen humain du commit qui adapte le contrôle de contribution, vérifier les deux plages depuis le worktree de la demande :
+
+```bash
+python3 -B codebase-integrity/domaines/construction-livraison/scripts/contribution.py --repo . --base <sha-develop> --head <sha-final> --transition-policy-sha <sha-controle-examine>
+```
+
+La première plage utilise le contrôle de `develop` jusqu’au commit indiqué ; la seconde utilise celui de ce commit. Les deux plages doivent être non vides et successives. Le commit intermédiaire doit modifier le contrôle, tous les commits de la plage doivent référencer DEM-032 et l’humain examine explicitement son contenu. Le succès ne remplace ni cet examen ni la validation de la demande.
+
 ## Publication et clôture d’un espace de demande
 
 Après vérification de la cible distante, exécuter depuis la racine du dépôt
