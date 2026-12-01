@@ -47,8 +47,7 @@ META = {
     'conventions-tests-services': ('Services', 'Conventions', 'Indépendance du framework', 'Vérificateur spécifique', 'Bloquant'),
     'conventions-tests-architecture': ('Architecture', 'Conventions', 'Imports des services', 'dependency-cruiser', 'Bloquant'),
     'conventions-tests-contracts': ('Contrats', 'Conventions', 'Reproductibilité locale', 'Générateur YAML', 'Bloquant'),
-    'conventions-tests-docs': ('Documentation', 'Conventions', 'Registre, demandes et README', 'Python', 'Bloquant'),
-    'conventions-tests-devbook': ('Traces', 'Conventions', 'Métadonnées et verdicts des cartes', 'Python', 'Bloquant'),
+    'conventions-tests-docs': ('Documentation', 'Conventions', 'Registre, documentation et README', 'Python', 'Bloquant'),
     'internal-tests-verifiers': ('Vérificateurs', 'Fiabilité des outils', 'Fonctionnement des vérificateurs', 'Python / Vitest / Bun', 'Bloquant'),
     'internal-tests-demand-management': ('Demandes', 'Tests internes', 'Gestion des demandes', 'Python unittest', 'Bloquant'),
     'checks-prepare': ('Préparation', 'Environnement', 'Réutiliser ou construire l’image', 'Docker Compose', 'Prérequis'),
@@ -119,10 +118,7 @@ DESCRIPTIONS = {
         'Génère deux fois les contrats YAML locaux dans des environnements isolés et compare les résultats pour vérifier leur reproductibilité.'
     ),
     'conventions-tests-docs': (
-        'Vérifie la cohérence du registre des conventions, les métadonnées des demandes et la conformité des documents et README aux règles documentaires du projet.'
-    ),
-    'conventions-tests-devbook': (
-        'Examine les cartes modifiées depuis l’ancêtre commun de develop et HEAD, ou depuis BASE si fourni, et vérifie leurs métadonnées, leur traçabilité et leurs références de verdict.'
+        'Vérifie la cohérence du registre des conventions, la conformité des documents et README aux règles documentaires du projet.'
     ),
     'internal-tests-verifiers': (
         'Exécute les tests Python, Vitest et Bun de nos vérificateurs sur des exemples conformes, des violations et des exceptions pour contrôler leurs diagnostics et leurs codes de sortie.'
@@ -146,8 +142,6 @@ def precondition(command, env):
         return 'WEBAPP_BASE_URL absente ; préparer un serveur de test séparément.'
     if command == 'internal-tests-components' and env.get('GD_TARGET', 'showcase-immobilier') != 'dashboard':
         return 'Le pilote de composants est disponible uniquement avec GD_TARGET=dashboard.'
-    if command == 'conventions-tests-devbook' and not env.get('BASE'):
-        return 'BASE absente ; fournir le SHA de départ des traces à vérifier.'
     return None
 
 
@@ -163,20 +157,6 @@ def details(text, failed):
                     errors.append(lines[index + 1])
         summary = (errors[:8] if errors else lines[-6:]) + summary[-2:]
     return list(dict.fromkeys(summary))[-10:]
-
-
-def resolve_devbook_base(env):
-    if env.get('BASE'):
-        return None
-    try:
-        result = subprocess.run(['git', 'merge-base', 'develop', 'HEAD'], cwd=ROOT,
-                                capture_output=True, text=True, check=False)
-    except OSError:
-        return 'Base Git inaccessible ; vérifier Git ou fournir BASE=<SHA>.'
-    if result.returncode or not result.stdout.strip():
-        return 'Impossible de déterminer la base commune de develop et HEAD ; vérifier develop ou fournir BASE=<SHA>.'
-    env['BASE'] = result.stdout.strip()
-    return None
 
 
 LIGHTHOUSE_CATEGORIES = (
@@ -219,8 +199,7 @@ def lighthouse_scores(log, target, profile, color):
 
 def run(command, argv, env=None, report_root=None):
     env = dict(os.environ if env is None else env)
-    base_error = resolve_devbook_base(env) if command == 'conventions-tests-devbook' else None
-    target = 'dépôt' if command == 'conventions-tests-devbook' else env.get('GD_TARGET') or 'showcase-immobilier'
+    target = env.get('GD_TARGET') or 'showcase-immobilier'
     profile = env.get('PROFILE', '')
     category, kind, subject, tools, level = META[command]
     color = supports_color(sys.stdout, env)
@@ -237,8 +216,6 @@ def run(command, argv, env=None, report_root=None):
     for label, value in zip(('Catégorie', 'Type de contrôle', 'Ce qu’on vérifie', 'Commandes Make', 'Outils', 'Niveau'),
                             (category, kind, subject, f'make {command}', tools, level)):
         print(paint(f'{label:18}', 'gray', color) + ' │ ' + value, flush=True)
-    if command == 'conventions-tests-devbook':
-        print('Base Git           │ ' + (env.get('BASE') or 'indisponible'), flush=True)
     print('Cible              │ ' + target + (f' ; profil {profile}' if profile else ''), flush=True)
     print(paint('═' * 88, 'brand', color), flush=True)
     directory = Path(report_root) if report_root else ROOT / 'webapp/.tmp/quality/console'
@@ -246,7 +223,7 @@ def run(command, argv, env=None, report_root=None):
     session = Path(tempfile.mkdtemp(prefix=command + '-', dir=directory))
     log = session / 'output.log'
     start = time.monotonic()
-    missing = base_error or precondition(command, env)
+    missing = precondition(command, env)
     code, state = 2, 'NON EXÉCUTÉ'
     interrupted = False
     if missing:

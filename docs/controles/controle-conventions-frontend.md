@@ -18,7 +18,6 @@ Les commandes de contrôle démarrent par une description INFO en bleu dans un t
 
 `make conventions-all` conserve la sortie Docker complète dans un journal temporaire et présente un résultat synthétique. Lorsque le fichier d’environnement manque ou que l’exécutable est absent, le statut est NON EXÉCUTÉ et le code de sortie reste non nul. Il ne crée pas ce fichier. Le contrôle SOLID présente toutes les erreurs jusqu’à huit, puis les trois premières au-delà ; sans erreur, il applique la même limite aux avertissements et conserve tous les résultats dans `webapp/.tmp/quality/solid.json`.
 
-Pour les traces, utiliser une base réelle : `make conventions-tests-devbook BASE="$(git rev-parse develop)"`. Les chevrons de la notation illustrative BASE=<SHA> ne constituent pas une commande shell exécutable.
 
 ## Erreurs bloquantes
 

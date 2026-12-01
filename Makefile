@@ -33,7 +33,6 @@ help:
 	@printf "  %-32s %s\n" "conventions-tests-architecture" "Graphe des imports des services"
 	@printf "  %-32s %s\n" "conventions-tests-contracts" "Reproductibilité des contrats locaux"
 	@printf "  %-32s %s\n" "conventions-tests-docs" "Registre, demandes et documentation"
-	@printf "  %-32s %s\n" "conventions-tests-devbook" "Traces des cartes ; base automatique"
 	@printf "  %-32s %s\n" "conventions-tests-types-placement" "Placement des types"
 	@printf "  %-32s %s\n" "conventions-tests-images" "Images Vue"
 	@printf "  %-32s %s\n" "conventions-tests-business-logic" "Logique des composants"

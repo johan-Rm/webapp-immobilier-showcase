@@ -10,7 +10,6 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 STEPS = (
     ('Registre des conventions', 'Vérifie la cohérence des références et des déclarations des contrôles dans le registre.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_registry.py'),
-    ('Demandes et cartes', 'Vérifie la déclaration du type des demandes.', 'codebase-integrity/domaines/construction-livraison/scripts/check_demands.py'),
     ('Documentation et conventions', 'Vérifie les règles documentaires ; les écarts existants font échouer cette étape.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py'),
     ('Noms runtime', 'Vérifie les commandes runtime et leurs références actives.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_runtime_names.py'),
 )
@@ -38,7 +37,7 @@ def main():
     total = len(STEPS)
     print(f'Conventions documentaires et registre — {total} étapes\n', flush=True)
     print('Contexte : ' + str(ROOT) + '\n', flush=True)
-    print(style('INFO — Applique les conventions du registre, des demandes et des documents ; les tests des vérificateurs se lancent séparément avec make internal-tests-verifiers.', 'blue') + '\n', flush=True)
+    print(style('INFO — Applique les conventions du registre et des documents ; les tests des vérificateurs se lancent séparément avec make internal-tests-verifiers.', 'blue') + '\n', flush=True)
     for number, (title, explanation, script) in enumerate(STEPS, 1):
         print(style(f'[{number}/{total}] EN COURS — {title}', 'blue'), flush=True)
         print('  ' + style(explanation, 'gray'), flush=True)

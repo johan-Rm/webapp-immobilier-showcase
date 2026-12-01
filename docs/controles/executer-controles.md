@@ -4,7 +4,7 @@
 
 ## Organisation des outils
 
-Les [conventions Codebase Integrity](../10.conventions-techniques/codebase-integrity.md#organisation) définissent la répartition des responsabilités. Dans `codebase-integrity/`, chaque domaine porte ses scripts sous `domaines/<domaine>/scripts/`, leurs tests sous `tests/` et les paramètres déclaratifs dans `regles.yaml` lorsqu’ils existent. Les utilitaires communs résident dans `commun/`. Les tests des fonctionnalités Nuxt restent dans `webapp/`.
+Les [conventions Codebase Integrity](../10.conventions-techniques/codebase-integrity/README.md#organisation) définissent la répartition des responsabilités. Dans `codebase-integrity/`, chaque domaine porte ses scripts sous `domaines/<domaine>/scripts/`, leurs tests sous `tests/` et les paramètres déclaratifs dans `regles.yaml` lorsqu’ils existent. Les utilitaires communs résident dans `commun/`. Les tests des fonctionnalités Nuxt restent dans `webapp/`.
 
 ## Préparer et tester les vérificateurs
 
@@ -13,14 +13,13 @@ Depuis la racine, `make internal-tests-verifiers` lance les tests des vérificat
 Depuis la racine du worktree :
 
 - `make integrity-domains` affiche les conventions regroupées par domaine.
-- `make conventions-tests-docs` vérifie le registre, les demandes, la documentation et les README. Ses étapes sont expliquées et un rapport détaillé est conservé pour chacune. Cette commande ne lance pas les tests fonctionnels de l’application.
+- `make conventions-tests-docs` vérifie le registre, la documentation et les README. Ses étapes sont expliquées et un rapport détaillé est conservé pour chacune. Cette commande ne lance pas les tests fonctionnels de l’application.
 - `make internal-tests-verifiers` exécute les tests Python, Vitest et Bun des vérificateurs depuis le dépôt, sans commande Bun à saisir.
 
-Pour contrôler les traces des cartes avec une base explicite, suivre la [procédure de vérification du dev-book](verifier-traces-devbook.md). Les tests Python de ce contrôle sont inclus dans `make internal-tests-verifiers` ; son exécution sur les cartes est distincte.
 
 Pour vérifier une contribution Git, suivre la [procédure de contrôle des contributions](controle-contributions.md), qui définit la commande et l’amorçage initial.
 
-Les [conventions documentaires](../10.conventions-techniques/docs.md#vérification-et-relecture) précisent le périmètre des README. Les commandes des environnements isolés sont décrites dans le [document des worktrees](../1.getting-started/worktrees.md).
+Les [conventions documentaires](../10.conventions-techniques/docs/README.md#vérification-et-relecture) précisent le périmètre des README. Les commandes des environnements isolés sont décrites dans le [document des worktrees](../1.getting-started/worktrees.md).
 
 Les [contrôles frontend AST](controle-conventions-frontend.md) expliquent les erreurs bloquantes, warnings et exemptions de structure, traduction et encapsulation.
 
@@ -45,7 +44,7 @@ Reconstruire les images après modification des sources. L’image contient les 
 
 Six workflows distinguent cadre, outils tiers, conventions, tests internes, runtime et SonarQube. Les contrôles automatiques tournent sur PR et sur push vers develop ou master ; les statuts changent et les protections GitHub doivent être coordonnées sans contournement. Le workflow AIDE exécute séparément `make internal-tests-verifiers` (Python, Vitest et Bun), puis `make conventions-tests-docs`. Les messages de la plage PR sont contrôlés par le vérificateur extrait de la base PR. Le contrôle de contribution local reste distinct et utilise une base explicite.
 
-Fonctions et duplications sont signalées pour chaque cible ; les instructions de débogage restent bloquantes. La couverture est mesurée pour chaque cible avec un résultat informatif, mais une mesure vide ou échouée bloque. Les parcours et charges runtime utilisent uniquement des fixtures locales. Lighthouse, la mutation pilote et la vérification dev-book restent manuels ; la mutation étendue et la charge SaaS sont inactives. Les coûts et protections distants restent à vérifier.
+Fonctions et duplications sont signalées pour chaque cible ; les instructions de débogage restent bloquantes. La couverture est mesurée pour chaque cible avec un résultat informatif, mais une mesure vide ou échouée bloque. Les parcours et charges runtime utilisent uniquement des fixtures locales. Lighthouse et la mutation pilote restent manuels ; la mutation étendue et la charge SaaS sont inactives. Les coûts et protections distants restent à vérifier.
 
 Les versions non livrées des commandes appartiennent au worktree où elles sont implémentées. Une exécution depuis une autre branche peut utiliser une version différente. Les cartes conservent les résultats réellement obtenus et le verdict humain.
 
@@ -90,8 +89,7 @@ Ajouter `GD_TARGET=showcase-immobilier`, `GD_TARGET=client2-immobilier` ou `GD_T
 | `make conventions-tests-services` | Indépendance des services | Analyse statique |
 | `make conventions-tests-architecture` | Imports des services avec dependency-cruiser | Imports Nuxt virtuels signalés séparément |
 | `make conventions-tests-contracts` | Reproductibilité des contrats locaux | Aucun contrôle du Symfony distant |
-| `make conventions-tests-docs` | Registre, demandes, documentation et README | Ne teste pas les fonctionnalités |
-| `make conventions-tests-devbook` | Traces des cartes du dépôt | Base commune develop/HEAD calculée et affichée ; `BASE=<SHA>` facultatif |
+| `make conventions-tests-docs` | Registre, documentation et README | Ne teste pas les fonctionnalités |
 | `make internal-tests-verifiers` | Tests Python, Vitest et Bun des vérificateurs | Exécution locale avec dépendances installées |
 
 
@@ -111,7 +109,7 @@ Après réactivation, depuis la racine du worktree, `smoke` réalise trois requ�
 
 ## Nommage des commandes
 
-Les [conventions d’exécution](../10.conventions-techniques/codebase-integrity.md#exécution-des-contrôles) définissent les préfixes. Le catalogue ci-dessus fournit les commandes directes ; aucun paramètre `FAMILY` n’est nécessaire. Les anciens noms runtime sont supprimés ; les autres délégations de compatibilité restent hors de l’aide. Les preuves historiques conservent les commandes réellement exécutées.
+Les [conventions d’exécution](../10.conventions-techniques/codebase-integrity/README.md#exécution-des-contrôles) définissent les préfixes. Le catalogue ci-dessus fournit les commandes directes ; aucun paramètre `FAMILY` n’est nécessaire. Les anciens noms runtime sont supprimés ; les autres délégations de compatibilité restent hors de l’aide. Les preuves historiques conservent les commandes réellement exécutées.
 
 Les variables d’environnement précédentes ont été retirées sans alias. Pour mettre à jour un script ou un appel Compose, consulter la [correspondance de migration](../../dev-book/tasks/OPS-092-aligner-recettes-controles.md#correspondance-de-migration). Pour chaque exécution navigateur, charge ou Lighthouse, utiliser l’origine annoncée par le serveur de fixtures lorsqu’il est prêt.
 

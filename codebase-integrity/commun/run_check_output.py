@@ -24,7 +24,6 @@ PROFILES = {
     'quality': ('Qualité du code', 'INFO — Bloque les ternaires imbriqués détectés et signale commentaires, profondeur et dettes à relire.'),
     'guards': ('Gardes défensives à examiner', 'INFO — Repère des gardes potentiellement redondantes ; seul l’examen du contrat de type permet de décider de leur suppression.'),
     'services': ('Indépendance des services', 'INFO — Vérifie l’indépendance des services en recherchant les imports de frameworks interdits par les conventions.'),
-    'devbook': ('Traces du dev-book', 'INFO — Vérifie les métadonnées, les références de verdict et la traçabilité des cartes modifiées depuis la base Git explicite.'),
 }
 
 
@@ -48,7 +47,7 @@ def run(profile, command):
     print(title + '\n', flush=True)
     print(paint(description, 'blue', colored) + '\n', flush=True)
     print('Contexte : ' + str(Path.cwd()), flush=True)
-    if profile not in ('devbook', 'conventions', 'tests-python', 'tests-typescript', 'tests-bun', 'lint'):
+    if profile not in ('conventions', 'tests-python', 'tests-typescript', 'tests-bun', 'lint'):
         print('Sources : ' + str(Path(os.environ.get('AIDE_WEBAPP_ROOT', '../webapp')).resolve()), flush=True)
         print('Les autres worktrees ne sont pas intégrés à ces sources.', flush=True)
     print(paint('[1/1] EN COURS — Exécuter le contrôle', 'blue', colored), flush=True)

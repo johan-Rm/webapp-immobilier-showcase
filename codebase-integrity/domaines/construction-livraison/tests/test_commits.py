@@ -66,8 +66,6 @@ class RangeTest(unittest.TestCase):
         self.git('config', 'commit.gpgsign', 'false')
         self.write('base.txt', 'base')
         self.base = self.commit('historique conservé')
-        self.write('dev-book/demand/DEM-024-exemple.md', '# Demande\n- Type : consolidation\n')
-        self.write('dev-book/tasks/OPS-075-exemple.md', '# Carte\n\n- Demande : [DEM-024](../demand/DEM-024-exemple.md).\n\n## Mission\n')
         self.head = self.commit(MESSAGE)
 
     def git(self, *args):
@@ -99,54 +97,6 @@ class RangeTest(unittest.TestCase):
         self.assertEqual(count, 3)
         self.assertEqual(len(errors), 1)
         self.assertIn(bad, errors[0])
-
-    def test_references_use_requested_head_not_dirty_worktree(self):
-        self.write('dev-book/tasks/OPS-075-exemple.md', 'contenu étranger non commité')
-        self.assertEqual(self.check(), ([], 1))
-
-    def test_missing_and_duplicate_documents(self):
-        self.git('rm', 'dev-book/demand/DEM-024-exemple.md')
-        self.commit(MESSAGE)
-        self.assertTrue(self.check()[0])
-        self.write('dev-book/demand/DEM-024-exemple.md', '# Demande')
-        self.write('dev-book/demand/DEM-024-doublon.md', '# Doublon')
-        self.commit(MESSAGE)
-        self.assertTrue(self.check()[0])
-
-    def test_dashboard_card_reference_is_required(self):
-        message = MESSAGE.replace('OPS-075', 'DASH-001')
-        self.commit(message)
-        self.assertTrue(self.check()[0])
-        self.write('dev-book/tasks/DASH-001-exemple.md', '# Carte\n- Demande : DEM-024\n')
-        self.commit(message)
-        self.assertEqual(self.check()[0], [])
-
-    def test_missing_card_and_conflicting_parent(self):
-        self.assertRaises(ValueError, commits.references, self.root, self.head,
-                          ['dev-book/demand/DEM-024-exemple.md'], 'BFF-003', 'DEM-024')
-        self.write('dev-book/tasks/OPS-075-exemple.md', '# Carte\n- Demande : DEM-025\n')
-        self.commit(MESSAGE)
-        self.assertTrue(self.check()[0])
-
-    def test_document_symlink_is_rejected(self):
-        path = self.root / 'dev-book/demand/DEM-024-exemple.md'
-        path.unlink()
-        path.symlink_to('../../base.txt')
-        self.commit(MESSAGE)
-        self.assertTrue(self.check()[0])
-
-    def test_demand_scope_documentary_paths_only(self):
-        self.write('dev-book/demand/DEM-024-exemple.md', '# Demande\nComplément')
-        self.commit('docs(DEM-024): consigner les contrôles')
-        self.assertEqual(self.check()[0], [])
-        self.write('code.py', 'print(1)')
-        self.commit('docs(DEM-024): consigner les contrôles')
-        self.assertIn('hors traces', self.check()[0][0])
-
-    def test_deleted_non_documentary_path_is_rejected(self):
-        self.git('rm', 'base.txt')
-        self.commit('docs(DEM-024): consigner les contrôles')
-        self.assertTrue(self.check()[0])
 
     def test_new_merge_is_rejected(self):
         self.git('branch', 'side')

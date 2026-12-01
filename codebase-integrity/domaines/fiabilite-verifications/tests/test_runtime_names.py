@@ -17,9 +17,6 @@ class RuntimeNamesTests(unittest.TestCase):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text('\n'.join(module.CURRENT))
-            history = root / 'dev-book/tasks/history.md'
-            history.parent.mkdir(parents=True)
-            history.write_text('test-browser')
             self.assertEqual(module.inspect(root), [])
             path = root / module.FILES[0]
             path.write_text(path.read_text() + '\ntest-browser\n')

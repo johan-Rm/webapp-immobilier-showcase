@@ -96,7 +96,7 @@ function contract(files: Record<string, Workflow>): string[] {
     errors.push('fixtures runtime absentes')
   const all = JSON.stringify(files).toLowerCase()
   if (
-    /lighthouse|mutation-extended|saas-api-load|conventions-tests-devbook|verify -- mutation/.test(
+    /lighthouse|mutation-extended|saas-api-load|verify -- mutation/.test(
       all,
     )
   )
