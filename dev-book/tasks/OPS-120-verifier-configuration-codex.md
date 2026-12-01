@@ -6,7 +6,7 @@
 - Session de création : `01a22d27-4c97-7b00-8804-fcf4c6af1b40`
 - Branche : `demands/DEM-032-legacy-conventions`
 - Worktree : `.`
-- État : proposée, vérification humaine en attente.
+- État : examen partiel ; suppression non justifiée, vérification humaine en attente.
 - Chemins autorisés : .codex/config.toml ; documentation et tests associés si nécessaires.
 - Dépendances : Aucune.
 
@@ -18,7 +18,9 @@ Exécuter les contrôles rapides adaptés dans le worktree et vérifier `TEST.md
 
 ## Réalisation et preuves
 
-Non commencée.
+Le fichier du projet déclare une inclusion de contexte ; la recherche textuelle locale n’a pas identifié d’autre lecteur dans le dépôt. La session d’interview a constaté le chargement des instructions en CLI après retrait temporaire du fichier, sans établir le comportement de la fenêtre des agents ni celui d’éventuels outils externes.
+
+La [référence officielle de configuration](https://learn.chatgpt.com/docs/config-file/config-reference) décrit la configuration Codex, mais la recherche effectuée ne démontre pas l’effet de cette inclusion dans la fenêtre des agents. Le fichier est donc conservé, conformément au cadrage : un usage inconnu ne prouve pas l’absence de dépendance. Aucune suppression ni validation fonctionnelle de l’interface n’est annoncée.
 
 ## Verdict humain
 
