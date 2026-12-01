@@ -41,7 +41,9 @@ class Environments(unittest.TestCase):
         wt.git(self.root, 'commit', '-m', 'base')
 
     def lane(self, name='web'):
-        return wt.add(self.root, name, 'layers/' + name, 'develop')[0]
+        path = self.root / 'worktree' / name
+        wt.git(self.root, 'worktree', 'add', '-b', 'layers/' + name, str(path), 'develop')
+        return path
 
     def test_prepare_preserves_existing_values_and_does_not_copy_secrets(self):
         lane = self.lane()

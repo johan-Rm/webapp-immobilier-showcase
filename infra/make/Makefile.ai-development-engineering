@@ -40,14 +40,7 @@ $(aide_operand):
 endif
 export AIDE_OPERAND := $(aide_operand)
 endif
-.PHONY: worktree-add worktree-list lane-env lane-check lane-setup lane-up lane-down aide-check contribution-check
-
-worktree-add:
-	@test -n "$${LAYER}" -a -n "$${BASE}" || { echo 'LAYER et BASE explicites requis'; exit 1; }
-	python3 codebase-integrity/domaines/construction-livraison/scripts/worktrees.py add --layer "$${LAYER}" --branch "layers/$${LAYER}" --base "$${BASE}"
-
-worktree-list:
-	python3 codebase-integrity/domaines/construction-livraison/scripts/worktrees.py list
+.PHONY: lane-env lane-check lane-setup lane-up lane-down aide-check contribution-check
 
 lane-env:
 	python3 codebase-integrity/domaines/construction-livraison/scripts/environment.py prepare --layer "$${LAYER}"

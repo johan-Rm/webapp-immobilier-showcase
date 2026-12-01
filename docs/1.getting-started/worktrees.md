@@ -2,14 +2,7 @@
 
 > Préparer les environnements des demandes et conserver les environnements de couche historiques.
 
-Les commandes suivantes concernent les environnements de couche historiques. Créer une copie uniquement pour une mission affectée, avec une base explicite :
-
-```bash
-make worktree-add LAYER=web BASE=develop
-make worktree-list
-```
-
-Le créateur ne lance pas de services et ne copie aucun secret. Une relance réutilise la branche déjà sortie et conserve les fichiers. Les dossiers occupés ou étrangers sont refusés.
+Les worktrees de couche existants sont conservés. Les nouvelles missions utilisent un worktree de demande.
 
 Le routage des missions est défini dans [AGENTS.md](../../AGENTS.md#6-processus-de-développement).
 
