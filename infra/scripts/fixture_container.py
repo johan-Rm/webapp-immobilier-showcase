@@ -20,7 +20,7 @@ def prepare_test_container(tree, name):
         raise ValueError('Nom occupé par un conteneur étranger ; conservé')
     if state['Status'] == 'running':
         print('INFO — Serveur de test déjà actif ; conservé. '
-              'Consulter lane-logs MODE=test pour son état de préparation.', flush=True)
+              'Consulter les journaux du conteneur pour son état de préparation.', flush=True)
         return True
     if state['Status'] not in ('created', 'exited', 'dead'):
         raise ValueError('Conteneur de test en transition ou suspendu ; conservé')

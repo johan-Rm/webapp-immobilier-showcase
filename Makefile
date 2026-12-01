@@ -19,11 +19,6 @@ help:
 
 	@printf "🔧 Commandes communes\n\n"
 	@printf "  Cadre AIDE : AGENTS.md et skills AIDE\n"
-	@printf "  lane-status [COUCHE]       État local Git, Docker et missions\n"
-	@printf "  lane-up COUCHE             Démarrer une lane ; MODE=dev ou MODE=test\n"
-	@printf "  lane-down COUCHE           Arrêter sa pile, conserver les données\n"
-	@printf "  lane-logs COUCHE           Suivre les logs de sa pile\n"
-	@printf "  lane-rebuild COUCHE        Reconstruire puis relancer\n"
 	@printf "  demands                    Demandes locales non livrées ou état incertain\n"
 	@printf "  tasks [DEM-NNN]            Cartes en cours ou détail d’une demande\n"
 	@printf "\nTests et analyses avec les outils tiers\n"

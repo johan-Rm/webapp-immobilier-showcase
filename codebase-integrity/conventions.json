@@ -257,25 +257,18 @@
       "source": "codebase-integrity/README.md#worktrees-et-environnements",
       "controles": [
         {
-          "id": "aide-environments",
+          "id": "demand-environment",
           "etat": "implémenté",
           "mode": "automatique",
-          "fichier": "codebase-integrity/domaines/construction-livraison/scripts/environment.py",
-          "limite": "Validation des chemins, identités et ports, y compris caches et sessions Dashboard ; les preuves HMR et navigateur restent à établir dans OPS-020, sans isolation de Symfony."
+          "fichier": "infra/scripts/demand_environment.py",
+          "limite": "Isolation locale des demandes et protection des chemins ; les services réels et l’API externe nécessitent une vérification distincte."
         },
         {
-          "id": "worktree-creation",
+          "id": "demand-worktree",
           "etat": "implémenté",
           "mode": "automatique",
-          "fichier": "codebase-integrity/domaines/construction-livraison/scripts/worktrees.py",
-          "limite": "Validation Git et réutilisation des copies ; ne prouve pas la disponibilité humaine de la couche."
-        },
-        {
-          "id": "runtime-isolation",
-          "etat": "implémenté",
-          "mode": "automatique",
-          "fichier": "codebase-integrity/domaines/construction-livraison/scripts/check_runtime.py",
-          "limite": "Deux piles jetables avec une image locale ; test explicite, absent du contrôle rapide aide-check."
+          "fichier": "infra/scripts/demand_worktree.py",
+          "limite": "Contrôles Git et destinations des worktrees de demande ; la disponibilité humaine reste à confirmer."
         }
       ]
     },

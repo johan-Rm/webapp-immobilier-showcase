@@ -6,28 +6,7 @@ Les worktrees de couche existants sont conservés. Les nouvelles missions utilis
 
 Le routage des missions est défini dans [AGENTS.md](../../AGENTS.md#6-processus-de-développement).
 
-Depuis la racine, sans changer de dossier :
-
-```bash
-make lane-status
-make lane-status web
-make lane-up web
-make lane-logs web
-make lane-rebuild web
-make lane-down web
-make demands
-make tasks
-make tasks DEM-006
-```
-
-Les commandes de services ciblent le worktree Git enregistré de la couche déclarée
-selon [la configuration des couches](../../infra/config/layers.json). `up` démarre le
-serveur avec rechargement automatique ; `rebuild` reconstruit et recrée ce service.
-Un environnement absent ou incohérent provoque un diagnostic avec la préparation
-à lancer : aucune création automatique. Une seule action et un seul argument sont
-acceptés ; ne pas combiner l’argument positionnel avec `LAYER`. Les anciennes formes
-`make lane-up LAYER=web` et les appels depuis le worktree restent utilisables.
-L’arrêt conserve les données ; les logs suivent toute la pile jusqu’à Ctrl+C.
+Depuis la racine, les commandes `make demands`, `make tasks` et `make tasks DEM-006` affichent les demandes et cartes.
 
 `demands` et `tasks` lisent le tmp du principal, les demandes versionnées et les
 cartes de tous les worktrees locaux, y compris les cartes non commitées. Les copies
@@ -37,16 +16,6 @@ la demande de la vue courante malgré les anciens états « à livrer » ; le fi
 `tasks DEM-NNN` permet aussi de consulter une demande déjà livrée. Sans preuve de
 clôture reconnue, la demande reste affichée avec son état déclaré, à examiner.
 Ces vues ne modifient aucun état et n’effectuent aucun fetch.
-
-`lane-status` affiche toutes les couches déclarées ou celle passée en argument :
-branche et HEAD, changements indexés/non indexés/non suivis, conteneurs Compose et
-cartes des demandes sans clôture reconnue. Les chemins sources et contradictions
-restent visibles. Sans carte identifiée, la disponibilité reste inconnue.
-Cette lecture fonctionne sans `.env` ; elle ne crée rien et n’effectue aucun fetch.
-Les projets Docker attendus sont calculés selon l’identité isolée du dépôt et de
-la couche. Un conteneur arrêté reste visible ; un projet absent et un daemon
-inaccessible sont distingués. Les conteneurs portant un nom de projet personnalisé
-hors de cette convention ne sont pas attribués automatiquement à une couche.
 
 ## Espaces documentaires de demande
 
@@ -84,44 +53,4 @@ Prérequis : deux worktrees de demande distincts, Docker et Compose disponibles,
 
 Consigner les étapes dans le journal et suivre le [contrôle des contributions](../controles/controle-contributions.md#publication-et-clôture-dun-espace-de-demande) pour la clôture après squash. Une activité humaine sur le worktree ne peut pas être déduite de sa propreté Git.
 
-Le mode test démarre le service `app-test` du Compose commun, avec une image préparée depuis la couche et un port propre à celle-ci.
-
 L’API Symfony reste extérieure : les écritures exigent un projet de test explicitement affecté.
-
-Pour vérifier deux piles avec une image locale existante, sans téléchargement ni construction :
-
-```bash
-make aide-runtime-check IMAGE=showcase-immobilier-dev-webapp-localhost:latest
-```
-
-Le contrôle utilise un snapshot temporaire sans les `.env` locaux, lance Web et BFF,
-compare leurs réponses et écritures, puis arrête ses conteneurs. Il conserve le snapshot
-en cas d’échec pour diagnostic et le supprime en cas de succès.
-
-Les deux sites SSR d’une couche utilisent son même port public isolé, distingués
-par les domaines du [guide des layers](../2.architecture/14.site-layers.md).
-`make dev-check-ssr` découvre ce port auprès du Nginx de la pile courante.
-
-Pour le SSR depuis un worktree de demande, utiliser les commandes de demande ci-dessus.
-
-Dashboard possède désormais son périmètre frontend et ses tests dédiés dans la
-configuration ; l’affectation temporaire à Web de DEM-005 prend fin sans modifier
-les cartes historiques. Son worktree sera créé après validation des cartes de
-configuration et de services de DEM-007. `devComposeFile` et `devServices` déclarent
-sa composition de développement, utilisée par `lane-up`, `lane-rebuild`,
-`lane-down` et `lane-logs`.
-Sans ces champs, les commandes conservent `infra/docker/docker-compose.dev.yml`
-et le service `webapp-localhost`.
-
-La composition Dashboard démarre uniquement Nuxt et Nginx ; sa configuration de
-proxy relaie les WebSockets, conserve le Host et refuse les autres hôtes (421).
-Les URL sont dans le [guide des sites](../2.architecture/14.site-layers.md#construire-et-déployer).
-Les sorties `dashboard/.nuxt`, `dashboard/.output`, les caches et sessions locaux
-sont vérifiés contre les liens symboliques avant préparation ou démarrage.
-Le provisionnement et la preuve navigateur sont consignés dans OPS-020.
-Le smoke reproductible utilise un commit validé, deux images locales, Playwright
-et Chromium installés : `python3 infra/scripts/check-dashboard-lane.py --help`.
-Il vérifie les deux accès HMR, la conservation du formulaire, les conteneurs,
-l’isolation Web/Dashboard et les commandes, puis nettoie ses seules ressources.
-Le worktree réel Dashboard reste arrêté après contrôle, avec son environnement
-et ses données conservés ; les tests n’affectent aucune mission frontend.

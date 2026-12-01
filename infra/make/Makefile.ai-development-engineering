@@ -3,25 +3,17 @@ export LAYER BASE HEAD IMAGE MODE GD_TARGET
 export AIDE_REPO := $(CURDIR)
 
 # Un seul verbe et au plus un argument positionnel ; aucune règle attrape-tout.
-aide_actions := $(filter lane-up lane-down lane-logs lane-rebuild lane-status demands tasks,$(MAKECMDGOALS))
+aide_actions := $(filter demands tasks,$(MAKECMDGOALS))
 ifneq ($(strip $(aide_actions)),)
 ifneq ($(words $(aide_actions)),1)
-$(error Choisir une seule commande de lane ou de consultation)
+$(error Choisir une seule commande de consultation)
 endif
 aide_operand := $(filter-out $(aide_actions),$(MAKECMDGOALS))
 ifneq ($(filter-out 0 1,$(words $(aide_operand))),)
-$(error Une seule couche ou demande est permise)
+$(error Une seule demande est permise)
 endif
 ifneq ($(strip $(aide_operand)),)
-ifneq ($(strip $(LAYER)),)
-$(error Ne pas combiner argument positionnel et LAYER)
-endif
-ifneq ($(filter lane-up lane-down lane-logs lane-rebuild lane-status,$(aide_actions)),)
-aide_layers := $(shell python3 -c 'import json; print(" ".join(json.load(open("infra/config/layers.json"))["layers"]))')
-ifeq ($(filter $(aide_layers),$(aide_operand)),)
-$(error Couche inconnue ; consulter infra/config/layers.json)
-endif
-else ifeq ($(aide_actions),tasks)
+ifeq ($(aide_actions),tasks)
 aide_number := $(patsubst DEM-%,%,$(aide_operand))
 aide_nondigits := $(subst 9,,$(subst 8,,$(subst 7,,$(subst 6,,$(subst 5,,$(subst 4,,$(subst 3,,$(subst 2,,$(subst 1,,$(subst 0,,$(aide_number)))))))))))
 ifneq ($(aide_nondigits),)
@@ -40,23 +32,7 @@ $(aide_operand):
 endif
 export AIDE_OPERAND := $(aide_operand)
 endif
-.PHONY: lane-up lane-down aide-check contribution-check
-
-lane-up:
-	@python3 -B infra/scripts/lanes.py up
-
-lane-down:
-	@python3 -B infra/scripts/lanes.py down
-
-.PHONY: lane-logs lane-rebuild lane-status demands tasks
-lane-logs:
-	@python3 -B infra/scripts/lanes.py logs
-
-lane-rebuild:
-	@python3 -B infra/scripts/lanes.py rebuild
-
-lane-status:
-	@python3 -B infra/scripts/lanes.py status
+.PHONY: aide-check contribution-check demands tasks
 
 demands:
 	@python3 -B infra/scripts/demand_status.py demands
@@ -70,11 +46,6 @@ _output-conventions-tests-docs:
 contribution-check:
 	@test -n "$${BASE}" || { echo 'BASE explicite requise'; exit 1; }
 	python3 codebase-integrity/domaines/construction-livraison/scripts/contribution.py --repo "$${AIDE_REPO}" --base "$${BASE}" --head "$${HEAD:-HEAD}"
-
-.PHONY: aide-runtime-check
-aide-runtime-check:
-	@test -n "$${IMAGE}" || { echo 'IMAGE locale existante requise'; exit 1; }
-	python3 codebase-integrity/domaines/construction-livraison/scripts/check_runtime.py --image "$${IMAGE}"
 
 .PHONY: integrity-domains
 integrity-domains:

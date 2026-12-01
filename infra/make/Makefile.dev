@@ -511,12 +511,7 @@ _lane-test-down:
 	@$(CHECKS_INFO) "INFO — Arrête uniquement le conteneur de fixtures $(CHECKS_FIXTURE_NAME)."
 	@$(CHECKS_DOCKER) stop --timeout 15 "$(CHECKS_FIXTURE_NAME)"
 
-.PHONY: _lane-test-up _lane-test-down _lane-test-logs _lane-test-status
-_lane-test-logs:
-	@$(CHECKS_DOCKER) logs --follow --tail 200 "$(CHECKS_FIXTURE_NAME)"
-
-_lane-test-status:
-	@$(CHECKS_DOCKER) ps --all --filter "name=^/$(CHECKS_FIXTURE_NAME)$$" --format 'table {{.Names}}\t{{.Status}}'
+.PHONY: _lane-test-up _lane-test-down
 
 .PHONY: conventions-tests-types-placement _output-conventions-tests-types-placement
 conventions-tests-types-placement:
