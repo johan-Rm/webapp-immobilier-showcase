@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 import unittest
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'infra/config/layers.json').is_file())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'infra/config/layer-routing.json').is_file())
 
 class LayerRouting(unittest.TestCase):
     def test_frontend_and_infrastructure_have_distinct_owners(self):
-        config = json.loads((ROOT / 'infra/config/layers.json').read_text())
+        config = json.loads((ROOT / 'infra/config/layer-routing.json').read_text())
         def owner(path):
             matches = [(len(prefix), name) for name, layer in config['layers'].items()
                        for prefix in layer.get('paths', []) if path.startswith(prefix)]
@@ -30,16 +30,12 @@ class LayerRouting(unittest.TestCase):
         self.assertEqual(owner('webapp/tests/e2e/other.spec.ts'), 'web')
 
     def test_stable_identifiers_and_dashboard_runtime_declaration(self):
-        layers = json.loads((ROOT / 'infra/config/layers.json').read_text())['layers']
+        layers = json.loads((ROOT / 'infra/config/layer-routing.json').read_text())['layers']
         for name, number, prefix in [('web', 1, 'WEB'), ('bff', 2, 'BFF'),
                                       ('domaine', 3, 'DOM'), ('devops', 4, 'OPS'),
                                       ('dashboard', 5, 'DASH')]:
             self.assertEqual(layers[name]['id'], number)
             self.assertEqual(layers[name]['prefix'], prefix)
-            self.assertEqual(layers[name]['branch'], 'layers/' + name)
-        self.assertEqual(layers['dashboard']['devComposeFile'],
-                         'infra/docker/docker-compose.dashboard-dev.yml')
-        self.assertEqual(layers['dashboard']['devServices'], ['webapp-localhost', 'nginx'])
-        for name in ('web', 'bff', 'domaine', 'devops'):
-            self.assertNotIn('devComposeFile', layers[name])
-            self.assertNotIn('devServices', layers[name])
+
+if __name__ == '__main__':
+    unittest.main()
