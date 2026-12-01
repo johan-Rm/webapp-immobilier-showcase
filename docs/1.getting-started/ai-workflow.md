@@ -21,7 +21,7 @@ L'assistant qualifie d'abord la demande, puis lit la source qui en est propriét
 | ------------------------------------------------ | ------------------------------------------------- |
 | Architecture ou structure                        | `docs/2.architecture/`                            |
 | Convention transverse par thème                  | `docs/`                                           |
-| Règle opérationnelle d'un dossier                | `README.md` du dossier (co-localisé avec le code) |
+| Règle opérationnelle d'un dossier                | document du dossier dans les conventions techniques |
 | Feature ou correction formalisée                 | `dev-book/tasks/`                                 |
 | Opération exceptionnelle / maintenance contrôlée | `dev-book/runbooks/`                              |
 | Intention locale d'un bloc complexe              | commentaire dans le code                          |
@@ -34,23 +34,14 @@ globale que si nécessaire. Il ne charge jamais toute la documentation par défa
 1. Le fichier de gouvernance `AGENTS.md` et le skill applicable.
 2. Les seuls fichiers `docs/2.architecture/` liés au périmètre modifié.
 3. La section `docs/` thématique si une convention transverse est concernée.
-4. Le `README.md` local du dossier modifié.
+4. Le document de conventions du dossier modifié.
 5. La tâche `dev-book/tasks/` correspondante si le changement est formalisé.
 
-Les sources `docs/` utilisent un `index.md` comme point d'entrée de section. Les `README.md`
-sont co-localisés avec le code (un par dossier : `app/`, `app/components/`, `services/`,
-`server/`, `shared/`…) et portent les conventions opérationnelles au plus près des fichiers.
+Les sources `docs/` utilisent un `index.md` comme point d’entrée de section. Les conventions des dossiers sont regroupées dans la section des conventions techniques.
 
-## README de dossier : un contrat contrôlé
+## Conventions de dossier
 
-Le `README.md` d'un dossier n'est pas de la documentation passive. Il suit un modèle strict à
-deux chapitres : **Rôle et responsabilités** puis **Conventions techniques**. Les conventions
-techniques automatisables sont protégées par la CI : chaque convention courte est formalisée
-en règle YAML, vérifiée par un script, et bloque le merge si elle échoue.
-
-C'est le principal garde-fou du code généré par l'IA. La boucle complète (README → `docs/` →
-règle YAML → script CI → gate avant merge) est documentée dans son propriétaire :
-[../3.application/ci-conventions-validation.md](../3.application/ci-conventions-validation.md).
+Chaque document de conventions conserve les responsabilités et règles du dossier concerné. Le registre indique les contrôles existants et leurs limites ; une convention ne dispose pas nécessairement d’un contrôle automatique.
 
 ## Workflow de delivery
 
@@ -73,8 +64,7 @@ règle YAML → script CI → gate avant merge) est documentée dans son propri�
 Chaque information a un propriétaire principal. Les autres documents renvoient vers cette
 source au lieu de recopier le contenu.
 
-- Un `README.md` local peut rappeler une convention courte et pointer vers
-  `docs/2.architecture/`.
+- Les guides renvoient vers le document de conventions concerné, sans recopier la règle.
 - Une tâche `dev-book/tasks/` peut lister la documentation à mettre à jour, mais ne devient
   pas la documentation durable.
 - Un runbook ne remplace pas une tâche : il documente une opération exceptionnelle à

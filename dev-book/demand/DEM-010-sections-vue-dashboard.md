@@ -1,7 +1,7 @@
 # DEM-010 — Consolider la convention des sections script setup du dashboard
 
 - Type : consolidation
-- Référence : [dev-book](../README.md).
+- Référence : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Session de création : 01a1d56d-446b-7931-bf53-7687a7d10912
 - Date : 2026-11-13
 - État : vérification globale validée ; livraison en attente.
@@ -58,7 +58,7 @@ la règle retenue ; aucune de ces options n’est adoptée ici.
 DevOps, dépendances par commits et chemins exacts seront établis à l’analyse,
 après disponibilité des couches et examen du résultat de DEM-007. La déclaration
 de contribution devra couvrir les changements réels selon les
-[conventions](../../codebase-integrity/README.md#contributions).
+[conventions](../../docs/10.conventions-techniques/codebase-integrity.md#contributions).
 
 ## Vérification et livraison
 

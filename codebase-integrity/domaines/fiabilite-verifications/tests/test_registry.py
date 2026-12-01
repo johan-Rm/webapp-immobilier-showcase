@@ -24,11 +24,12 @@ class Registry(unittest.TestCase):
         directory = tempfile.TemporaryDirectory(prefix='aide-registry-')
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        (self.root / 'README.md').write_text('# Exemple\n\n## Conventions techniques\n\n### Exigence\n\nRègle locale.\n')
+        (self.root / 'docs/10.conventions-techniques').mkdir(parents=True)
+        (self.root / 'docs/10.conventions-techniques/exemple.md').write_text('# Exemple\n\n## Conventions techniques\n\n### Exigence\n\nRègle locale.\n')
         (self.root / 'check.py').write_text('# contrôle de test\n')
         self.data = {'version': 1, 'domaines': {'architecture': 'Architecture'}, 'conventions': [{
             'id': 'exigence', 'nom': 'Exigence', 'domaine': 'architecture',
-            'source': 'README.md#exigence', 'controles': [{
+            'source': 'docs/10.conventions-techniques/exemple.md#exigence', 'controles': [{
                 'id': 'controle', 'etat': 'implémenté', 'mode': 'automatique',
                 'fichier': 'check.py', 'limite': 'Portée explicitement limitée.'}]}]}
 
@@ -51,7 +52,7 @@ class Registry(unittest.TestCase):
         with self.assertRaises(ValueError): registry.validate(self.root, self.data)
 
     def test_source_must_be_in_a_readme_convention_chapter(self):
-        for reference in ['README.md#absente', 'README.md#exemple', 'README.md', '../README.md#exigence']:
+        for reference in ['docs/10.conventions-techniques/exemple.md#absente', 'docs/10.conventions-techniques/exemple.md#exemple', 'README.md', '../README.md#exigence']:
             self.data['conventions'][0]['source'] = reference
             with self.assertRaises(ValueError): registry.validate(self.root, self.data)
 

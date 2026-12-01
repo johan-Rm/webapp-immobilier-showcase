@@ -1,7 +1,7 @@
 # DEM-006 — Simplifier les commandes des couches
 
 - Type : développement
-- Conventions : [dev-book](../README.md).
+- Conventions : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Session de création : 01a1ce6e-0fd8-7b72-9e6b-c6926289c5fa
 - Date : 2026-11-12
 - État : reconstituée localement sur demands/DEM-006 ; quatre cartes validées ; contrôles qualité, conventions et tests réussis ; livraison en préparation.
@@ -14,7 +14,7 @@
 Le développeur qui pilote les couches depuis la racine doit actuellement préciser
 le chemin du worktree et répéter la couche (`make -C worktree/web lane-up LAYER=web`).
 Permettre un usage courant court, sans déplacement de dossier ni connaissance du chemin.
-Les couches et leurs chemins restent définis par [layers.json](../../infra/config/layers.json).
+Les couches et leurs chemins restent définis par [layers.json](../../infra/config/layer-routing.json).
 Décision corrigée le 2026-11-13 : DEM-006 couvre les couches actuellement déclarées.
 La prise en charge réelle et la vérification de Dashboard relèvent de
 DEM-007 (consolidation distincte, brouillon local `tmp/demande-couche-dashboard.md`) après livraison de DEM-006 ; elles ne la bloquent pas.

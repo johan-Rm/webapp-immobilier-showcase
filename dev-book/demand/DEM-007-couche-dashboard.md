@@ -1,7 +1,7 @@
 # DEM-007 — Dédier une couche de travail au dashboard
 
 - Type : consolidation
-- Conventions : [dev-book](../README.md).
+- Conventions : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Session de création : 01a1ce6e-0fd8-7b72-9e6b-c6926289c5fa
 - Date : 2026-11-12
 - État : reconstituée et validée ; livraison vers develop en cours.
@@ -14,7 +14,7 @@ la reconstitution et son état actuel sont consignés en fin de document.
 ## Constat et références
 
 Le dashboard est une cible Nuxt distincte, mais son frontend relève encore de Web
-dans la [configuration des couches](../../infra/config/layers.json).
+dans la [configuration des couches](../../infra/config/layer-routing.json).
 La dérogation et la consolidation différée sont tracées dans
 [DEM-005](DEM-005-dashboard-saas.md).
 Le développeur souhaite un périmètre de travail autonome avec branche, worktree

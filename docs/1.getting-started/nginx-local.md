@@ -2,7 +2,7 @@
 
 > Préparer les piles serveur locales et distinguer les vérifications de configuration des tests HTTP isolés.
 
-Les [conventions d’infrastructure](../../infra/README.md#conventions-techniques) définissent les exigences de routage et de vérification.
+Les [conventions d’infrastructure](../10.conventions-techniques/infra/README.md#conventions-techniques) définissent les exigences de routage et de vérification.
 
 ## Configuration des hôtes
 

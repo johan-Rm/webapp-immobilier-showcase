@@ -41,7 +41,7 @@ Images par empreinte, ordre texte/image/galerie préservé, 404 des slugs/langue
 retrait des routes et SEO après dépublication. Accueil historique conservé.
 Le renderer privé POST vérifie Bearer, projet, langue et références ; rendu Vue commun
 avec échappement, absence de sérialisation du brouillon, `no-store`/`noindex` et CSP.
-Usage et configuration : [README Client 2](../../webapp/sites/client2-immobilier/README.md).
+Usage et configuration : [README Client 2](../../docs/10.conventions-techniques/client2-immobilier.md).
 
 État présenté : trois fichiers applicatifs suivis modifiés, douze nouveaux, plus
 cette carte. Manifeste local `/tmp/dem005-web005-manifest.json` ; empreinte des

@@ -7,7 +7,7 @@ Cette section documente les frontieres structurelles de l application Nuxt, le f
 donnees, le modele de composition des pages, les contraintes SSR et les conventions
 transverses qui protegent la lisibilite du code.
 
-Elle ne remplace pas les README locaux des dossiers applicatifs. Elle fixe les regles
+Elle ne remplace pas les documents de conventions des dossiers applicatifs. Elle fixe les regles
 globales a respecter avant d entrer dans les conventions plus specifiques de `app/`,
 `services/`, `server/`, `schemas/` ou `shared/`.
 

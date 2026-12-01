@@ -95,6 +95,19 @@ class DevbookTest(unittest.TestCase):
         self.card(legacy + '\nPrécision historique.\n')
         self.assertEqual(control.check(self.root, base), ([], 1))
 
+    def test_historical_unstructured_verdict_is_preserved_only_for_link_changes(self):
+        legacy = VALID.replace('## Verdict humain', '[Convention](ancien/README.md)\n\n## Verdict humain').replace('Aucun verdict.', 'Validé historiquement.')
+        self.card(legacy)
+        self.git('add', '.')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'historique')
+        base = self.git('rev-parse', 'HEAD').strip()
+        self.card(legacy.replace('ancien/README.md', 'nouveau/convention.md'))
+        self.assertEqual(control.check(self.root, base), ([], 1))
+        self.card(legacy.replace('Validé historiquement.', 'Validé autrement.'))
+        self.assertTrue(any('verdict non structuré' in error for error in control.check(self.root, base)[0]))
+        altered_verdict = legacy.replace('Validé historiquement.', 'Validé [preuve](originale.md).')
+        self.assertFalse(control.only_link_targets_changed(altered_verdict, altered_verdict.replace('originale.md', 'autre.md')))
+
     def test_unknown_verdict_fails_without_inventing_a_decision(self):
         self.assertTrue(control.card_errors(VALID.replace('Aucun verdict.', 'Validé.'), self.root))
         self.assertTrue(control.card_errors(VALID.replace('## Verdict humain', '## Autre'), self.root))

@@ -1,7 +1,7 @@
 # DEM-005 — Dashboard SaaS multi-client et multi-projet : socle et articles
 
 - Type : développement
-- Conventions : [dev-book](../../dev-book/README.md).
+- Conventions : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Session de création : 01a1ca56-891a-7700-97c6-a576d3d9a615
 - Date : 2026-11-11
 - État : reconstituée localement sur `demands/DEM-005` ; périmètres validés seulement, recette Symfony réelle différée ; six messages régularisés sur autorisation explicite ; contrôles locaux terminés, intégration distante à effectuer
@@ -90,7 +90,7 @@ abonnements, facturation et paiement SaaS. Le dashboard existant reste disponibl
 - Vérifier la matrice des champs et relations, notamment le modèle de catégories.
 - Définir les contrats de publication et de prévisualisation vers Client 2 et ses langues.
 - Affecter `webapp/dashboard/`, actuellement absent des chemins de
-  [configuration des couches](../../infra/config/layers.json), et vérifier la composition Nuxt.
+  [configuration des couches](../../infra/config/layer-routing.json), et vérifier la composition Nuxt.
 - Le dev-book actuel ne possède pas l’ancre `types-de-demandes` mentionnée par le skill :
   type explicite conservé ici, sans modification de gouvernance à cette étape.
 
@@ -98,7 +98,7 @@ Références existantes : [composition des sites](../../docs/2.architecture/14.s
 [contrat dashboard/Symfony](../../docs/3.application/bff-dashboard-symfony.md),
 [DTO article](../../webapp/schemas/source/dtos/symfony_api/article.yaml),
 [modèle article](../../webapp/schemas/source/webapp/article.yaml),
-[état initial de Client 2](../../webapp/sites/client2-immobilier/README.md).
+[état initial de Client 2](../../docs/10.conventions-techniques/client2-immobilier.md).
 Ces références décrivent l’existant et ne remplacent pas les vérifications backend.
 
 ## Critères et cartes
@@ -167,7 +167,7 @@ ne possède pas cette couche ; ne pas l’inventer dans les cartes ni affecter s
 ce dossier à Web. Le routage retenu ensuite par l’humain est tracé ci-dessous.
 
 Les contrôles existants ne découvrent que les apps historiques, sites et base immobilière
-(voir [Codebase Integrity](../../codebase-integrity/README.md)). Étendre leur couverture
+(voir [Codebase Integrity](../../docs/10.conventions-techniques/codebase-integrity.md)). Étendre leur couverture
 à dashboard relève d’une consolidation déclarée préalable, distincte de DEM-005.
 Aucun changement de contrôle ni de configuration de couche effectué ici.
 

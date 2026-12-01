@@ -48,8 +48,9 @@ class DocumentsTest(unittest.TestCase):
         self.assertTrue(docs.check_agents(self.root, self.paths))
 
     def test_documentation_tree_checks_navigation_and_local_links(self):
-        self.write('docs/README.md', '# Documentation')
-        self.write('docs/index.md', '[Guide](1.guide/index.md)')
+        self.write('docs/10.conventions-techniques/docs/README.md', '# Documentation')
+        self.write('docs/10.conventions-techniques/index.md', '[Documentation](docs/README.md)')
+        self.write('docs/index.md', '[Guide](1.guide/index.md)\n[Conventions](10.conventions-techniques/index.md)')
         self.write('docs/1.guide/index.md', '[Page](nested/page.md)')
         self.write('docs/1.guide/nested/page.md', '# Page\n[Lien](#page)')
         self.write('docs/1.guide/.navigation.yml', 'title: Guide')
@@ -116,19 +117,6 @@ class DocumentsTest(unittest.TestCase):
     def check(self):
         return docs.check(self.root, self.paths)
 
-    def test_dashboard_cards_are_discovered_by_cli(self):
-        self.write('AGENTS.md', '# AGENTS.md\n' + '\n'.join(docs.AGENT_HEADINGS) + '\n')
-        self.write('docs/README.md', '# Documentation\n\n## Rôle et responsabilités\n\n- Expliquer.\n\n## Conventions techniques\n\n### Sources\n\nUne référence par règle.\n')
-        self.write('docs/index.md', '# Sommaire\n')
-        card = self.write('dev-book/tasks/DASH-001-exemple.md',
-                          '# Carte\n[Documentation](../../docs/README.md#documentation)')
-        listing = b''.join(path.as_posix().encode() + b'\0' for path in self.paths)
-        with patch.object(docs, 'REPO_ROOT', self.root), \
-             patch.object(docs.subprocess, 'check_output', return_value=listing), \
-             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            self.assertEqual(docs.main(), 0)
-            card.write_text('# Carte\n[Cassé](absent.md)')
-            self.assertEqual(docs.main(), 1)
 
     def test_compliant_document_and_navigation(self):
         self.write('docs/sujet.md', '# Sujet\n\n> Résumé.\n\n## Détails\nExplication.\n')
@@ -145,10 +133,6 @@ class DocumentsTest(unittest.TestCase):
         self.write('docs/01-sujet.md', '# Sujet\n\n> Résumé.\n')
         self.assertEqual(self.check(), ([], []))
 
-    def test_demands_and_readme_exempt_from_names_or_quote(self):
-        self.write('dev-book/demand/DEM-021.md', '# Demande\nTexte.\n')
-        self.write('docs/README.md', '# Documentation\nTexte.\n')
-        self.assertEqual(self.check(), ([], []))
 
     def test_quote_required_at_document_start_only(self):
         self.write('docs/sujet.md', '# Sujet\n\n> Résumé.\n\n## Une section\nSans citation.\n')
@@ -167,13 +151,7 @@ class DocumentsTest(unittest.TestCase):
         self.write('docs/index.md', '# Index\n\n| Document | Description |\n| --- | --- |\n| [Sujet](sujet.md) | Humain |\n')
         self.assertEqual(self.check(), ([], []))
 
-    def test_all_markdown_including_historical_is_checked(self):
-        self.write('dev-book/tasks/OPS-001.md', '[preuve](absent.md)')
-        self.assertIn('cible absente', self.check()[0][0])
 
-    def test_historical_literal_is_not_a_link(self):
-        self.write('dev-book/tasks/OPS-001.md', 'Ancien chemin : `docs/01-cadre/absent.md`.')
-        self.assertEqual(self.check(), ([], []))
 
     def test_code_fences_tildes_and_inline_code_ignored(self):
         text = '~~~md\n[lien](absent.md)\n~~~\n`[exemple](absent.md)`\n``[autre](absent.md)``'

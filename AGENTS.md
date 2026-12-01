@@ -5,14 +5,14 @@ lets go c'est validé
 - Consultez le [README](README.md) pour comprendre le produit et le dépôt.
 
 ## 2. Documentation
-- Avant modification, lisez le README racine et les `**/README.md` situés sur le chemin jusqu’au dossier concerné, lorsqu’ils existent.
-- Appliquez les [conventions documentaires](docs/README.md).
+- Avant modification, lisez le README racine et les conventions techniques applicables au dossier concerné.
+- Appliquez les [conventions documentaires](docs/10.conventions-techniques/docs/README.md).
 - Consultez l’[index documentaire](docs/index.md) selon la tâche.
 
 ## 3. Architecture et conventions
 - Consultez les [standards d’architecture](docs/2.architecture/index.md) utiles à la tâche.
 - Avant modification d’une page, consultez le [modèle de pages](docs/2.architecture/3.page-layout-screen-model.md).
-- Appliquez les [conventions Codebase Integrity](codebase-integrity/README.md).
+- Appliquez les [conventions Codebase Integrity](docs/10.conventions-techniques/codebase-integrity/README.md).
 
 ## 4. Agents et orchestration
 - Ne déléguez que sur demande explicite de l’utilisateur.
@@ -30,7 +30,7 @@ lets go c'est validé
 - Consultez la demande, les cartes et la [configuration des couches](infra/config/layer-routing.json).
 - Utilisez un worktree et une branche dédiés par demande dès l’analyse : voir les [worktrees](docs/1.getting-started/worktrees.md).
 - Préservez les anciens worktrees de couche et les traces historiques.
-- Suivez les [conventions du dev-book](dev-book/README.md) pour les demandes, cartes et sessions.
+- Suivez les [conventions du dev-book](docs/10.conventions-techniques/dev-book/README.md) pour les demandes, cartes et sessions.
 - Arrêtez une mission lorsque son worktree est occupé ou porte du travail étranger.
 
 ## 7. Tests et validation

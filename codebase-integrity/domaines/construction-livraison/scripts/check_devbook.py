@@ -22,6 +22,13 @@ def plain(text):
     return re.sub(r'^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1\s*$', '', text, flags=re.M | re.S)
 
 
+def only_link_targets_changed(before, after):
+    """Préserver un verdict historique lors d’une mise à jour des seules cibles de liens."""
+    mask = lambda text: re.sub(r'(\]\()[^\s)]+(\))', r'\1<cible>\2', text)
+    verdict = lambda text: re.findall(r'^## Verdict humain\s*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+    return before != after and verdict(before) == verdict(after) and mask(before) == mask(after)
+
+
 def request_worktree_path(value, leaf, root=None):
     """Valider la forme seulement ; Git vérifie l'identité effective ailleurs."""
     if value == '.':
@@ -131,7 +138,13 @@ def check(root, base):
         try:
             if any(p.is_symlink() for p in (path, *path.parents) if p.is_relative_to(root)):
                 raise ValueError('carte ou parent symbolique refusé')
-            errors.extend(f'{name} : {error}' for error in card_errors(path.read_text(), root, new=name not in tracked))
+            text = path.read_text()
+            found = card_errors(text, root, new=name not in tracked)
+            if name in tracked and 'verdict non structuré : bloc verdict-json requis pour une décision' in found:
+                previous = git(root, 'show', base + ':' + name).decode()
+                if only_link_targets_changed(previous, text):
+                    found.remove('verdict non structuré : bloc verdict-json requis pour une décision')
+            errors.extend(f'{name} : {error}' for error in found)
         except (OSError, ValueError) as exc:
             errors.append(f'{name} : {exc}')
     return errors, count

@@ -25,4 +25,4 @@ sont décrits dans le [guide d’installation locale](https://github.com/johan-R
 ## Vérifications
 
 Les conventions et les contrôles sont présentés dans
-[Codebase Integrity](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/develop/codebase-integrity/README.md).
+[Codebase Integrity](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/develop/docs/10.conventions-techniques/codebase-integrity/README.md).

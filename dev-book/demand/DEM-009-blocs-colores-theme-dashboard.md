@@ -5,7 +5,7 @@
 - Date : 2026-11-14.
 - État : validée et reconstituée ; livraison en cours.
 - Cadrage confirmé : « oui » ; périmètre, associations Lucide et retouches confirmés ensuite.
-- Conventions : [dev-book](../README.md).
+- Conventions : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 
 ## Besoin et décisions
 
@@ -65,10 +65,10 @@ Les deux modes restent lisibles. Le style sans bordures ne s’étend pas à l�
 | [DASH-003](../tasks/DASH-003-selecteur-theme-dashboard.md) | dashboard | Critères 4, 5 ; aucune dépendance de réalisation à DASH-002 |
 
 Les deux cartes sont validées. Base DEM-008 disponible ; réalisation séquentielle dans
-`worktree/dashboard`, branche `layers/dashboard`, selon [les couches](../../infra/config/layers.json).
+`worktree/dashboard`, branche `layers/dashboard`, selon [les couches](../../infra/config/layer-routing.json).
 Les preuves et commandes propres à chaque carte restent dans celles-ci. Les chemins de
 captures et journaux locaux s’entendent depuis leur worktree d’origine, conservé.
-Documentation durable : [README Dashboard](../../webapp/dashboard/README.md), mis à jour sans copie de charte.
+Documentation durable : [README Dashboard](../../docs/10.conventions-techniques/dashboard.md), mis à jour sans copie de charte.
 
 ## Vérification et livraison
 

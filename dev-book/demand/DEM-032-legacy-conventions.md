@@ -6,6 +6,31 @@
 - Session intervenante : 01a22d27-4c97-7b00-8804-fcf4c6af1b40
 - État : découpage en préparation ; vérification humaine en attente.
 
+## Complément de cadrage confirmé — 1 décembre 2026
+
+Le dev-book est un journal : aucun contrôle automatique ne doit vérifier le contenu ni la présence de ses fichiers. Cette interdiction couvre notamment les contrôles des cartes, des demandes, des contributions et des commits. Inventorier tous les contrôles et leurs dépendances, puis adapter les outils, commandes, documentation et tests concernés, en préservant les données du journal et les autres fonctions utiles.
+
+Transférer le contenu de la rubrique « Conventions techniques » de `docs/10.conventions-techniques/dev-book.md` dans une nouvelle page de documentation classique, hors du dossier des conventions techniques. Dans la rubrique d'origine, ne conserver qu'une mention formelle de l'interdiction de tester le dossier dev-book. Adapter la navigation et les références concernées.
+
+Ce complément est à analyser et à réaliser dans DEM-032 ; il ne constitue pas un verdict sur les commits existants. La destination précise de la nouvelle page et les adaptations nécessaires aux fonctions de suivi restent à déterminer pendant l'analyse.
+
+## Migration des README : décision confirmée — 1 décembre 2026
+
+Chaque README non racine concerné par la migration demeure accessible à son emplacement d'origine par un lien symbolique `README.md`. Le fichier réel est placé dans un sous-dossier dédié de `docs/10.conventions-techniques/`, et porte lui aussi le nom `README.md` : par exemple, `dev-book/README.md` pointe vers `docs/10.conventions-techniques/dev-book/README.md`. Le README racine reste un fichier normal.
+
+Cette décision remplace le choix précédent de fichiers nommés d'après leur dossier parent et du seul README racine. Déterminer les destinations en cas de collision, adapter les règles, les liens, la navigation et les contrôles concernés, et préserver l'interdiction confirmée de contrôler le dev-book. Examiner la compatibilité des liens symboliques avec les outils et plateformes utilisés.
+
+## Analyse complémentaire et découpage — 1 décembre 2026
+
+Analyse statique ciblée sur les nouvelles décisions, sans exécution des contrôles du dev-book. `check_devbook.py` contrôle les cartes ; `check_demands.py` contrôle les demandes ; `check_commits.py` et `check_contributions.py` consultent des fichiers du journal ; `check_docs.py` inclut les modèles et certaines demandes et cartes dans ses vérifications de liens. Les commandes Make, le registre, les présentations et la documentation les exposent. `demand_status.py` et `demand_delivery.py` utilisent également le journal pour le suivi et la livraison : distinguer lecture opérationnelle et contrôle interdit, puis adapter les comportements qui imposent présence ou conformité. Les contrôles de publication chargés depuis la base peuvent réintroduire l'ancienne règle ; leur compatibilité doit être démontrée sans déclarer un contrôle réussi lorsqu'il est inconnu.
+
+Pour les README, `check_readmes.py` refuse les README non racine et les liens symboliques dans les conventions ; `check_docs.py`, le registre et leurs tests sont également concernés. La solution retenue est un fichier réel par dossier de conventions et un lien relatif à l'ancien emplacement ; hors dev-book, vérifier les liens manquants, cassés, inattendus ou sortant du dépôt. Le lien dans dev-book est exclu des contrôles automatisés conformément à la décision humaine et relève d'une revue humaine. Examiner notamment les rendus et plateformes concernés ; leur compatibilité n'est pas encore établie.
+
+Compléter OPS-122 pour cette nouvelle migration et ses contrôles dans la même tâche. Ajouter OPS-123 pour retirer les contrôles du journal et transférer ses explications dans la documentation classique. Les deux tâches sont à réaliser avant la vérification d'ensemble ; OPS-123 dépend de la nouvelle structure documentaire de OPS-122. Les réalisations précédentes restent à vérifier et ne constituent pas une validation des nouvelles décisions. Les inventaires de consommateurs indirects et de plateformes doivent être complétés pendant la réalisation.
+
+- [OPS-122 — Migration des README et adaptation des contrôles](../tasks/OPS-122-migrer-readme-conventions.md) : dépend de OPS-121 ; nouvelle solution à réaliser.
+- [OPS-123 — Retrait des contrôles du dev-book](../tasks/OPS-123-retirer-controles-devbook.md) : dépend de OPS-122 ; nouvelle tâche à réaliser.
+
 ## Constat et objectif
 
 Le projet utilise désormais un worktree par demande. Des scripts et commandes de l’ancien processus par couche subsistent. La configuration des couches contient à la fois leurs responsabilités et des paramètres de cet ancien processus. Les conventions sont actuellement réparties dans les README du projet. La configuration Codex du projet déclare une inclusion de contexte dont l’effet reste à vérifier, notamment dans l’Agent Window.
@@ -129,56 +154,117 @@ Précision humaine : le déplacement des README et l’adaptation des contrôles
   "corrections": [
     {
       "chemins": [
-        "Makefile",
-        "codebase-integrity/domaines/construction-livraison/scripts/check_runtime.py",
-        "codebase-integrity/domaines/construction-livraison/scripts/environment.py",
-        "codebase-integrity/domaines/construction-livraison/scripts/worktrees.py",
-        "codebase-integrity/domaines/construction-livraison/tests/test_environment.py",
-        "codebase-integrity/domaines/construction-livraison/tests/test_layer_routing.py",
-        "codebase-integrity/domaines/construction-livraison/tests/test_worktrees.py",
-        "infra/config/layer-routing.json",
-        "infra/config/layers.json",
-        "infra/make/Makefile.ai-development-engineering",
-        "infra/make/Makefile.dev",
-        "infra/scripts/check-dashboard-lane.py",
-        "infra/scripts/demand_environment.py",
-        "infra/scripts/fixture_container.py",
-        "infra/scripts/lanes.py",
-        "infra/tests/test_lanes.py"
+        "codebase-integrity/commun/run_aide_checks.py",
+        "codebase-integrity/domaines/construction-livraison/scripts/check_devbook.py",
+        "codebase-integrity/domaines/construction-livraison/tests/test_devbook.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_readmes.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_registry.py",
+        "codebase-integrity/domaines/fiabilite-verifications/tests/test_docs.py",
+        "codebase-integrity/domaines/fiabilite-verifications/tests/test_frontend_paths.py",
+        "codebase-integrity/domaines/fiabilite-verifications/tests/test_readmes.py",
+        "codebase-integrity/domaines/fiabilite-verifications/tests/test_registry.py"
       ],
-      "convention": "codebase-integrity/README.md#worktrees-et-environnements",
+      "convention": "docs/10.conventions-techniques/docs.md#contenu-des-conventions",
       "controles": [
-        "codebase-integrity/domaines/construction-livraison/tests/test_worktrees.py",
-        "infra/tests/test_lanes.py"
-      ]
-    },
-    {
-      "chemins": [
-        "codebase-integrity/domaines/construction-livraison/scripts/check_contributions.py",
-        "codebase-integrity/domaines/construction-livraison/scripts/contribution.py",
-        "codebase-integrity/domaines/construction-livraison/tests/test_contributions.py"
-      ],
-      "convention": "codebase-integrity/README.md#contributions",
-      "controles": [
-        "codebase-integrity/domaines/construction-livraison/tests/test_contributions.py"
+        "codebase-integrity/domaines/construction-livraison/scripts/check_devbook.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_readmes.py",
+        "codebase-integrity/domaines/fiabilite-verifications/scripts/check_registry.py"
       ]
     }
   ],
   "accompagnements": [
     {
       "chemins": [
-        "dev-book/tasks/OPS-120-verifier-configuration-codex.md",
-        "dev-book/tasks/OPS-122-migrer-readme-conventions.md",
         "AGENTS.md",
+        "Makefile",
+        "README.md",
         "codebase-integrity/README.md",
         "codebase-integrity/conventions.json",
-        "docs/1.getting-started/worktrees.md",
+        "codebase-integrity/domaines/qualite-code/scripts/verify-script-setup-standard.ts",
+        "dev-book/README.md",
+        "dev-book/demand/DEM-005-dashboard-saas.md",
+        "dev-book/demand/DEM-006-commandes-lanes.md",
+        "dev-book/demand/DEM-007-couche-dashboard.md",
+        "dev-book/demand/DEM-008-design-dashboard.md",
+        "dev-book/demand/DEM-009-blocs-colores-theme-dashboard.md",
+        "dev-book/demand/DEM-010-sections-vue-dashboard.md",
+        "dev-book/demand/DEM-011-tests-conventions-nuxt.md",
+        "dev-book/demand/DEM-026-documentation-technique.md",
+        "dev-book/tasks/WEB-005-articles-publics-client2.md",
+        "docs/1.getting-started/ai-workflow.md",
+        "docs/1.getting-started/dashboard-saas.md",
+        "docs/1.getting-started/nginx-local.md",
+        "docs/10.conventions-techniques/assets.md",
+        "docs/10.conventions-techniques/base.md",
+        "docs/10.conventions-techniques/client2-immobilier.md",
+        "docs/10.conventions-techniques/codebase-integrity.md",
+        "docs/10.conventions-techniques/components.md",
+        "docs/10.conventions-techniques/composables.md",
+        "docs/10.conventions-techniques/dashboard.md",
+        "docs/10.conventions-techniques/dev-book.md",
+        "docs/10.conventions-techniques/docs.md",
+        "docs/10.conventions-techniques/index.md",
+        "docs/10.conventions-techniques/infra.md",
+        "docs/10.conventions-techniques/layouts.md",
+        "docs/10.conventions-techniques/middleware.md",
+        "docs/10.conventions-techniques/pages.md",
+        "docs/10.conventions-techniques/plugins.md",
+        "docs/10.conventions-techniques/real-estate.md",
+        "docs/10.conventions-techniques/schemas.md",
+        "docs/10.conventions-techniques/server.md",
+        "docs/10.conventions-techniques/services.md",
+        "docs/10.conventions-techniques/shared.md",
+        "docs/10.conventions-techniques/showcase-immobilier.md",
+        "docs/10.conventions-techniques/sites.md",
+        "docs/10.conventions-techniques/stores.md",
+        "docs/10.conventions-techniques/utils.md",
+        "docs/2.architecture/10.services-standard.md",
+        "docs/2.architecture/11.stores-standard.md",
+        "docs/2.architecture/12.content-model.md",
+        "docs/2.architecture/13.routing-and-middleware.md",
         "docs/2.architecture/14.site-layers.md",
+        "docs/2.architecture/3.page-layout-screen-model.md",
+        "docs/2.architecture/5.responsibility-boundaries.md",
+        "docs/2.architecture/6.script-setup-standard.md",
+        "docs/2.architecture/7.auto-imports-and-aliases.md",
+        "docs/2.architecture/8.composables-standard.md",
+        "docs/2.architecture/index.md",
+        "docs/3.application/bff-dashboard-symfony.md",
+        "docs/3.application/ci-conventions-validation.md",
+        "docs/3.application/dashboard-saas-contrats.md",
+        "docs/3.application/index.md",
+        "docs/4.design-system/2.themes-et-palettes.md",
+        "docs/6.schemas-and-data/1.schema-source.md",
+        "docs/README.md",
         "docs/controles/controle-contributions.md",
         "docs/controles/executer-controles.md",
-        "docs/controles/perimetre-controles-frontend.md"
+        "docs/controles/perimetre-controles-frontend.md",
+        "docs/controles/verifier-traces-devbook.md",
+        "docs/index.md",
+        "infra/README.md",
+        "webapp/base/README.md",
+        "webapp/base/assets/README.md",
+        "webapp/base/components/README.md",
+        "webapp/base/composables/README.md",
+        "webapp/base/layouts/README.md",
+        "webapp/base/middleware/README.md",
+        "webapp/base/pages/README.md",
+        "webapp/base/plugins/README.md",
+        "webapp/base/real-estate/README.md",
+        "webapp/base/stores/README.md",
+        "webapp/base/utils/README.md",
+        "webapp/dashboard/README.md",
+        "webapp/schemas/README.md",
+        "webapp/server/README.md",
+        "webapp/services/README.md",
+        "webapp/shared/README.md",
+        "webapp/sites/README.md",
+        "webapp/sites/client2-immobilier/README.md",
+        "webapp/sites/showcase-immobilier/README.md"
       ],
-      "motif": "Actualiser les conventions, le registre et les guides pour les changements de la demande"
+      "motif": "Migrer les conventions et adapter leurs liens, références et présentations"
     }
   ],
   "sans_correction": ""

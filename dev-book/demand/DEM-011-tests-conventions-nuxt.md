@@ -1,7 +1,7 @@
 # DEM-011 — Consolider les tests et conventions techniques Nuxt
 
 - Type : consolidation
-- Référence : [dev-book](../README.md).
+- Référence : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Identifiant réservé : DEM-011 ; aucune occurrence concurrente trouvée dans les
   références Git locales, demandes et brouillons des worktrees le 2026-11-14.
   DEM-010 est réservée dans le brouillon des sections Vue (brouillon réservé dans le principal).

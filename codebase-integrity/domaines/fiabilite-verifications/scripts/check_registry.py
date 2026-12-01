@@ -64,7 +64,7 @@ def validate(root, data):
         require(isinstance(source, str) and source.count('#') == 1 and source not in sources, identifier + ' : source absente ou dupliquée')
         sources.add(source)
         name, anchor = source.split('#')
-        require(PurePosixPath(name).name == 'README.md', identifier + ' : source attendue dans un README')
+        require(PurePosixPath(name).is_relative_to('docs/10.conventions-techniques') and PurePosixPath(name).suffix == '.md' and PurePosixPath(name).name != 'index.md', identifier + ' : source attendue dans les conventions techniques')
         text = without_fences(local(root, name).read_text())
         require('## Conventions techniques' in text, identifier + ' : chapitre Conventions techniques absent')
         section = text.split('## Conventions techniques', 1)[1]

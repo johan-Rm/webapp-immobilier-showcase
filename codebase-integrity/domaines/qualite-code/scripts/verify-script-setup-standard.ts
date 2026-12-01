@@ -1,6 +1,6 @@
 /**
  * @rule docs/2.architecture/6.script-setup-standard.md
- * @see webapp/base/README.md — Organisation du script setup
+ * @see docs/10.conventions-techniques/base/README.md — Organisation du script setup
  *
  * Vérifie qu’un script non vide contient au moins un commentaire de section
  * numérotés dans l'ordre croissant :

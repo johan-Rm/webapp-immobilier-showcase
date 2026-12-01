@@ -9,7 +9,7 @@
 
 Le référentiel documentaire AIDE réserve la racine de `docs/` à `README.md` et `index.md`. Showcase Immobilier y compte sept documents de sujet : `controle-contributions.md`, `controle-conventions-frontend.md`, `executer-controles.md`, `nginx-local.md`, `perimetre-controles-frontend.md`, `verifier-traces-devbook.md` et `worktrees.md`.
 
-Le [README documentaire](../../docs/README.md) pose déjà le principe des explications durables et de la source unique. Le [dev-book](../README.md) conserve les demandes, les cartes, l’historique des décisions et les preuves.
+Le [README documentaire](../../docs/10.conventions-techniques/docs.md) pose déjà le principe des explications durables et de la source unique. Le [dev-book](../../docs/10.conventions-techniques/dev-book.md) conserve les demandes, les cartes, l’historique des décisions et les preuves.
 
 ## Résultat attendu
 
