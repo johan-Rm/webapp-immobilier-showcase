@@ -86,28 +86,6 @@ Consigner les étapes dans le journal et suivre le [contrôle des contributions]
 
 Le mode test démarre le service `app-test` du Compose commun, avec une image préparée depuis la couche et un port propre à celle-ci.
 
-Depuis le worktree affecté :
-
-```bash
-make lane-env LAYER=web
-make lane-setup LAYER=web
-make lane-up LAYER=web BUILD=1
-make lane-check LAYER=web
-make lane-down LAYER=web
-```
-
-`lane-env` prépare un `.env` neuf depuis le modèle versionné et un secret aléatoire,
-sans copier les identifiants du principal. Il crée les dossiers locaux avant Docker ;
-une relance conserve les fichiers. `lane-setup` prépare explicitement la démonstration.
-
-Les identifiants de `infra/config/layers.json` donnent les ports de développement
-19301–19305 et publics 19401–19405. Le nom Compose associe projet, empreinte du dépôt
-principal et couche. Les deux modes d’une couche partagent ses données ; les couches
-ont des contenus, médias, données et rapports distincts. Les schémas source sont
-montés en lecture seule. Ne pas partager les dossiers générés ou les données en écriture.
-
-`lane-check` vérifie la configuration locale, sans garantir la disponibilité des ports
-ni le fonctionnement des services. `lane-down` conserve les données.
 L’API Symfony reste extérieure : les écritures exigent un projet de test explicitement affecté.
 
 Pour vérifier deux piles avec une image locale existante, sans téléchargement ni construction :
@@ -124,20 +102,7 @@ Les deux sites SSR d’une couche utilisent son même port public isolé, distin
 par les domaines du [guide des layers](../2.architecture/14.site-layers.md).
 `make dev-check-ssr` découvre ce port auprès du Nginx de la pile courante.
 
-Pour le SSR, après `lane-env` et `lane-setup`, lancer depuis le worktree affecté :
-
-```bash
-make dev-webapp-ssr BUILD=1
-# Dans un autre terminal du même worktree :
-make dev-check-ssr
-# Arrêt, en conservant les données :
-make lane-down LAYER=web
-```
-
-Adapter LAYER à la couche affectée. Sans `BUILD=1`, les images existantes sont réutilisées.
-Le dossier `worktree/design` est réservé vide, sans branche, configuration de couche,
-service ni vhost. Git ne conserve pas un dossier vide : sa présence locale n’est
-pas reproduite par un clone ; le recréer vide si nécessaire.
+Pour le SSR depuis un worktree de demande, utiliser les commandes de demande ci-dessus.
 
 Dashboard possède désormais son périmètre frontend et ses tests dédiés dans la
 configuration ; l’affectation temporaire à Web de DEM-005 prend fin sans modifier
@@ -153,7 +118,6 @@ proxy relaie les WebSockets, conserve le Host et refuse les autres hôtes (421).
 Les URL sont dans le [guide des sites](../2.architecture/14.site-layers.md#construire-et-déployer).
 Les sorties `dashboard/.nuxt`, `dashboard/.output`, les caches et sessions locaux
 sont vérifiés contre les liens symboliques avant préparation ou démarrage.
-`lane-env LAYER=dashboard` prépare ces destinations et conserve tout `.env` existant.
 Le provisionnement et la preuve navigateur sont consignés dans OPS-020.
 Le smoke reproductible utilise un commit validé, deux images locales, Playwright
 et Chromium installés : `python3 infra/scripts/check-dashboard-lane.py --help`.

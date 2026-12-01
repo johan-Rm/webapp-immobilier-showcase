@@ -40,16 +40,7 @@ $(aide_operand):
 endif
 export AIDE_OPERAND := $(aide_operand)
 endif
-.PHONY: lane-env lane-check lane-setup lane-up lane-down aide-check contribution-check
-
-lane-env:
-	python3 codebase-integrity/domaines/construction-livraison/scripts/environment.py prepare --layer "$${LAYER}"
-
-lane-check:
-	python3 codebase-integrity/domaines/construction-livraison/scripts/environment.py validate --layer "$${LAYER}"
-
-lane-setup: lane-check
-	$(DOCKER_RUN) bun run setup:local
+.PHONY: lane-up lane-down aide-check contribution-check
 
 lane-up:
 	@python3 -B infra/scripts/lanes.py up
