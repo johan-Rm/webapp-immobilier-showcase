@@ -30,6 +30,9 @@ Compléter OPS-122 pour cette nouvelle migration et ses contrôles dans la même
 
 - [OPS-122 — Migration des README et adaptation des contrôles](../tasks/OPS-122-migrer-readme-conventions.md) : dépend de OPS-121 ; nouvelle solution à réaliser.
 - [OPS-123 — Retrait des contrôles du dev-book](../tasks/OPS-123-retirer-controles-devbook.md) : dépend de OPS-122 ; nouvelle tâche à réaliser.
+- [OPS-124 — Actualiser la documentation des demandes et des tâches](../tasks/OPS-124-actualiser-documentation-demandes-taches.md) : à réaliser après OPS-116 à OPS-123, lorsque les commandes et la documentation associée sont stabilisées.
+
+La revue humaine a relevé que le guide des worktrees mélange documentation d'utilisation et récit de migration. OPS-124 reprend ce guide et ses références en fin de demande, avec un ton durable et des commandes correspondant au fonctionnement réel. Les espaces de demande encore utilisés restent documentés ; le retrait d'anciennes fonctions de couche ne signifie pas la disparition de tous les worktrees.
 
 ## Constat et objectif
 
