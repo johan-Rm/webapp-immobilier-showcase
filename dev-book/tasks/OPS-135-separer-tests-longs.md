@@ -5,9 +5,9 @@
 - Couche : devops
 - Branche : `demands/DEM-036-tests-longs`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-036-tests-longs`
-- État : prête
+- État : changement validé pour commit ; durée mutualisée non vérifiée.
 - Chemins autorisés : `TEST.md`, `dev-book/demand/DEM-036-tests-longs.md`, `dev-book/tasks/OPS-135-separer-tests-longs.md`.
-- Dépendances : [OPS-134](./OPS-134-mutualiser-tests-manuels.md) ; SHA à renseigner une fois disponible.
+- Dépendances : [OPS-134](./OPS-134-mutualiser-tests-manuels.md) : `9d58b8f877495095d39f283ff274a0e31e349bed`.
 
 ## Résultat et critères
 
@@ -19,12 +19,32 @@ Réorganiser [TEST.md](../../TEST.md) : un bloc **Tests longs**, dernière secti
 
 ## Réalisation et preuves
 
-Aucun résultat d’implémentation à ce stade.
+Le guide conserve les deux terminaux et le démarrage des fixtures. Le bloc final obligatoire regroupe la cible mutualisée et les deux profils Lighthouse séparés ; les trois commandes autonomes disparaissent du parcours complet sans être supprimées du projet.
+
+- Vérification statique par comparaison au parent : section finale unique, profils desktop et mobile conservés, aucune invocation répétée, ordre des autres commandes inchangé, consigne de garder les fixtures actives. Les chemins relatifs de la demande et des cartes résolvent.
+- `make conventions-tests-docs` : 4/4, code 0 (0,6 s). `git diff --check` : réussi.
+- Les durées Lighthouse proviennent du relevé initial. Aucune durée réelle de la cible mutualisée n’est disponible ; elle remplace notamment deux contrôles auparavant mesurés au-delà de 60 s et reste classée provisoirement dans le bloc long. Les suites lourdes n’ont pas été relancées.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Verdict explicite : « validé ». Empreinte SHA-256 du diff présenté avant traçage : `183e7b2f74785fbef4fb5d15278cee557548627252d7119f2339a5a30a98dc09`. Le verdict ne vaut ni mesure de durée ni validation finale de DEM-036.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "OPS-135 : autorisation explicite de committer le guide et les traces présentés ; classement de la commande mutualisée provisoire, sans mesure de durée ni verdict global.",
+  "contenu": {
+    "type": "sha256",
+    "fichier": "TEST.md",
+    "valeur": "f6e0274be0aa6e60ef7f43e7ec91c96e6cad42f01c6529142aac2b7e1f717a52"
+  }
+}
+```
 
 ## Commits
 
 Aucun.
+
+## Correction validée
+
+L’humain approuve les trois commandes longues à la fin du même bloc Terminal 2, sans section ni explication supplémentaire, et demande d’amender le commit local. Ce verdict remplace le verdict précédent pour le guide (SHA-256 : `f996181010679e56fed2439e1ef0e5cdc90b776d80a1edb2cf5c95a34902f8ed`). Contrôle statique de la structure et de l’ordre réussi ; `make conventions-tests-docs` : 4/4. Durée non mesurée.

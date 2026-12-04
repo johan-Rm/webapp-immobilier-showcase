@@ -1,6 +1,6 @@
 # Contrôles avant livraison
 
-Depuis la racine du worktree, lancer le premier bloc puis attendre « Environnement de test prêt ». Lancer le second bloc dans un autre terminal. À la fin, arrêter les fixtures avec Ctrl+C dans le premier terminal.
+Depuis la racine du worktree, lancer le bloc « Terminal 1 » et attendre « Environnement de test prêt ». Lancer le bloc « Terminal 2 » dans un autre terminal, puis arrêter les fixtures avec Ctrl+C dans le premier.
 
 ## Terminal 1
 
@@ -41,14 +41,13 @@ make conventions-tests-duplicates GD_TARGET=showcase-immobilier
 
 # 4. Tests internes
 make internal-tests-verifiers
-make internal-tests-unit GD_TARGET=showcase-immobilier
-make internal-tests-integration GD_TARGET=showcase-immobilier
 make internal-tests-mutation GD_TARGET=showcase-immobilier
-make internal-tests-coverage GD_TARGET=showcase-immobilier
 
 # 5. Tests runtime
 make runtime-tests-browser GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856
 make runtime-tests-load GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856
+
+make internal-tests-with-coverage GD_TARGET=showcase-immobilier
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=desktop
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=mobile
 ```

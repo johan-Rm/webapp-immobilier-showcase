@@ -56,6 +56,10 @@ L’humain confirme le découpage recommandé en deux cartes DevOps : mutualiser
 | Carte | Couche | Résultat | Dépendance de réalisation |
 | --- | --- | --- | --- |
 | [OPS-134](../tasks/OPS-134-mutualiser-tests-manuels.md) | devops | Mutualiser le parcours manuel et prouver la parité | Aucune |
-| [OPS-135](../tasks/OPS-135-separer-tests-longs.md) | devops | Isoler les tests longs dans le guide | OPS-134 ; aucun SHA disponible à ce stade |
+| [OPS-135](../tasks/OPS-135-separer-tests-longs.md) | devops | Isoler les tests longs dans le guide | OPS-134 : `9d58b8f877495095d39f283ff274a0e31e349bed` |
 
-La vérification d’ensemble compare le parcours manuel avant et après sur une base, une cible et des fixtures comparables. Les workflows CI restent inchangés. Aucun verdict d’implémentation ou commit de carte à ce stade.
+La vérification d’ensemble compare le parcours manuel avant et après sur une base, une cible et des fixtures comparables. Les workflows CI restent inchangés. OPS-134 a reçu une validation explicite pour commit. La comparaison complète et la durée du parcours mutualisé restent non vérifiées ; son classement dans le bloc long est provisoire. OPS-135 a reçu une validation explicite pour commit. La demande complète reste à vérifier.
+
+## Arbitrage révisé — OPS-135
+
+L’humain remplace la décision de bloc séparé : les tests longs sont les dernières commandes du même bloc Terminal 2, sans section ni explication supplémentaire. Il approuve la correction et demande l’amendement du commit local OPS-135. Le verdict global et les mesures restent en attente.
