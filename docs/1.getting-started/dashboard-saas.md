@@ -18,7 +18,7 @@ Configurer côté serveur l’origine publique du dashboard et l’origine Symfo
 `SAAS_PUBLICATION_PROJECTS` associe explicitement le seul UUID pilote à Client 2.
 Le worker et Client 2 doivent recevoir ce même projet. Les paramètres et commandes
 restent dans le [guide du projecteur](../3.application/scripts-application.md#projection-publiée-saas--client-2)
-et le [README Client 2](../../webapp/sites/client2-immobilier/README.md).
+et le [README Client 2](../10.conventions-techniques/client2-immobilier/README.md).
 
 Préparer le volume avec `make dev-saas-project-prepare`, puis construire/lancer
 explicitement la [pile dashboard](nginx-local.md). Les commandes

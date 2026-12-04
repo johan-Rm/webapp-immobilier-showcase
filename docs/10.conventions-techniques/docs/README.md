@@ -1,0 +1,76 @@
+# Documentation
+
+## Rôle et responsabilités
+
+- Décrire l’**architecture**, le fonctionnement des fonctionnalités, leurs responsabilités, flux, contrats et règles métier.
+- Conserver les guides durables de démarrage, d’exploitation et de vérification. Le dev-book porte les demandes, les plans ponctuels, les preuves et les verdicts.
+- Définir les **conventions de rédaction** et leur périmètre.
+- Expliquer les sujets avec **pédagogie et concision**.
+
+## Conventions techniques
+
+### Source unique
+
+Chaque information possède une **source de référence unique**.
+
+- Les règles locales et partagées sont définies dans les documents du **dossier des conventions techniques**.
+- La **documentation du projet** les explique sans les recopier.
+
+### Contenu des conventions
+
+Chaque document de convention formalise le **rôle et les responsabilités** du dossier concerné et ses **conventions techniques**.
+
+- Le README racine est un fichier normal. Les README des autres dossiers sont des liens symboliques vers les documents de conventions.
+- Chaque document de convention porte le nom README dans un sous-dossier dédié ; des sous-dossiers supplémentaires distinguent les éventuelles collisions.
+- Un **titre H1 unique** nomme le dossier ou son rôle.
+- Exactement **deux rubriques H2** se succèdent : « Rôle et responsabilités », puis « Conventions techniques ».
+- La première rubrique contient une **liste de responsabilités**.
+- Chaque convention possède un **titre H3** suivi d’une **description en prose**, avant ses éventuelles listes, exemples ou sous-rubriques.
+- Aucune citation introductive n’est exigée.
+
+### Lisibilité
+
+Les documents de conventions présentent les règles avec **pédagogie et concision**, dans une mise en forme qui facilite leur lecture.
+
+- Mettre les **termes essentiels en gras**, avec parcimonie.
+- Utiliser des **listes** pour les énumérations et les règles distinctes lorsqu’elles facilitent la lecture.
+- Conserver des **paragraphes courts** pour les descriptions et explications liées.
+
+### Absence de références et de chemins
+
+Les documents de conventions décrivent les responsabilités et règles **sans dépendre de l’emplacement d’un autre fichier**.
+
+- Aucun **lien**, **adresse web** ou **renvoi documentaire** n’est autorisé.
+- Aucun **chemin relatif ou propre à une machine** n’est autorisé.
+- Ces interdictions s’appliquent aussi aux **exemples et blocs de code**.
+- La **documentation du projet** porte la navigation, les procédures et les commandes nécessitant des chemins.
+
+### Informations durables
+
+Les documents de conventions décrivent les **règles applicables**, sans historique, journal des changements ni suivi de versions.
+
+- Aucun **état temporaire** : résultat ou décompte de tests, inventaire chiffré de fichiers, empreinte Git, date de copie, session, avancement de demande ou verdict de livraison.
+- **Git** conserve l’historique ; les **cartes et rapports** conservent les décisions et preuves.
+- Les **paramètres techniques définis par une convention** ne sont pas des résultats observés.
+- Une formulation décrivant un état provisoire doit devenir une **règle durable** ou être déplacée dans une trace.
+
+### Vérification et relecture
+
+Le **contrôle déterministe** vérifie la forme des documents de conventions ; la **relecture humaine** vérifie leur sens.
+
+- **Périmètre** : les documents Markdown de conventions suivis ou non ignorés, hors sommaire, et les liens README autorisés.
+- **Exclusions** : dev-book, dépendances ignorées et copies de worktrees.
+- **Refus** : liens symboliques non autorisés, cibles invalides et écarts aux règles, sans exemption des écarts existants.
+- **Détection** : structure et formes reconnaissables de liens, chemins et informations temporaires, y compris dans les exemples.
+- **Relecture humaine** : pertinence du texte, inventaires exprimés en langage naturel et formes non reconnues par le script.
+- **Limites** : aucune correction automatique ; un succès technique ne prouve pas l’absence de tout contenu volatil.
+
+### Autres documents
+
+La **documentation du projet** explique les standards et leur mise en œuvre. Rédiger au présent et à la voix active, mettre à jour les explications avec le code et illustrer les flux lorsque cela aide le lecteur.
+
+- Réserver les fichiers de la racine documentaire à l’index.
+- Ranger chaque document dans une thématique, relier les thématiques depuis le sommaire principal et répertorier les pages dans le sommaire de leur thématique.
+
+- Le contrôle documentaire bloque les fichiers inattendus à la racine documentaire, les pages absentes des sommaires et les liens locaux invalides. Les métadonnées, les ressources, les README et les sommaires sont dispensés d’une entrée comme page de sujet. La relecture humaine apprécie la durabilité du contenu.
+- Toute évolution des **règles ou du périmètre de contrôle** passe par une consolidation explicite.

@@ -1,12 +1,12 @@
 # BFF Dashboard Symfony
 
 - Role: documenter l'integration BFF entre le dashboard et l'API Symfony (routes, modele d'ecriture, projection de lecture).
-- Related: [../../server/README.md](../../webapp/server/README.md), [../2.architecture/2.data-flow.md](../2.architecture/2.data-flow.md)
+- Related: [Conventions server](../10.conventions-techniques/server/README.md), [../2.architecture/2.data-flow.md](../2.architecture/2.data-flow.md)
 
 ## Intent
 
 `server/api/dashboard/` expose les routes BFF protegees par session dashboard. Ce document
-est le proprietaire de leur contrat d'integration avec Symfony ; `server/README.md` y renvoie.
+est le proprietaire de leur contrat d'integration avec Symfony ; les conventions du serveur y renvoient.
 
 Le présent contrat reste celui du dashboard immobilier Showcase. Le nouveau
 dashboard multi-projet suit le [contrat SaaS](dashboard-saas-contrats.md), avec ses

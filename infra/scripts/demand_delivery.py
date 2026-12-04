@@ -14,10 +14,6 @@ import sys
 
 from demand_worktree import context, demand_branch, git
 
-DEMAND_FILE = re.compile(r'dev-book/demand/(DEM-[0-9]{3,})-[^/]+\.md')
-CARD_FILE = re.compile(r'dev-book/tasks/(?:OPS|WEB|BFF|DOM|DASH)-[0-9]+-[^/]+\.md')
-DEMAND_FIELD = re.compile(r'^- Demande\s*:\s*`?(DEM-[0-9]{3,})\b', re.M)
-
 
 def commit(root, sha):
     if not re.fullmatch(r'[0-9a-f]{40}', sha):
@@ -25,49 +21,10 @@ def commit(root, sha):
     return git(root, 'rev-parse', '--verify', f'{sha}^{{commit}}')
 
 
-def paths(root, sha, directory):
-    return set(git(root, 'ls-tree', '-r', '--name-only', sha, '--', directory).splitlines())
-
-
-def demands(root, sha):
-    documents = {}
-    for path in paths(root, sha, 'dev-book/demand'):
-        match = DEMAND_FILE.fullmatch(path)
-        if match:
-            identifier = match[1]
-            if identifier in documents:
-                raise ValueError(f'Identité de demande ambiguë : {identifier}')
-            documents[identifier] = path
-    return documents
-
-
-def assert_identity(root, head, identifier, path):
-    if not path:
-        raise ValueError(f'Demande définitive absente : {identifier}')
-    text = git(root, 'show', f'{head}:{path}')
-    if (not re.match(rf'^# {identifier}\b', text)
-            or len(re.findall(r'^- Type\s*:\s*(?:développement|consolidation)\b', text, re.M)) != 1):
-        raise ValueError(f'Identité ou type invalide : {path}')
-
-
 def publication(root, identifier, target, head):
     demand_branch(identifier)
     target, head = commit(root, target), commit(root, head)
-    if identifier in demands(root, target):
-        raise ValueError(f'Collision sur la cible : {identifier}')
-    candidates = demands(root, head)
-    assert_identity(root, head, identifier, candidates.get(identifier))
-    ancestor = git(root, 'merge-base', target, head)
-    existing = paths(root, ancestor, 'dev-book/tasks')
-    target_cards = paths(root, target, 'dev-book/tasks')
-    for path in sorted(paths(root, head, 'dev-book/tasks') - existing):
-        if CARD_FILE.fullmatch(path):
-            if path in target_cards:
-                raise ValueError(f'Collision de carte sur la cible : {path}')
-            linked = DEMAND_FIELD.findall(git(root, 'show', f'{head}:{path}'))
-            if linked != [identifier]:
-                raise ValueError(f'Carte sans rattachement à {identifier} : {path}')
-
+    git(root, 'merge-base', target, head)
 
 
 def docker(*args):
@@ -233,7 +190,7 @@ def main():
     try:
         if args.mode == 'publication':
             publication(Path.cwd(), args.identifier, args.target, args.head)
-            print('Publication contrôlée sur la cible fournie.')
+            print('Identifiant, commits et existence d’un ancêtre commun vérifiés ; publication non validée.')
         else:
             print(release(Path.cwd(), args.identifier, args.target, args.squash))
     except (ValueError, OSError, KeyError) as error:

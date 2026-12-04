@@ -37,7 +37,7 @@ class CheckOutputTest(unittest.TestCase):
             with self.subTest(verbose=verbose), patch.dict(os.environ, {'VERBOSE': verbose, 'CHECK_PRESENTATION_ACTIVE': '1'}), \
                  patch.object(runner.subprocess, 'run') as launch, redirect_stdout(io.StringIO()):
                 launch.return_value.returncode = -15
-                self.assertEqual(runner.run('devbook', ['fake']), 143)
+                self.assertEqual(runner.run('conventions', ['fake']), 143)
 
     def test_success_failure_and_full_plain_log(self):
         for status in (0, 1, 7):
@@ -47,7 +47,7 @@ class CheckOutputTest(unittest.TestCase):
                 import os
                 descriptor = os.open(name, os.O_CREAT | os.O_WRONLY)
                 with patch.object(runner.tempfile, 'mkstemp', return_value=(descriptor, name)), patch.object(runner, 'supports_color', return_value=True), redirect_stdout(output):
-                    code = runner.run('devbook', [sys.executable, '-c', f'import sys;print("diagnostic\\n"*20);sys.exit({status})'])
+                    code = runner.run('conventions', [sys.executable, '-c', f'import sys;print("diagnostic\\n"*20);sys.exit({status})'])
                 self.assertEqual(code, status)
                 self.assertIn('\033[34mINFO', output.getvalue())
                 self.assertIn('ÉCHEC' if status else 'RÉUSSI', output.getvalue())
@@ -67,7 +67,7 @@ class CheckOutputTest(unittest.TestCase):
     def test_small_diagnostic_set_is_complete(self):
         output = io.StringIO()
         with redirect_stdout(output):
-            status = runner.run('devbook', [sys.executable, '-c', 'import sys;print("premier écart\\nsecond écart");sys.exit(1)'])
+            status = runner.run('conventions', [sys.executable, '-c', 'import sys;print("premier écart\\nsecond écart");sys.exit(1)'])
         self.assertEqual(status, 1)
         self.assertIn('premier écart', output.getvalue())
         self.assertIn('second écart', output.getvalue())

@@ -202,7 +202,7 @@ def run(cwd, action, target):
     root, tree, demand = identity(cwd)
     fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
     if action in ('test-up', 'test-down'):
-        from lanes import prepare_test_container
+        from fixture_container import prepare_test_container
         name = 'showcase-' + fingerprint + '-' + demand.lower() + '-test'
         entry = reserve(tree)
         if action == 'test-down' and not prepare_test_container(tree, name):

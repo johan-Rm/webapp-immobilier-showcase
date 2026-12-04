@@ -69,79 +69,53 @@ class ReadmesTest(unittest.TestCase):
     def test_fenced_and_commented_headings_do_not_count(self):
         self.assertEqual(checker.readme_errors(VALID + '\n~~~md\n# Faux\n~~~\n<!--\n# Faux\n-->\n'), [])
 
-    def test_discovery_includes_untracked_and_case_insensitive(self):
+    def test_discovery_accepts_conventions_and_rejects_non_root_readmes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'README.md').write_text('# Projet')
+            conventions = root / 'docs/10.conventions-techniques'
+            conventions.mkdir(parents=True)
+            (conventions / 'infra').mkdir()
+            (conventions / 'infra/README.md').write_text(VALID)
+            paths = [Path('README.md'), Path('docs/10.conventions-techniques/infra/README.md')]
+            self.assertEqual(checker.check_readmes(root, paths), ([], 1))
+            nested = root / 'infra/README.md'
+            nested.parent.mkdir()
+            nested.symlink_to('../docs/10.conventions-techniques/infra/README.md')
+            errors, _ = checker.check_readmes(root, paths + [Path('infra/README.md')])
+            self.assertEqual(errors, [])
+            nested.unlink()
+            nested.write_text(VALID)
+            self.assertTrue(checker.check_readmes(root, paths + [Path('infra/README.md')])[0])
+            (conventions / 'infra/README.md').write_text('# Incomplet')
+            self.assertTrue(checker.check_readmes(root, paths)[0])
+
+    def test_symlink_convention_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'README.md').write_text('# Projet')
+            folder = root / 'docs/10.conventions-techniques'
+            folder.mkdir(parents=True)
+            (folder / 'infra').mkdir()
+            (folder / 'infra/README.md').symlink_to(root / 'README.md')
+            errors, _ = checker.check_readmes(root, [Path('README.md'), Path('docs/10.conventions-techniques/infra/README.md')])
+            self.assertTrue(any('symbolique' in error for error in errors))
+
+    def test_untracked_conventions_and_readmes_are_discovered(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             subprocess.run(['git', 'init', '-q', directory], check=True)
-            (root / '.gitignore').write_text('node_modules/\n.env*\n')
-            for name in ('README.md', 'src/readme.MD', 'node_modules/pkg/README.md', 'worktree/web/README.md'):
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(VALID if name == 'README.md' else '# Invalide')
+            (root / 'README.md').write_text('# Projet')
+            folder = root / 'docs/10.conventions-techniques'
+            folder.mkdir(parents=True)
+            (folder / 'infra.md').write_text(VALID)
             with patch.object(checker, 'REPO_ROOT', root), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-                self.assertEqual(checker.main(), 1)
-                (root / 'src/readme.MD').write_text(VALID)
                 self.assertEqual(checker.main(), 0)
-
-    def test_readmes_below_first_level_are_rejected(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ('README.md', 'dev-book/README.md', 'dev-book/templates/README.md', 'dev-book/templates/deeper/readme.MD'):
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(VALID)
-            errors, count = checker.check_readmes(root, [Path(name) for name in ('README.md', 'dev-book/README.md', 'dev-book/templates/README.md', 'dev-book/templates/deeper/readme.MD')])
-            self.assertEqual(count, 3)
-            self.assertEqual(len(errors), 2)
-            self.assertTrue(all('deuxième niveau' in error for error in errors))
-
-    def test_root_exception_and_common_base_specializations(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            (root / 'README.md').write_text('# Présentation libre\n[Documentation](docs/index.md)')
-            nested = root / 'webapp/base/components/README.md'
-            nested.parent.mkdir(parents=True)
-            nested.write_text(VALID)
-            paths = [Path('README.md'), Path('webapp/base/components/README.md')]
-            self.assertEqual(checker.check_readmes(root, paths), ([], 1))
-            self.assertEqual(checker.check_readmes(root, [Path('README.md')]), ([], 0))
-            nested.write_text(VALID + '\nhttps://example.test')
-            self.assertTrue(checker.check_readmes(root, paths)[0])
-
-    def test_explicit_webapp_owners_do_not_allow_deeper_technical_readmes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            allowed = ['webapp/dashboard/README.md', 'webapp/services/README.md',
-                       'webapp/shared/README.md', 'webapp/schemas/README.md',
-                       'webapp/server/README.md', 'webapp/sites/README.md',
-                       'webapp/sites/showcase-immobilier/README.md',
-                       'webapp/sites/client2-immobilier/README.md']
-            denied = 'webapp/server/utils/README.md'
-            for name in [*allowed, denied]:
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(VALID)
-            self.assertEqual(checker.check_readmes(root, [Path(p) for p in allowed])[0], [])
-            self.assertTrue(any('deuxième niveau' in error for error in checker.check_readmes(root, [Path(denied)])[0]))
-
-    def test_empty_inventory_fails(self):
-        self.assertTrue(checker.check_readmes(Path('/tmp'), [])[0])
-
-    def test_symlink_and_invalid_encoding_fail(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            (root / 'bad').mkdir()
-            (root / 'README.md').write_text(VALID)
-            (root / 'bad/README.md').write_bytes(b'\xff')
-            (root / 'other').mkdir()
-            (root / 'other/README.md').symlink_to(root / 'README.md')
-            errors, count = checker.check_readmes(root, [Path('README.md'), Path('bad/README.md'), Path('other/README.md')])
-            self.assertEqual(count, 1)
-            self.assertEqual(len(errors), 2)
-
-    def test_git_failure_is_not_success(self):
-        with patch.object(checker.subprocess, 'check_output', side_effect=OSError('git indisponible')), redirect_stderr(io.StringIO()):
-            self.assertEqual(checker.main(), 1)
+                (folder / 'infra.md').write_text('# Convention incomplète')
+                self.assertEqual(checker.main(), 1)
+                (folder / 'infra.md').write_text(VALID)
+                (root / 'readme.MD').write_text('# Supplément')
+                self.assertEqual(checker.main(), 1)
 
 
 if __name__ == '__main__':

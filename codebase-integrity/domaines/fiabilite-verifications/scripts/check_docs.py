@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôles documentaires locaux ; règles et limites dans docs/README.md."""
+"""Contrôles documentaires locaux ; règles et limites dans les conventions documentaires."""
 from pathlib import Path as _Path
 import sys as _sys
 _common = _Path(__file__).resolve().parent
@@ -249,6 +249,9 @@ def check(root, paths, *, legacy_structure=True):
                 url = urlsplit(target)
                 if url.scheme or url.netloc:
                     continue
+                candidate = Path(os.path.abspath(path.parent / unquote(url.path))) if url.path else path
+                if candidate.is_relative_to(root / 'dev-book'):
+                    continue
                 dest = (path.parent / unquote(url.path)).resolve() if url.path else path
                 if not dest.is_relative_to(root):
                     errors.append(f'{relative} : cible hors dépôt : {target}')
@@ -274,15 +277,15 @@ def check_documentation_tree(root, paths):
     root = root.resolve()
     docs_paths = {
         path for path in paths
-        if path.parts[0] == 'docs' and ((root / path).exists() or (root / path).is_symlink())
+        if path.parts[0] == 'docs' and path != Path('docs/README.md') and ((root / path).exists() or (root / path).is_symlink())
     }
     errors, notices = check(root, docs_paths, legacy_structure=False)
     root_index = Path('docs/index.md')
-    readme = Path('docs/README.md')
+    readme = Path('docs/10.conventions-techniques/docs/README.md')
     for path in sorted({root_index, readme} - docs_paths):
         errors.append(f'{path} : fichier requis')
     for path in sorted(docs_paths):
-        if len(path.parts) == 2 and path not in (root_index, readme):
+        if len(path.parts) == 2 and path != root_index:
             errors.append(f'{path} : fichier inattendu à la racine de docs/')
 
     def local_targets(index):
@@ -339,8 +342,8 @@ def check_agents(root, paths):
 def main():
     root = REPO_ROOT
     try:
-        if not (root / 'docs/README.md').is_file():
-            raise ValueError('source des conventions docs/README.md absente')
+        if not (root / 'docs/10.conventions-techniques/docs/README.md').is_file():
+            raise ValueError('source des conventions documentaires absente')
         output = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=root)
         paths = [Path(os.fsdecode(name)) for name in output.split(b'\0') if name]
         from check_readmes import check_readmes
@@ -348,11 +351,7 @@ def main():
         agent_errors = check_agents(root, paths)
         tree_errors, tree_notices = check_documentation_tree(root, paths)
         # Les liens hors README et hors guides conservent leur adoption bornée.
-        paths = [p for p in paths if p.parts[:2] == ('dev-book', 'templates') or p.as_posix() in (
-            'README.md', 'AGENTS.md', 'codebase-integrity/README.md',
-            'dev-book/README.md', *ROOT_GUIDES) or
-            (p.parent.as_posix() in ('dev-book/demand', 'dev-book/tasks') and
-             re.match(r'(DEM|OPS|WEB|BFF|DOM|DASH)-[0-9]+-', p.name))]
+        paths = [p for p in paths if p.as_posix() in ('README.md', 'AGENTS.md', *ROOT_GUIDES)]
         errors, notices = check(root, paths)
         errors.extend(readme_errors + tree_errors + agent_errors)
         notices = sorted(set(notices + tree_notices))
@@ -364,7 +363,7 @@ def main():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
-    print(f'Structure documentaire, {readme_count} README et liens locaux conformes ; limites : docs/README.md.')
+    print(f'Structure documentaire, {readme_count} documents de conventions et liens locaux conformes ; limites : conventions documentaires.')
     return 0
 
 

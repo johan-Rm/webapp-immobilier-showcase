@@ -30,6 +30,7 @@ ENV PUBLIC_PORT=3001
 
 COPY package.json \
     bun.lock ./
+COPY patches ./patches
 
 RUN bun install --frozen-lockfile
 

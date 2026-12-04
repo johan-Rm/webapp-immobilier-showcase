@@ -7,5 +7,3 @@
 - [Exécuter les contrôles](executer-controles.md)
 
 - [Périmètre des contrôles frontend](perimetre-controles-frontend.md)
-
-- [Vérifier les traces du dev-book](verifier-traces-devbook.md)

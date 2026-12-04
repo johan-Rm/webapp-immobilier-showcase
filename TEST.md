@@ -36,7 +36,6 @@ avec `Ctrl+C` dans le premier terminal.
 make internal-tests-verifiers
 make internal-tests-demand-management
 make conventions-tests-docs
-make conventions-tests-devbook BASE="$(git merge-base develop HEAD)"
 
 # 2. Outils tiers
 make third-party-tests-lint GD_TARGET=showcase-immobilier

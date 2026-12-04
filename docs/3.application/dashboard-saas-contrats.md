@@ -121,7 +121,7 @@ la file sans nouvelle écriture native. Le texte publié reste figé.
 
 Le [contrat et l’exploitation du projecteur](scripts-application.md#projection-publiée-saas--client-2)
 font référence pour les variables, formats disque, empreintes, bascule atomique,
-reprises et verrou. Le [lecteur Client 2](../../webapp/sites/client2-immobilier/README.md)
+reprises et verrou. Le [lecteur Client 2](../10.conventions-techniques/client2-immobilier/README.md)
 fait référence pour les URLs et le cache. Les visiteurs lisent uniquement la release
 locale courante. Une langue ou un slug absent répond 404 ; un échec de synchronisation
 peut laisser la dernière version publiée visible et ne doit jamais être masqué.

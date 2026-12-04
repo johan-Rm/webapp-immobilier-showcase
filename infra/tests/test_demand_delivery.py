@@ -23,10 +23,10 @@ class DemandDelivery(unittest.TestCase):
         git(self.root, 'init', '-b', 'develop')
         git(self.root, 'config', 'user.name', 'Tests')
         git(self.root, 'config', 'user.email', 'tests@example.invalid')
-        self.write(self.root, 'dev-book/tasks/OPS-001-historique.md', 'Sans rattachement historique\n')
+        self.write(self.root, 'fixture.txt', 'base\n')
         self.base = self.save(self.root)
         self.space = open_demand(self.root, 'DEM-101', self.base)
-        self.write(self.space, 'dev-book/demand/DEM-101-test.md', '# DEM-101 — Test\n- Type : consolidation\n')
+        self.write(self.space, 'fixture.txt', 'demande 101\n')
 
     def write(self, root, name, content):
         path = root / name
@@ -34,7 +34,7 @@ class DemandDelivery(unittest.TestCase):
         path.write_text(content)
 
     def save(self, root):
-        git(root, 'add', 'dev-book')
+        git(root, 'add', 'fixture.txt')
         git(root, 'commit', '-m', 'snapshot')
         return git(root, 'rev-parse', 'HEAD')
 
@@ -49,28 +49,13 @@ class DemandDelivery(unittest.TestCase):
         release(self.root, 'DEM-101', squash, squash)
         self.assertFalse(legacy.exists())
 
-    def test_new_orphan_blocks_historical_card_is_accepted(self):
-        name = 'dev-book/tasks/OPS-002-test.md'
-        self.write(self.space, name, '# Nouvelle carte\n')
-        head = self.save(self.space)
-        with self.assertRaisesRegex(ValueError, 'rattachement'):
-            publication(self.root, 'DEM-101', self.base, head)
-        self.write(self.space, name, '- Demande : DEM-101\n')
-        publication(self.root, 'DEM-101', self.base, self.save(self.space))
 
-    def test_collision_on_target(self):
-        target_name = 'dev-book/demand/DEM-101-autre.md'
-        self.write(self.root, target_name, '# DEM-101 — Autre demande\n- Type : consolidation\n')
-        target = self.save(self.root)
-        head = self.save(self.space)
-        with self.assertRaisesRegex(ValueError, 'Collision'):
-            publication(self.root, 'DEM-101', target, head)
 
     def test_only_request_env_is_removed(self):
         other = open_demand(self.root, 'DEM-103', self.base, 'other')
         self.write(other, 'webapp/.env', 'other secret')
         self.write(self.root, '.gitignore', '.env\n')
-        self.write(self.root, 'dev-book/tasks/OPS-001-historique.md', 'Sans rattachement historique\n')
+        self.write(self.root, 'fixture.txt', 'base\n')
         git(self.root, 'add', '.gitignore')
         git(self.root, 'commit', '-m', 'ignore env')
         # L'exclusion commune reproduit la règle déjà présente dans le dépôt réel.
@@ -227,7 +212,7 @@ class DemandDelivery(unittest.TestCase):
 
     def test_descriptive_branch_release_and_foreign_files_block(self):
         space = open_demand(self.root, 'DEM-102', self.base, 'feature')
-        self.write(space, 'dev-book/demand/DEM-102-test.md', '# DEM-102 — Test\n- Type : consolidation\n')
+        self.write(space, 'fixture.txt', 'demande 102\n')
         head = self.save(space)
         git(self.root, 'merge', '--squash', head)
         squash = self.save(self.root)

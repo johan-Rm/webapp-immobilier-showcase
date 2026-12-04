@@ -1,7 +1,7 @@
 # DEM-008 — Appliquer la charte Graines Digitales au dashboard SaaS
 
 - Type : développement
-- Conventions : [dev-book](../README.md).
+- Conventions : [dev-book](../../docs/10.conventions-techniques/dev-book.md).
 - Session de création : 01a1d8d6-52a5-7cd0-90c8-633d9849b8b2
 - Date : 2026-11-14
 - État : reconstituée après correction validée ; réserve Docker SSR levée, prête pour livraison.
@@ -39,7 +39,7 @@ nécessaires à la lisibilité sans dénaturer la charte. Aucun arbitrage de bes
 le remplacement de Rationale est déjà confirmé.
 
 Le frontend relève de la couche `dashboard`, selon la
-[configuration des couches](../../infra/config/layers.json) : `layers/dashboard`,
+[configuration des couches](../../infra/config/layer-routing.json) : `layers/dashboard`,
 `worktree/dashboard`, périmètre `webapp/dashboard/` et tests dédiés déclarés.
 Les cartes ci-dessous portent les affectations et chemins retenus, sans nouvelle couche.
 

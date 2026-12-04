@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérification déterministe des README ; règle de référence : docs/README.md."""
+"""Vérification déterministe des README ; règle de référence : conventions documentaires."""
 from pathlib import Path
 import os
 import re
@@ -91,43 +91,42 @@ def readme_errors(text):
 
 
 def check_readmes(root, paths):
-    errors = []
-    count = 0
-    root_exception = False
+    errors, count = [], 0
+    root_readme = root / 'README.md'
+    if not root_readme.is_file() or root_readme.is_symlink():
+        errors.append('README.md : fichier racine régulier requis')
     for relative in sorted(set(paths)):
-        if relative.name.casefold() != 'readme.md':
-            continue
-        if relative.parts[0] == 'worktree':
-            continue
-        if any(p.startswith('.env') for p in relative.parts):
-            continue
         path = root / relative
-        if relative == Path('README.md') and path.is_file() and not path.is_symlink():
-            root_exception = True
-            continue  # Exception explicite : contenu inchangé ; liens contrôlés par check_docs.
-        if (len(relative.parts) > 2 and relative.parts[:2] != ('webapp', 'base')
-                and relative.as_posix() not in {
-                    'webapp/dashboard/README.md', 'webapp/services/README.md',
-                    'webapp/shared/README.md', 'webapp/schemas/README.md',
-                    'webapp/server/README.md', 'webapp/sites/README.md',
-                    'webapp/sites/showcase-immobilier/README.md',
-                    'webapp/sites/client2-immobilier/README.md',
-                } and (path.exists() or path.is_symlink())):
-            errors.append(f'{relative}:1: README interdit à partir du deuxième niveau ; regrouper les règles au premier niveau')
-        if path.is_symlink():
-            errors.append(f'{relative}:1: README symbolique non analysé')
+        if relative.parts[0] == 'dev-book':
+            continue
+        if relative.parts[0] == 'worktree' or any(part.startswith('.env') for part in relative.parts):
+            continue
+        if relative.name.casefold() == 'readme.md' and relative != Path('README.md') and not relative.is_relative_to(Path('docs/10.conventions-techniques')):
+            if not path.is_symlink():
+                errors.append(f'{relative}:1: lien symbolique README requis')
+                continue
+            destination = os.readlink(path)
+            resolved = (path.parent / destination).resolve()
+            conventions = (root / 'docs/10.conventions-techniques').resolve()
+            if (os.path.isabs(destination) or not resolved.is_relative_to(conventions)
+                    or resolved.name != 'README.md' or resolved.parent.name != relative.parent.name
+                    or not resolved.is_file()):
+                errors.append(f'{relative}:1: cible README invalide')
+            continue
+        if not relative.is_relative_to(Path('docs/10.conventions-techniques')) or relative.suffix.lower() != '.md' or relative.name == 'index.md':
+            continue
+        if path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root and parent.is_relative_to(root)):
+            errors.append(f'{relative}:1: lien symbolique non analysé')
             continue
         if not path.exists():
-            continue  # Suppression locale, comme dans le contrôle documentaire.
+            continue
         count += 1
         try:
-            if any(parent.is_symlink() for parent in path.parents if parent != root and parent.is_relative_to(root)):
-                raise ValueError('parent symbolique non analysé')
             errors.extend(f'{relative}:{n}: {message}' for n, message in readme_errors(path.read_text(encoding='utf-8')))
         except (OSError, UnicodeError, ValueError) as exc:
             errors.append(f'{relative}:1: analyse impossible : {exc}')
-    if not count and not root_exception:
-        errors.append('Aucun README analysable découvert')
+    if not count:
+        errors.append('Aucun document de conventions analysable découvert')
     return errors, count
 
 
@@ -139,7 +138,7 @@ def main():
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f'Inventaire README impossible : {exc}', file=sys.stderr)
         return 1
-    print(f'{count} README analysés ; {len(errors)} écart(s).')
+    print(f'{count} documents de conventions analysés ; {len(errors)} écart(s).')
     if errors:
         print('\n'.join(errors), file=sys.stderr)
     return int(bool(errors))

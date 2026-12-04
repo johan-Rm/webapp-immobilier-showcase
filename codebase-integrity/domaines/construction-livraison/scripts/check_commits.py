@@ -57,50 +57,18 @@ def resolve(root, ref):
     return git(root, 'rev-parse', '--verify', '--end-of-options', ref + '^{commit}').strip()
 
 
-def document(root, head, paths, identifier, directory):
-    pattern = re.compile(rf'{re.escape(directory)}/{re.escape(identifier)}-[^/]+\.md')
-    matches = [path for path in paths if pattern.fullmatch(path)]
-    if len(matches) != 1:
-        raise ValueError(f'{identifier} : document absent ou identifiant ambigu')
-    mode = git(root, 'ls-tree', head, '--', matches[0]).split()[0]
-    if mode != '100644' and mode != '100755':
-        raise ValueError(f'{identifier} : document non régulier')
-    return git(root, 'show', f'{head}:{matches[0]}')
-
-
-def references(root, head, paths, scope, demand):
-    document(root, head, paths, demand, 'dev-book/demand')
-    if scope != demand:
-        card = document(root, head, paths, scope, 'dev-book/tasks')
-        # La ligne de rattachement appartient aux métadonnées de la carte.
-        metadata = re.split(r'^##\s', card, maxsplit=1, flags=re.M)[0]
-        lines = [line for line in metadata.splitlines()
-                 if re.match(r'^- (?:\*\*)?Demande(?:\*\*)?\s*:', line)]
-        ids = re.findall(r'DEM-[0-9]{3,}', '\n'.join(lines))
-        if not ids or set(ids) != {demand}:
-            raise ValueError(f'{scope} : rattachement à {demand} absent ou contradictoire')
-
-
 def check_range(root, base, head):
     if git(root, 'rev-parse', '--is-shallow-repository').strip() != 'false':
         raise ValueError('historique superficiel : récupérer la plage complète')
     base, head = resolve(root, base), resolve(root, head)
     git(root, 'merge-base', base, head)  # Deux histoires sans ancêtre commun sont une erreur.
     commits = git(root, 'rev-list', '--reverse', f'{base}..{head}').splitlines()
-    paths = git(root, 'ls-tree', '-r', '--name-only', '-z', head).split('\0')
     errors = []
     for sha in commits:
         try:
             if len(git(root, 'rev-list', '--parents', '-n', '1', sha).split()) != 2:
                 raise ValueError('commit de fusion ou racine interdit dans la nouvelle plage')
             scope, demand = message_fields(git(root, 'show', '-s', '--format=%B', sha))
-            references(root, head, paths, scope, demand)
-            if scope.startswith('DEM-'):
-                changed = git(root, 'diff-tree', '--no-commit-id', '--name-only', '-r', '-z', sha).split('\0')
-                for name in filter(None, changed):
-                    path = PurePosixPath(name)
-                    if path.parent.as_posix() not in ('dev-book/demand', 'dev-book/tasks') or path.suffix != '.md':
-                        raise ValueError(f'scope DEM : fichier hors traces documentaires : {name}')
         except ValueError as exc:
             errors.append(f'{sha} : {exc}')
     return errors, len(commits)

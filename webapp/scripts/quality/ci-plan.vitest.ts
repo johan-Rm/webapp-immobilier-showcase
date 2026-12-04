@@ -95,11 +95,7 @@ function contract(files: Record<string, Workflow>): string[] {
   if (!runtime || !commands(runtime).includes('fixture-server.ts --ssr'))
     errors.push('fixtures runtime absentes')
   const all = JSON.stringify(files).toLowerCase()
-  if (
-    /lighthouse|mutation-extended|saas-api-load|conventions-tests-devbook|verify -- mutation/.test(
-      all,
-    )
-  )
+  if (/lighthouse|mutation-extended|saas-api-load|verify -- mutation/.test(all))
     errors.push('contrôle local présent en CI')
   if (/https?:\/\/(?!127\.0\.0\.1)/.test(JSON.stringify(files['runtime-tests.yml'])))
     errors.push('runtime externe')

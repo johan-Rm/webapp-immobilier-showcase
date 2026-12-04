@@ -19,7 +19,7 @@ jobs:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile --cwd codebase-integrity
       - name: Tester la fiabilité des vérificateurs
-        run: make internal-tests-verifiers
+        run: make internal-tests-verifiers VERBOSE=1
       - name: Appliquer les conventions documentaires
         run: make conventions-tests-docs
   commits:
@@ -33,7 +33,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Contrôler la plage PR avec les vérificateurs de la base
+      - name: Contrôler les messages de commits avec la règle de la base
         shell: bash
         run: |
           set -euo pipefail
@@ -49,8 +49,15 @@ jobs:
           spec = importlib.util.spec_from_file_location('trusted_commits', source)
           module = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(module)
-          errors, count = module.check_range(Path(repository), base, head)
-          print(f'Plage PR : {count} commits contrôlés depuis la base.')
+          import subprocess
+          result = subprocess.run(['git', '-C', repository, 'rev-list', '--reverse', f'{base}..{head}'], check=True, capture_output=True, text=True)
+          errors = []
+          for sha in result.stdout.splitlines():
+              message = subprocess.run(['git', '-C', repository, 'show', '-s', '--format=%B', sha], check=True, capture_output=True, text=True).stdout
+              try:
+                  module.message_fields(message)
+              except ValueError as exc:
+                  errors.append(f'{sha} : {exc}')
           for error in errors:
               print(error, file=sys.stderr)
           sys.exit(bool(errors))

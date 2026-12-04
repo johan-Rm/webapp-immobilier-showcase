@@ -17,7 +17,7 @@ class FrontendPaths(unittest.TestCase):
     def test_registry_moves_the_source_without_dropping_conventions(self):
         """Le registre pointe vers les conventions déplacées sans en perdre."""
         data = json.loads((REPO_ROOT / 'codebase-integrity/conventions.json').read_text())
-        app = [item for item in data['conventions'] if item['source'].startswith('webapp/base/')]
+        app = [item for item in data['conventions'] if item['source'].startswith('docs/10.conventions-techniques/base/README.md#')]
         self.assertGreater(len(app), 5)
         self.assertFalse(any(item['source'].startswith('webapp/app/') for item in data['conventions']))
 
