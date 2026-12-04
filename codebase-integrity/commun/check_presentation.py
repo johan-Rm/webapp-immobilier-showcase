@@ -118,7 +118,7 @@ DESCRIPTIONS = {
         'Génère deux fois les contrats YAML locaux dans des environnements isolés et compare les résultats pour vérifier leur reproductibilité.'
     ),
     'conventions-tests-docs': (
-        'Vérifie la cohérence du registre des conventions, la conformité des documents et README aux règles documentaires du projet.'
+        'Vérifie le registre, les règles documentaires et les références du rappel des agents.'
     ),
     'internal-tests-verifiers': (
         'Exécute les tests Python, Vitest et Bun de nos vérificateurs sur des exemples conformes, des violations et des exceptions pour contrôler leurs diagnostics et leurs codes de sortie.'
@@ -199,7 +199,8 @@ def lighthouse_scores(log, target, profile, color):
 
 def run(command, argv, env=None, report_root=None):
     env = dict(os.environ if env is None else env)
-    target = env.get('GD_TARGET') or 'showcase-immobilier'
+    target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers')
+              else env.get('GD_TARGET') or 'showcase-immobilier')
     profile = env.get('PROFILE', '')
     category, kind, subject, tools, level = META[command]
     color = supports_color(sys.stdout, env)
@@ -281,6 +282,10 @@ def run(command, argv, env=None, report_root=None):
     log.write_text(ANSI.sub('', raw))
     for line in ([] if missing or verbose else details(raw, bool(code))):
         say('DÉTAIL', line, 'gray')
+    if command == 'conventions-tests-docs' and not verbose:
+        for line in raw.splitlines():
+            if line.strip().startswith('Information :'):
+                say('INFO', line.strip(), 'yellow')
     # Pas de total d’avertissements inventé à partir des logs des fixtures.
     warnings = [line.strip() for line in raw.splitlines() if re.search(r'\d+ (avertissements à relire|garde\(s\).*revue|occurrence\(s\).*revue)', line)]
     for line in dict.fromkeys(warnings):

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STEPS = (
     ('Registre des conventions', 'Vérifie la cohérence des références et des déclarations des contrôles dans le registre.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_registry.py'),
     ('Documentation et conventions', 'Vérifie les règles documentaires ; les écarts existants font échouer cette étape.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_docs.py'),
+    ('Références des agents', 'Vérifie les références documentaires et la structure du rappel des agents.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_agent_references.py'),
     ('Noms runtime', 'Vérifie les commandes runtime et leurs références actives.', 'codebase-integrity/domaines/fiabilite-verifications/scripts/check_runtime_names.py'),
 )
 
@@ -53,6 +54,9 @@ def main():
         detail = log.read_text(errors='replace')
         status = 'RÉUSSI' if code == 0 else 'ÉCHEC'
         print('  ' + style(status, 'green' if code == 0 else 'red') + style(f' — {time.monotonic() - start:.1f} s', 'gray'), flush=True)
+        for line in detail.splitlines():
+            if line.startswith('Information :'):
+                print('  ' + line, flush=True)
         if code:
             failed.append(title)
             print('  Détails : ' + str(log), flush=True)
