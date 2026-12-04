@@ -29,7 +29,7 @@ class Worktrees(unittest.TestCase):
     def test_git_refuses_invalid_command(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(ValueError):
-                wt.git(Path(folder), 'rev-parse', '--show-toplevel')
+                wt.git(Path(folder), 'commande-inexistante-aide')
 
 
 if __name__ == '__main__':
