@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : `01a22ce7-6b95-7073-ac15-f96a8bf25b71`
-- État : découpée ; réalisation et validation humaine en attente.
+- État : consolidation validée par l’humain ; livraison non engagée.
 - Base du worktree : `ac3af77ab77f5e257d982d8f0717cec3b4f1b4f0` ; branche `demands/DEM-035-rappel-documentation`.
 
 ## Besoin et décisions
@@ -31,3 +31,20 @@ La vérification d’ensemble distingue structure automatisée, observation du r
 ## Vérification et livraison
 
 Aucun résultat d’implémentation, verdict de consolidation ou livraison. Aucun test effectif du hook n’a été réalisé à l’analyse.
+
+### Vérification humaine du 4 décembre 2026
+
+L’humain indique « si ça passe c’est validé » et fournit les résultats pour le HEAD `20613c4bf0289b287fd06c47ec8da04d3a90cb0a`. Les 29 commandes de la pièce jointe possèdent chacune un bilan réussi, code 0 ; `checks-rebuild`, `checks-prepare` et le démarrage de l’environnement de test sont également rapportés réussis. Empreinte SHA-256 de la sortie transmise : `ee725ea1775786a505ab41e8698646c151e31bcb7208287f8901d199ef0d6acb`. Les sorties comportent notamment 410 avertissements frontend, 70 SOLID, 47 gardes suspectes et des signalements de qualité à relire ; ils ne sont pas déclarés corrigés.
+
+La validation porte sur OPS-132 (`5a757ca4e8a95134b31fbb5d13325abe5aa33548`) et OPS-133 (`20613c4bf0289b287fd06c47ec8da04d3a90cb0a`) présentées ensemble. L’exécution réelle du hook, la reprise de session, la lecture effective et toutes les variantes d’erreur de permission restent non démontrées. Les résultats d’exécution proviennent de la sortie transmise par l’humain.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-035 : OPS-132 et OPS-133, au vu des 29 bilans réussis transmis ; limites et avertissements consignés",
+  "contenu": {
+    "type": "git",
+    "valeur": "20613c4bf0289b287fd06c47ec8da04d3a90cb0a"
+  }
+}
+```
