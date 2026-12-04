@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-033-durabilite-documentaire`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-033-durabilite-documentaire`
-- État : implémentée ; validation humaine en attente
+- État : validée par l’humain ; livraison en attente
 - Chemins autorisés : `.github/agents/consolidation.agent.md`, `.github/agents/development.agent.md`.
 - Dépendances : Aucune
 
@@ -25,8 +25,19 @@ Les deux profils ont été restaurés depuis `2494cb166904ed8fd7e45d2bd422f7de5d
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation groupée explicite du 4 décembre 2026 : « ok tout est validé ».
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-033, OPS-126 ; suite complète de livraison non exécutée",
+  "contenu": {
+    "type": "git",
+    "valeur": "5adac7ddf135455097352c1741f9edb66526d288"
+  }
+}
+```
 
 ## Commits
 
-Aucun commit de tâche.
+- Réalisation examinée : `5adac7ddf135455097352c1741f9edb66526d288`.

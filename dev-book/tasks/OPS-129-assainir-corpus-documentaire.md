@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-033-durabilite-documentaire`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-033-durabilite-documentaire`
-- État : implémentée ; validation groupée en attente
+- État : validée par l’humain ; livraison en attente
 - Chemins autorisés : `docs/` restant après OPS-128 ; `dev-book/` uniquement pour tracer cette carte et ses preuves.
 - Dépendances : OPS-127 et OPS-128 ; aucun SHA de réalisation à ce stade
 
@@ -25,8 +25,19 @@ Le corpus final comporte 78 fichiers réguliers (70 Markdown, 8 YAML de navigati
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation groupée explicite du 4 décembre 2026 : « ok tout est validé ».
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-033, OPS-129 ; suite complète de livraison non exécutée",
+  "contenu": {
+    "type": "git",
+    "valeur": "c33f3080381173ff0d9c5b18fbba507cc4de6d99"
+  }
+}
+```
 
 ## Commits
 
-Aucun commit de tâche.
+- Réalisation examinée : `c33f3080381173ff0d9c5b18fbba507cc4de6d99`.

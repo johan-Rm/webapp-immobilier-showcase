@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-033-durabilite-documentaire`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-033-durabilite-documentaire`
-- État : implémentée ; validation groupée en attente
+- État : validée par l’humain ; livraison en attente
 - Chemins autorisés : `docs/1.getting-started/dev-book.md`, `AGENTS.md`, `docs/10.conventions-techniques/codebase-integrity/README.md`, `infra/config/layer-routing.json`, `codebase-integrity/domaines/construction-livraison/tests/test_layer_routing.py`.
 - Dépendances : Aucune
 
@@ -24,8 +24,19 @@ Les cinq couches et le repli DevOps figurent dans le guide dev-book. Les instruc
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation groupée explicite du 4 décembre 2026 : « ok tout est validé ».
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-033, OPS-127 ; suite complète de livraison non exécutée",
+  "contenu": {
+    "type": "git",
+    "valeur": "34d186aa17007236f386375516bc50f97687d3d5"
+  }
+}
+```
 
 ## Commits
 
-Aucun commit de tâche.
+- Réalisation examinée : `34d186aa17007236f386375516bc50f97687d3d5`.

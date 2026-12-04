@@ -3,7 +3,7 @@
 - Type : consolidation
 - Date : 2026-12-04
 - Session de création : `1b8f98a5-ab61-4044-91db-cbf814f56502` (Agent Host)
-- État : implémentée ; validation groupée en attente
+- État : vérifiée et validée par l’humain ; livraison en attente
 
 ## Constat
 
@@ -14,7 +14,7 @@ Après l’intégration de DEM-032 sur `develop` (`90dfb88b`), la documentation 
 - **Profils d’agents.** Restaurer les versions sauvegardées des deux profils [consolidation](../../.github/agents/consolidation.agent.md) et [development](../../.github/agents/development.agent.md), depuis le stash nommé `sauvegarde-agents-avant-develop-DEM-032` (objet `2494cb166904ed8fd7e45d2bd422f7de5d793ce8`). Préserver cette sauvegarde et vérifier que la restauration se limite aux deux profils.
 - **Couches.** Transférer dans le [guide dev-book existant](../../docs/1.getting-started/dev-book.md) les cinq couches du `infra/config/layer-routing.json`, leurs responsabilités, chemins, identifiants, préfixes de cartes et le repli par défaut. Retirer le JSON et son `codebase-integrity/domaines/construction-livraison/tests/test_layer_routing.py`, qui contrôle des correspondances déclaratives. Ne pas créer de contrôle de remplacement. Adapter les références actives, notamment les [instructions du projet](../../AGENTS.md).
 - **Pages de contrôles.** Supprimer le `docs/controles/` sans reprendre son contenu. Retirer sa mention dans [TEST.md](../../TEST.md) et retirer ou corriger les autres liens actifs, dont ceux des sommaires.
-- **Recette de livraison.** Garder dans [TEST.md](../../TEST.md) une courte consigne en tête et un seul bloc exécutable par copier-coller depuis le worktree de la demande. Réutiliser les commandes existantes, sans nouvelle cible Make. La recette doit fonctionner dans un seul terminal, attendre des fixtures prêtes, signaler les échecs et arrêter les fixtures qu’elle a démarrées.
+- **Recette de livraison.** Garder dans [TEST.md](../../TEST.md) une courte consigne en tête et un seul bloc exécutable par copier-coller depuis le worktree de la demande. Réutiliser les commandes existantes, sans nouvelle cible Make. Ce cadrage initial a été remplacé lors de la relecture : deux terminaux, SHA puis reconstruction et démarrage dans le premier, suite groupée et commentée dans le second, sans commandes facultatives.
 - **Relecture exhaustive.** Examiner tous les fichiers de [docs/](../../docs/), y compris hors sommaire, et leurs contenus textuels (exemples, commentaires et ressources compris). Ne laisser ni journal de travail, ni bilan ponctuel, résultat de test daté, état d’avancement ou note provisoire. Reformuler les informations utiles en documentation durable ; les traces à conserver relèvent du dev-book ou de l’historique Git. Vérifier séparément la structure et les liens ; consigner le périmètre relu et toute limite de lecture.
 
 ## Questions pour l’analyse
@@ -51,4 +51,20 @@ Base locale vérifiée : `develop` et la référence locale `origin/develop` à 
 
 ## Vérification et livraison
 
-Contrôles de réalisation consignés dans les cartes. Verdict humain groupé, commits de tâche et livraison : en attente. La suite intégrée Docker n’a pas été lancée.
+Validation groupée explicite du 4 décembre 2026 : « ok tout est validé ». Le verdict couvre les quatre commits de réalisation présentés, pas la suite CI/CD de livraison.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-033 : OPS-126 à OPS-129 ; suite CI/CD finale en attente",
+  "contenu": {
+    "type": "git",
+    "valeur": "c33f3080381173ff0d9c5b18fbba507cc4de6d99"
+  }
+}
+```
+
+- OPS-126 : `5adac7ddf135455097352c1741f9edb66526d288`.
+- OPS-127 : `34d186aa17007236f386375516bc50f97687d3d5`.
+- OPS-128 : `380ef451155d79f9898b8d350b16aad74f6185df`.
+- OPS-129 : `c33f3080381173ff0d9c5b18fbba507cc4de6d99`.
