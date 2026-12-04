@@ -57,7 +57,7 @@ Chaque document de conventions conserve les responsabilités et règles du dossi
 
 ### Journal de demande
 
-À l’analyse, ouvrir ou reprendre le worktree dédié selon le [guide des worktrees](worktrees.md#espaces-documentaires-de-demande). Les cartes conservent leur couche technique et leurs dépendances ; leurs commits et verdicts sont tracés dans le journal de la demande. Les nouvelles demandes ne passent pas par une reconstitution.
+À l’analyse, ouvrir ou reprendre le worktree dédié selon le [guide des worktrees](demandes-et-taches.md#espaces-documentaires-de-demande). Les cartes conservent leur couche technique et leurs dépendances ; leurs commits et verdicts sont tracés dans le journal de la demande. Les nouvelles demandes ne passent pas par une reconstitution.
 
 ## Règle de non-duplication
 

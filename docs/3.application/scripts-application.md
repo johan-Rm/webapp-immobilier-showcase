@@ -89,4 +89,4 @@ volontairement dans l’environnement local ; aucun secret n’est copié. Comma
 `make dev-saas-project-dry` utilise Bun natif et les origines exportées : aucun
 conteneur, dossier, téléchargement d’image ou accusé. Affecter explicitement le
 projet de test avant tout parcours réel. L’activation des handlers SaaS du dashboard
-et le lecteur public Client 2 restent des intégrations distinctes, non prouvées ici.
+et le lecteur public Client 2 se vérifient séparément.

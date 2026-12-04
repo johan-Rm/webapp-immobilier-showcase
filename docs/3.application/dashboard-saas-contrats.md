@@ -2,21 +2,11 @@
 
 ## Rôle et responsabilités
 
-Contrat du nouveau dashboard DEM-005, distinct du [dashboard Showcase](bff-dashboard-symfony.md).
-Le besoin reste dans le brouillon DEM-005 du dépôt principal avant reconstitution.
-Cette page décrit les adaptateurs Nuxt réalisés sur l’API Symfony existante ; aucune
-évolution backend ni consolidation préalable n’est requise ou autorisée par ces travaux.
-Usage opérateur : [guide SaaS](../1.getting-started/dashboard-saas.md).
+Le dashboard SaaS est distinct du [dashboard Showcase](bff-dashboard-symfony.md).
+Ses adaptateurs Nuxt s’appuient sur les contrats de l’API Symfony.
+Pour l’exploitation, voir le [guide SaaS](../1.getting-started/dashboard-saas.md).
 
-Les validations des cartes portent sur leurs preuves techniques. La recette externe
-et la couverture complète du besoin produit ne se déduisent pas des fixtures.
-Les résultats datés et leurs limites appartiennent à OPS-013.
-
-## Existant vérifié
-
-L’analyse statique de Symfony porte sur
-`/home/johan/www/graines-digitales/api/symfony-8-api-platform`, commit
-`9fed427658d9c0983b5982a6e6922d179a6bf4eb` ; elle ne prouve pas une instance déployée.
+## Capacités de l’API Symfony
 
 | Source native                     | Utilisation effective ou limite                                                                                                                        |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -27,8 +17,8 @@ L’analyse statique de Symfony porte sur
 | Authentification et organisations | JWT/refresh privés, listes d’organisations et projets filtrées avec le compte connecté                                                                 |
 | Membres et invitations            | La création native de membre avec mot de passe ne constitue pas une invitation par jeton ; ces capacités ne sont pas simulées en fonctionnement normal |
 
-La résolution exacte des routes, DTO et refus repose sur les adaptateurs committés
-BFF-002/003/004, pas sur une transposition des URLs navigateur vers Symfony.
+Les adaptateurs BFF définissent la résolution des routes, des DTO et des refus
+Symfony. Les URL du navigateur ne sont pas transposées directement.
 
 ## Modèle cible et validation
 
@@ -132,14 +122,9 @@ Le rendu Vue commun échappe les textes et refuse les liens exécutables. `no-st
 `noindex` et CSP restrictive excluent aperçu et état de session du cache public.
 Une modification locale non enregistrée doit être enregistrée avant cet aperçu.
 
-## Réception des dépendances
+## Limites des fixtures
 
-Les adaptateurs sont reçus par les commits locaux validés des cartes ; la matrice
-et les SHA d’assemblage sont consignés dans OPS-013. Aucun mock ne prouve un backend
-réel. L’utilisateur a demandé une recette sur fixtures tant qu’aucun environnement
-externe isolé n’est affecté : aucune écriture API réelle n’est exécutée pour cette recette.
-
-Restent hors preuve réelle : provisioning des organisations/comptes/memberships,
-permissions et révocations directes dans Symfony, traduction externe, envoi d’e-mails,
-invitation/récupération/retrait non supportés. La consolidation des chemins/contrôles
-est explicitement différée après le développement ; elle ne bloque pas cette réalisation.
+Les fixtures vérifient le contrat consommateur sans écriture sur une API réelle.
+Elles ne démontrent ni le provisioning, ni les permissions et révocations
+dans Symfony, ni la traduction externe ou l’envoi d’e-mails. Pour tester ces
+intégrations, utiliser un environnement externe isolé et explicitement affecté.

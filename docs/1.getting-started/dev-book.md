@@ -33,6 +33,22 @@ Chaque mission porte les informations nécessaires pour identifier son **context
 - Préciser le **périmètre autorisé** et les **dépendances**.
 - Pour une nouvelle carte, rattacher la **demande**, la **couche technique**, la branche descriptive et le worktree de cette demande. Les cartes historiques conservent leur contexte.
 
+### Couches techniques des cartes
+
+Choisir la couche selon la responsabilité de la carte. Les chemins aident à
+identifier le périmètre : retenir le chemin correspondant le plus précis.
+Les entrées spécifiques au Dashboard priment ainsi sur le dossier général des tests Web. Le préfixe de la couche sert à nommer la carte.
+Si aucune couche ne convient, utiliser `devops`. La couche ne désigne ni une
+branche ni un worktree.
+
+| Couche | ID | Préfixe de carte | Responsabilité | Chemins |
+| --- | --- | --- | --- | --- |
+| `web` | 1 | `WEB` | Interface publique, contenus et parcours | `webapp/sites/`, `webapp/base/real-estate/`, `webapp/content/`, `webapp/public/`, `webapp/fixtures/`, `webapp/tests/` |
+| `bff` | 2 | `BFF` | Routes et traitements Nitro | `webapp/server/` |
+| `domaine` | 3 | `DOM` | Logique métier et contrats partageables | `webapp/services/`, `webapp/shared/`, `webapp/schemas/` |
+| `devops` | 4 | `OPS` | Cadre IA, infrastructure, configuration et scripts | `codebase-integrity/`, `infra/`, `docs/`, `dev-book/`, `webapp/scripts/` |
+| `dashboard` | 5 | `DASH` | Frontend et tests dédiés du dashboard | `webapp/dashboard/`, `webapp/tests/e2e/saas-access.spec.ts`, `webapp/tests/e2e/saas-editor.spec.ts`, `webapp/tests/layers/dashboard.vitest.ts` |
+
 ### Procédures opérationnelles exceptionnelles
 
 Une **procédure opérationnelle exceptionnelle**, ou **runbook**, décrit une opération ponctuelle de maintenance, migration manuelle ou récupération, à exécuter de façon **contrôlée, traçable et reproductible**.

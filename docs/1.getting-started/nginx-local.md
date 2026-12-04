@@ -32,4 +32,4 @@ Les endpoints SaaS et la synchronisation des articles sont des dépendances dist
 
 La composition de développement utilise `infra/nginx/dashboard-dev.conf.template`, rendu par l’entrée standard de l’image Nginx. Le filtre de substitution retient uniquement `DASHBOARD_HOST`, pour préserver les variables proxy et WebSocket. Les ressources Nuxt ne reçoivent pas de cache immutable et les hôtes étrangers sont refusés en HTTP 421.
 
-Les [commandes des demandes](worktrees.md) décrivent le démarrage de leurs services isolés.
+Les [commandes des demandes](demandes-et-taches.md) décrivent le démarrage de leurs services isolés.

@@ -6,7 +6,7 @@
 
 Les conventions communes Nuxt résident dans les [conventions du socle](../10.conventions-techniques/base/README.md). Les documents de conventions portent les responsabilités et règles propres à leur dossier. Le [contrat documentaire](../10.conventions-techniques/docs/README.md) définit leur structure et leur périmètre ; ils ne contiennent aucun lien, historique ni information temporaire.
 
-La documentation explique les règles sans les recopier. Le [catalogue des commandes](../controles/executer-controles.md) constitue la référence pour préparer et exécuter les vérifications.
+La documentation explique les règles sans les recopier. La [recette de livraison](../../TEST.md) regroupe les commandes de vérification.
 
 ## Règles et contrôles
 
