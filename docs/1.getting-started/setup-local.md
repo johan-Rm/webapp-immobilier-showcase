@@ -5,9 +5,8 @@ Les commandes Docker et Make ci-dessous se lancent depuis la racine du dépôt.
 
 ## Repartir de zéro avec Docker Compose
 
-Procédure locale vérifiée dans les Makefiles le 4 octobre 2026. Docker Compose
-est le point d’entrée des services. Les commandes ci-dessous sont à exécuter
-successivement, sans paralléliser les étapes de setup.
+Docker Compose est le point d’entrée des services. Exécuter les étapes de setup
+dans l’ordre.
 
 **Le reset backend supprime toute la BDD Symfony de développement et les volumes
 Compose associés, pour tous les projets de cette instance.** Les photos originales,
@@ -45,10 +44,8 @@ make dev-status
 `dev-setup` installe les dépendances Composer, prépare les clés JWT et joue les
 migrations. L’API est accessible sur `http://localhost:18080`.
 
-Le seed Showcase n’existe pas encore côté backend. Ne pas lancer l’ancien
-bootstrap MLK pour cette démonstration : les biens sont préparés localement
-par le setup frontend. L’import dans la nouvelle BDD et la régénération du stamp
-restent à préparer.
+Le setup frontend prépare localement les biens fictifs de Showcase.
+Ne pas utiliser le bootstrap MLK pour ce catalogue de démonstration.
 
 ### 3. Reconstruire et préparer le frontend
 
@@ -109,19 +106,6 @@ La documentation Scalar nécessite `SCALAR_API_DOCS_ENABLED=true`.
 La source de schémas locale est utilisée par défaut ; `SCHEMAS_PATH` permet une
 source externe explicite. Aucun checkout externe n'est requis.
 
-## Migration locale du 3 octobre 2026
-
-Les anciennes configurations `.env*`, images, données synchronisées et artefacts
-ont été sauvegardés hors du dépôt ; les biens et photos de démonstration ont ensuite été restaurés :
-`/tmp/showcase-migration-20261003/`. Elle peut contenir des secrets et ne constitue
-pas une source du nouveau setup. `/tmp` est temporaire : conserver ailleurs une
-copie privée si un retour en arrière est souhaité.
-
-Le remote `origin` désigne le dépôt Showcase. L'historique local est conservé et
-contient encore des versions antérieures. Aucun historique ni fichier n'a été
-poussé vers GitHub lors du nettoyage. Pour publier un historique entièrement neuf,
-créer un snapshot initial du contenu nettoyé plutôt que pousser les branches historiques.
-
 ## Validation
 
 ```bash
@@ -134,8 +118,7 @@ Contrôler les trois langues, une liste de biens, une fiche fictive, le contact,
 les mentions et les partenariats. Le setup ne doit joindre aucune API externe.
 
 Le contact affiché est `contact@showcase-immobilier.example`, une adresse de
-démonstration sans envoi. Aucun ancien numéro n’est réutilisé. Le stamp transparent
-`webapp/sites/showcase-immobilier/public/branding/showcase-stamp.svg` est prêt pour le backend.
+démonstration sans envoi.
 
 ## Stamp côté backend
 
@@ -143,12 +126,10 @@ Le backend Symfony 8 utilise `Project.watermarkPath` et lit les sources dans
 `Project.mediaPath/originals/`. Pour ce checkout, le stamp PNG est accessible sous
 `showcase-immobilier/public/branding/showcase-stamp.png`, relativement au répertoire
 des webapps. La régénération doit repartir des originaux, sans superposition sur
-les photos déjà marquées. La configuration du projet backend et la régénération
-n'ont pas encore été exécutées ; les intégrations restent désactivées ici.
+les photos déjà marquées. Le setup local n’exécute pas la régénération du backend.
 
-`webapp/sites/showcase-immobilier/public/images/` reste ignoré par Git : les photos restaurées sont disponibles
-localement, mais un nouveau clone aura besoin de récupérer les médias du backend
-ou d'une copie de ce dossier. `webapp/sites/showcase-immobilier/public/poc/` est versionné.
+`webapp/sites/showcase-immobilier/public/images/` est ignoré par Git.
+Dans un nouveau clone, récupérer les médias depuis le backend ou une copie de ce dossier. `webapp/sites/showcase-immobilier/public/poc/` est versionné.
 
 Les chemins ci-dessus concernent le client historique. Voir
 [les layers clients](../2.architecture/14.site-layers.md) pour une autre cible.
@@ -171,8 +152,7 @@ make dev-down
 ```
 
 Pour préparer l’environnement d’une demande, suivre les [commandes des demandes](demandes-et-taches.md).
-Les anciens noms ne sont plus des alias ; utiliser exclusivement les accès du guide
-ci-dessus. La configuration locale est indépendante des vhosts distants.
+La configuration locale est indépendante des vhosts distants.
 
 Contrôle d’ensemble, lorsque les cinq piles du guide sont actives simultanément :
 

@@ -2,14 +2,13 @@
 
 ## Rôle et responsabilités
 
-Guide du dashboard commun et du premier parcours article. Les capacités disponibles
+Guide du dashboard commun et du parcours article. Les capacités disponibles
 et leurs limites sont définies par le [contrat SaaS](../3.application/dashboard-saas-contrats.md).
-Les résultats de recette et l’environnement utilisé restent dans la carte OPS-013.
 
 ## Préparer l’environnement
 
-Utiliser un assemblage des commits validés et la couche affectée, avec ses ports et
-données isolés ; voir [les worktrees](demandes-et-taches.md). Aucun secret d’une
+Utiliser le worktree de la demande et isoler ses ports et données ; voir
+[les worktrees](demandes-et-taches.md). Aucun secret d’une
 pile existante ne doit être copié automatiquement. Ne pas lancer de parcours d’écriture
 contre Symfony sans organisations, projets et comptes de test explicitement affectés.
 
@@ -21,8 +20,7 @@ restent dans le [guide du projecteur](../3.application/scripts-application.md#pr
 et le [README Client 2](../10.conventions-techniques/client2-immobilier/README.md).
 
 Préparer le volume avec `make dev-saas-project-prepare`, puis construire/lancer
-explicitement la [pile dashboard](nginx-local.md). Les commandes
-historiques à deux sites restent disponibles. Le worker est optionnel : le lancer
+explicitement la [pile dashboard](nginx-local.md). Les commandes à deux sites démarrent les sites publics. Le worker est optionnel : le lancer
 séparément après configuration, sinon les publications peuvent rester en attente.
 Le dry-run valide sans écrire de projection, télécharger d’image ou accuser la file.
 Aucun abonnement, paiement ou déploiement de production n’est compris.
