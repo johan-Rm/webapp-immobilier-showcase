@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : `demands/DEM-036-tests-longs`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-036-tests-longs`
-- État : changement validé pour commit ; comparaison complète non vérifiée.
+- État : validée dans la recette globale ; gain comparatif non établi.
 - Chemins autorisés : `Makefile`, `infra/make/Makefile.dev`, `webapp/scripts/quality/run.ts`, `webapp/scripts/quality/coverage.ts`, `webapp/scripts/quality/coverage.vitest.ts`, `webapp/scripts/quality/ci-plan.vitest.ts`, `codebase-integrity/commun/check_presentation.py`, `codebase-integrity/domaines/fiabilite-verifications/tests/test_check_presentation.py`, `dev-book/demand/DEM-036-tests-longs.md`, `dev-book/tasks/OPS-134-mutualiser-tests-manuels.md`.
 - Dépendances : Aucune.
 
@@ -53,4 +53,9 @@ Verdict explicite : « commit validé ». Empreinte SHA-256 du diff suivi prése
 
 ## Commits
 
-Aucun.
+- `9d58b8f877495095d39f283ff274a0e31e349bed` (commit local retenu).
+
+
+## Verdict global de la demande
+
+Validation humaine explicite sur le HEAD testé `9cf150c401e2450995aec0b964f2360f042a2ef9`. Parcours mutualisé réussi en 74,1 s (146 tests Vitest unitaires, 7 Bun, 259 Vitest d’intégration). La parité exhaustive et le gain avant/après ne sont pas établis. Voir la [recette et le verdict structuré](../demand/DEM-036-tests-longs.md#vérification-et-verdict-global).

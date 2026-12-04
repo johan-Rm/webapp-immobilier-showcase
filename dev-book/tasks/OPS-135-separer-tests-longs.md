@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : `demands/DEM-036-tests-longs`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-036-tests-longs`
-- État : changement validé pour commit ; durée mutualisée non vérifiée.
+- État : validée dans la recette globale après correction du guide.
 - Chemins autorisés : `TEST.md`, `dev-book/demand/DEM-036-tests-longs.md`, `dev-book/tasks/OPS-135-separer-tests-longs.md`.
 - Dépendances : [OPS-134](./OPS-134-mutualiser-tests-manuels.md) : `9d58b8f877495095d39f283ff274a0e31e349bed`.
 
@@ -43,8 +43,13 @@ Verdict explicite : « validé ». Empreinte SHA-256 du diff présenté avant tr
 
 ## Commits
 
-Aucun.
+- `9cf150c401e2450995aec0b964f2360f042a2ef9` (commit local retenu).
 
 ## Correction validée
 
 L’humain approuve les trois commandes longues à la fin du même bloc Terminal 2, sans section ni explication supplémentaire, et demande d’amender le commit local. Ce verdict remplace le verdict précédent pour le guide (SHA-256 : `f996181010679e56fed2439e1ef0e5cdc90b776d80a1edb2cf5c95a34902f8ed`). Contrôle statique de la structure et de l’ordre réussi ; `make conventions-tests-docs` : 4/4. Durée non mesurée.
+
+
+## Verdict global de la demande
+
+Validation humaine explicite sur le HEAD testé `9cf150c401e2450995aec0b964f2360f042a2ef9`. Les trois dernières commandes du même bloc Terminal 2 réussissent en 74,1 s, 78,0 s et 74,8 s ; ce relevé confirme qu’elles dépassent strictement 60 s. Voir la [recette et le verdict structuré](../demand/DEM-036-tests-longs.md#vérification-et-verdict-global).

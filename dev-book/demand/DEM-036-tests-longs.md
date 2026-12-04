@@ -1,7 +1,7 @@
 # DEM-036 — Séparer les tests longs et examiner les doubles exécutions
 
 - Type : consolidation.
-- État : analyse et découpage confirmés ; implémentation non engagée.
+- État : consolidation validée par l’humain ; livraison non engagée.
 - Session de création : `01a24054-c1b4-73e3-8bdf-0df31de23bd1`.
 - Session d’analyse déléguée : `01a2422b-dcf6-7393-9b77-2c672c29fc20`.
 - Base du worktree : `79fbb75093e920446979bd0e93ddea0a836e5b50` ; branche `demands/DEM-036-tests-longs`.
@@ -58,8 +58,29 @@ L’humain confirme le découpage recommandé en deux cartes DevOps : mutualiser
 | [OPS-134](../tasks/OPS-134-mutualiser-tests-manuels.md) | devops | Mutualiser le parcours manuel et prouver la parité | Aucune |
 | [OPS-135](../tasks/OPS-135-separer-tests-longs.md) | devops | Isoler les tests longs dans le guide | OPS-134 : `9d58b8f877495095d39f283ff274a0e31e349bed` |
 
-La vérification d’ensemble compare le parcours manuel avant et après sur une base, une cible et des fixtures comparables. Les workflows CI restent inchangés. OPS-134 a reçu une validation explicite pour commit. La comparaison complète et la durée du parcours mutualisé restent non vérifiées ; son classement dans le bloc long est provisoire. OPS-135 a reçu une validation explicite pour commit. La demande complète reste à vérifier.
+Les workflows CI restent inchangés. OPS-134 et OPS-135 ont reçu des validations explicites avant commit. Le gain et la parité exhaustive avec le parcours ancien restent à distinguer du succès de la recette du parcours corrigé.
 
 ## Arbitrage révisé — OPS-135
 
-L’humain remplace la décision de bloc séparé : les tests longs sont les dernières commandes du même bloc Terminal 2, sans section ni explication supplémentaire. Il approuve la correction et demande l’amendement du commit local OPS-135. Le verdict global et les mesures restent en attente.
+L’humain remplace la décision de bloc séparé : les tests longs sont les dernières commandes du même bloc Terminal 2, sans section ni explication supplémentaire. Il approuve la correction et demande l’amendement du commit local OPS-135. Cette correction remplace la décision initiale de bloc séparé ; la recette ci-dessous porte sur le guide corrigé.
+
+
+## Vérification et verdict global
+
+L’humain valide explicitement DEM-036 (« validé ») après la recette du parcours corrigé sur le HEAD `9cf150c401e2450995aec0b964f2360f042a2ef9`. Le verdict couvre OPS-134 (`9d58b8f877495095d39f283ff274a0e31e349bed`) et OPS-135 (`9cf150c401e2450995aec0b964f2360f042a2ef9`).
+
+- Préparation de l’environnement signalée réussie. Le relevé humain fournit 27 bilans réussis, tous de code 0 ; lint : 19,5 s.
+- La commande mutualisée réussit en 74,1 s : 146 tests Vitest unitaires, 7 tests Bun et 259 tests Vitest d’intégration réussis. Les deux profils Lighthouse réussissent en 78,0 s (desktop) et 74,8 s (mobile).
+- Ces trois commandes dépassent 60 s sur ce relevé et terminent le bloc Terminal 2, sans section séparée. Le gain avant/après et la parité exhaustive des cas avec l’ancien parcours ne sont pas établis par cette recette.
+- Empreinte SHA-256 du relevé transmis : `826932f7ad0d1163120a60f7b9f754839b4c01b8d351a87a473c9a3091895c8e`.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-036 : OPS-134 (9d58b8f877495095d39f283ff274a0e31e349bed) et OPS-135 (9cf150c401e2450995aec0b964f2360f042a2ef9), recette manuelle Showcase Immobilier ; gain comparatif et parité exhaustive avec le parcours antérieur non établis.",
+  "contenu": {
+    "type": "git",
+    "valeur": "9cf150c401e2450995aec0b964f2360f042a2ef9"
+  }
+}
+```
