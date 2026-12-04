@@ -32,6 +32,8 @@
 
 Verdict humain explicite « oui » sur le diff OPS-131 présenté après suppression des rapports, déplacement des modèles et correction des liens. Ce verdict porte sur la tâche, pas sur la vérification finale de DEM-034.
 
+Le [verdict final de DEM-034](../demand/DEM-034-structure-dev-book.md#verdict-final) couvre également cette carte.
+
 ## Commits
 
-Le commit de cette carte est identifiable par son scope OPS-131.
+- Implémentation : `17bd772979e320f4047272b626d64e34e6b94a03`.

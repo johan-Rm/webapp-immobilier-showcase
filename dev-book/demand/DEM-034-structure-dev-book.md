@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : `46f3f656-c9b8-439b-ae4a-78eecae829a7` (Agent Host)
-- État : implémentée, en attente de vérification finale
+- État : vérifiée et validée par l’humain ; livraison en attente
 - Base : `a0fa3726c7b48c5333f3e93dd849f990e78ee7c5`
 
 ## Besoin et décisions
@@ -27,4 +27,19 @@ Les contrôles documentaires existants couvrent la forme des conventions et la n
 
 ## Vérification et livraison
 
-Les changements de chaque carte ont reçu un verdict humain explicite avant commit. OPS-130 : `0574ee5360bdc8e80823caa435ed5d58663cf9fd`. OPS-131 : commit identifiable par son scope. La vérification finale de la demande et la livraison restent à faire.
+Les changements de chaque carte ont reçu un verdict humain explicite avant commit. OPS-130 : `0574ee5360bdc8e80823caa435ed5d58663cf9fd`. OPS-131 : `17bd772979e320f4047272b626d64e34e6b94a03`. La livraison reste à faire.
+
+### Verdict final
+
+L’humain a déclaré « si les tests passent c’est validé ». Sa recette locale sur le SHA ci-dessous satisfait la condition : reconstruction et préparation réussies, fixtures démarrées, 29 contrôles du second terminal réussis avec un code 0, dont navigateur, charge et Lighthouse desktop/mobile. Les sorties fournies ont été relues ; l’agent n’a pas relancé les tests lourds. Aucun résultat de CI distante ni de livraison n’est déduit.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-034 : OPS-130 et OPS-131, sur le contenu testé",
+  "contenu": {
+    "type": "git",
+    "valeur": "17bd772979e320f4047272b626d64e34e6b94a03"
+  }
+}
+```

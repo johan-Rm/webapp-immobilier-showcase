@@ -31,6 +31,8 @@
 
 Verdict humain explicite « validé » sur le diff présenté des deux README (objets Git `571ea721` et `e9df00c3`). Ne couvre pas OPS-131.
 
+Le [verdict final de DEM-034](../demand/DEM-034-structure-dev-book.md#verdict-final) couvre également cette carte.
+
 ## Commits
 
-Le commit de cette carte est identifiable par son scope OPS-130.
+- Implémentation : `0574ee5360bdc8e80823caa435ed5d58663cf9fd`.
