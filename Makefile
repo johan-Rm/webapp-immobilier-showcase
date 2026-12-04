@@ -48,6 +48,7 @@ help:
 	@printf "  %-32s %s\n" "internal-tests-components" "Composants Nuxt ; Dashboard"
 	@printf "  %-32s %s\n" "internal-tests-mutation" "Efficacité des tests ; score informatif"
 	@printf "  %-32s %s\n" "internal-tests-coverage" "Couverture Node ; résultat informatif"
+	@printf "  %-32s %s\n" "internal-tests-with-coverage" "Tests Vitest avec couverture et tests Bun ; parcours manuel"
 	@printf "  %-32s %s\n" "internal-tests-mutation-extended" "Mutation étendue inactive"
 	@printf "  %-32s %s\n" "internal-tests-verifiers" "Tests Python, Vitest et Bun des outils"
 	@printf "  %-32s %s\n" "internal-tests-demand-management" "Gestion et clôture des demandes"

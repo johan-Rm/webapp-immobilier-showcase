@@ -80,14 +80,15 @@ export function requireCoverage(files: Array<{ status: string }>) {
 export async function runCoverage(
   target: 'showcase-immobilier' | 'client2-immobilier' | 'dashboard',
   root = webappRoot,
+  { withBun = false } = {},
 ) {
   const repo = process.env.VERIFY_GIT_ROOT || resolve(root, '..')
   const selection = discoverApplicationFiles(repo, target)
   if (!selection.source.length) throw new Error('Périmètre applicatif vide')
   const temporary = mkdtempSync(join(tmpdir(), 'application-coverage-'))
   const reports: CoverageResult[] = []
+  let bunRan = false
   const notRun = [
-    'Bun : instrumentation distincte non disponible',
     'Nuxt composants : instrumentation non validée',
     'Navigateur : instrumentation non validée',
   ]
@@ -98,7 +99,18 @@ export async function runCoverage(
       mkdirSync(directory, { recursive: true })
       let measured = false
       for (const command of plan.commands) {
-        if (command.executable === 'bun') continue
+        if (command.executable === 'bun') {
+          if (withBun) {
+            process.stdout.write('Tests unitaires Bun (sans instrumentation)\n')
+            // Conserver l’environnement que reçoit également le lancement autonome.
+            await runOwned(command.executable, command.args, command.cwd, 900000, {
+              ...process.env,
+              ...command.env,
+            })
+            bunRan = true
+          }
+          continue
+        }
         const isVitest = command.args.some((arg) => arg.endsWith('/vitest.mjs'))
         const args = isVitest
           ? [
@@ -132,7 +144,7 @@ export async function runCoverage(
       target,
       files: summarizeCoverage(selection.source, reports, root),
       exclusions: selection.excluded,
-      notRun,
+      notRun: bunRan ? notRun : ['Bun : instrumentation distincte non disponible', ...notRun],
     }
     requireCoverage(result.files)
     const output = join(root, '.tmp/quality/coverage')
@@ -155,8 +167,10 @@ if (import.meta.main) {
   const target = process.env.GD_TARGET
   if (target !== 'showcase-immobilier' && target !== 'client2-immobilier' && target !== 'dashboard')
     throw new Error('GD_TARGET invalide')
-  runCoverage(target).catch((error) => {
-    console.error(error)
-    process.exitCode = 1
-  })
+  runCoverage(target, webappRoot, { withBun: process.argv.includes('--with-bun') }).catch(
+    (error) => {
+      console.error(error)
+      process.exitCode = 1
+    },
+  )
 }
