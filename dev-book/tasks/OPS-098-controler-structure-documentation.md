@@ -19,7 +19,7 @@ Tester une arborescence conforme, un fichier inattendu à la racine, une thémat
 
 ## Réalisation et preuves
 
-Depuis le worktree DevOps, le cas ciblé `DocumentsTest.test_documentation_tree_checks_navigation_and_local_links` de `test_docs.py` réussit. Il couvre le cas conforme et cinq diagnostics. Appliquer le [patch d’activation](../reports/ops-098-activation-controle-documentaire.patch) après celui d’OPS-097 à la reconstitution.
+Depuis le worktree DevOps, le cas ciblé `DocumentsTest.test_documentation_tree_checks_navigation_and_local_links` de `test_docs.py` réussit. Il couvre le cas conforme et cinq diagnostics. Appliquer le [patch d’activation](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/ops-098-activation-controle-documentaire.patch) après celui d’OPS-097 à la reconstitution.
 
 Dans une projection temporaire avec les deux patchs appliqués, le contrôle de l’arborescence publiée retourne zéro erreur et zéro notice. Après autorisation, le patch actualise les destinations des neuf liens dans cinq demandes et quatre cartes historiques en préservant le texte et les preuves. La cible `make conventions-tests-docs` réussit dans la projection temporaire, avec quatre étapes sur quatre et le code 0. Aucun service ni accès réseau.
 

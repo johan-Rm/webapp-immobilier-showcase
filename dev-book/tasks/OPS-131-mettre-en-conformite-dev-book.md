@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : demands/DEM-034-structure-dev-book
 - Worktree : /home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-034-structure-dev-book
-- État : prête
+- État : réalisée et validée par l’humain
 - Dépendances : aucune
 
 ## Chemins autorisés
@@ -23,12 +23,15 @@
 
 ## Réalisation et preuves
 
-À renseigner à l’implémentation : changements, vérifications et limites.
+- Retrait des 20 rapports suivis ; déplacement à l’identique des deux modèles. Relecture de la racine : quatre dossiers et le lien README existant, aucun alias.
+- Retrait du lien vers le relevé HAR dans le sommaire de performance ; mise à jour du guide. Dans les traces, seules les cibles de liens changent : elles pointent vers la révision Git de référence, sans modifier les verdicts.
+- `make conventions-tests-docs` : 3/3 étapes réussies, code 0. `git diff --check` : aucun écart signalé. Comparaison des deux modèles avec leur version Git initiale : identiques.
+- Les objets Git des références historiques sont disponibles localement. Accès distant et consommateurs externes non vérifiés ; aucun contrôle automatisé du dev-book ajouté.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Verdict humain explicite « oui » sur le diff OPS-131 présenté après suppression des rapports, déplacement des modèles et correction des liens. Ce verdict porte sur la tâche, pas sur la vérification finale de DEM-034.
 
 ## Commits
 
-Aucun commit de tâche.
+Le commit de cette carte est identifiable par son scope OPS-131.

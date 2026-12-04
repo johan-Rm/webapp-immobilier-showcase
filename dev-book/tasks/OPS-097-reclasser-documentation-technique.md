@@ -22,7 +22,7 @@ Mettre à jour les références actives vers les chemins déplacés, y compris c
 
 ## Réalisation et preuves
 
-Le [brouillon documentaire](../reports/ops-097-documentation.patch) prépare la réorganisation pour la reconstitution. Le patch s’applique à la base de la carte selon `git apply --check dev-book/reports/ops-097-documentation.patch`, exécuté depuis le worktree DevOps. Le [relevé HAR](../reports/releve-har-firefox-chargement-images.md) préserve la mesure datée.
+Le [brouillon documentaire](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/ops-097-documentation.patch) prépare la réorganisation pour la reconstitution. Le patch s’applique à la base de la carte selon `git apply --check dev-book/reports/ops-097-documentation.patch`, exécuté depuis le worktree DevOps. Le [relevé HAR](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/releve-har-firefox-chargement-images.md) préserve la mesure datée.
 
 Une projection locale de la documentation a passé la vérification ciblée des liens avec le parseur de `check_docs.py` et les règles de forme préexistantes écartées pour cette vérification. Python 3 a examiné 53 pages et n’a émis ni erreur ni notice. Trois liens existants ont été corrigés vers la configuration Tailwind, la configuration Nuxt Showcase et le hook de génération des schémas. Aucun accès réseau ni test de service.
 

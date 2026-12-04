@@ -63,7 +63,7 @@ pas autorisation de déploiement ni de modification d’une production.
 
 ## Critères et cartes
 
-L’[analyse et ses limites](../reports/tests-conventions-nuxt-analyse.md) font référence pour
+L’[analyse et ses limites](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/tests-conventions-nuxt-analyse.md) font référence pour
 la comparaison et les options ; ne pas recopier son inventaire dans les cartes.
 Instruction humaine : relecture du code et exécution manuelle des commandes de
 tests pendant l’implémentation et la vérification ; prévoir commandes reproductibles,
@@ -83,7 +83,7 @@ prérequis, résultats attendus et cas de refus dans chaque future carte.
 - Faire confirmer les choix et conflits de conventions avant de préparer toutes
   les cartes ; prévoir documentation et preuves sans assimiler configuration et réussite.
 
-Les [cartes et dépendances](../reports/tests-conventions-nuxt-plan.md) portent les choix confirmés ;
+Les [cartes et dépendances](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/tests-conventions-nuxt-plan.md) portent les choix confirmés ;
 les états distinguent base disponible, commits amont attendus et arbitrages restants.
 La priorité sur DEM-010 est un ordre de travail humain, pas une dépendance de code
 inventée. Ne pas modifier la règle des sections Vue dans cette interview ; signaler
@@ -130,17 +130,17 @@ Après restitution, l’humain confirme leur traitement dans la nouvelle consoli
 
 ## Validation humaine finale — 2026-11-18
 
-Verdict explicite « oui validé » sur les 18 cartes et les correctifs présentés, sous les réserves détaillées dans le [rapport de verdict](../reports/ops031-verdict-final.json). Les réserves et références Git ont cette source unique. La vérification/arbitrage est terminée ; aucune reconstitution ni livraison déduite. Trace documentaire locale : 44711c8.
+Verdict explicite « oui validé » sur les 18 cartes et les correctifs présentés, sous les réserves détaillées dans le [rapport de verdict](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/ops031-verdict-final.json). Les réserves et références Git ont cette source unique. La vérification/arbitrage est terminée ; aucune reconstitution ni livraison déduite. Trace documentaire locale : 44711c8.
 
 ## Reconstitution locale — 2026-11-18
 
-Branche `demands/DEM-011` créée depuis `develop` local à `ca571d60c39b8b5932d74cd43dcbe4131c47c578`, sans fetch. Les 70 commits validés sont appliqués par cherry-pick `-x`, sans conflit, dans leur ordre de dépendance. La [correspondance source → obtenu](../reports/tests-conventions-nuxt-reconstitution.json) conserve tous les SHA. Avant matérialisation documentaire, l’arbre obtenu est identique à celui de `44711c8ae1a4d56cc99dd55fae042183623558f3` ; les `.env` préexistants sont inchangés. Les couches conservent leurs branches. Le verdict sous réserves reste applicable, dont le contrôle SOLID en échec ; aucune CI distante ni livraison déduite.
+Branche `demands/DEM-011` créée depuis `develop` local à `ca571d60c39b8b5932d74cd43dcbe4131c47c578`, sans fetch. Les 70 commits validés sont appliqués par cherry-pick `-x`, sans conflit, dans leur ordre de dépendance. La [correspondance source → obtenu](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/tests-conventions-nuxt-reconstitution.json) conserve tous les SHA. Avant matérialisation documentaire, l’arbre obtenu est identique à celui de `44711c8ae1a4d56cc99dd55fae042183623558f3` ; les `.env` préexistants sont inchangés. Les couches conservent leurs branches. Le verdict sous réserves reste applicable, dont le contrôle SOLID en échec ; aucune CI distante ni livraison déduite.
 
 Le contrôle de contribution extrait de `develop` refuse deux scopes de commits ; les références exactes sont consignées dans la trace de reconstitution. L’un appartient aux sources validées, l’autre à la matérialisation documentaire. Aucun commit réécrit ni contrôle assoupli ; cet écart doit être arbitré avant livraison. Les contrôles documentation, liens locaux et traces des cartes réussissent.
 
 ## Tentative de livraison — 2026-11-18
 
-La base distante est vérifiée par fetch. Les contrôles frontend, vérificateurs, documentation, traces et les deux parcours navigateur réussissent après préparation de l’environnement local et utilisation d’un dossier neuf de rapports, sans modification des anciens fichiers. Les preuves et limites sont centralisées dans la [trace de reconstitution](../reports/tests-conventions-nuxt-reconstitution.json), entrée `tentative_livraison_2026_11_18`. Le contrôle des scopes de contribution reste en échec ; livraison arrêtée avant push ou PR, sans réécriture des commits ni contournement.
+La base distante est vérifiée par fetch. Les contrôles frontend, vérificateurs, documentation, traces et les deux parcours navigateur réussissent après préparation de l’environnement local et utilisation d’un dossier neuf de rapports, sans modification des anciens fichiers. Les preuves et limites sont centralisées dans la [trace de reconstitution](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/tests-conventions-nuxt-reconstitution.json), entrée `tentative_livraison_2026_11_18`. Le contrôle des scopes de contribution reste en échec ; livraison arrêtée avant push ou PR, sans réécriture des commits ni contournement.
 
 ## Correction des scopes — 2026-11-18
 

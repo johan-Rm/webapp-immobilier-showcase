@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : `46f3f656-c9b8-439b-ae4a-78eecae829a7` (Agent Host)
-- État : découpée
+- État : implémentée, en attente de vérification finale
 - Base : `a0fa3726c7b48c5333f3e93dd849f990e78ee7c5`
 
 ## Besoin et décisions
@@ -27,4 +27,4 @@ Les contrôles documentaires existants couvrent la forme des conventions et la n
 
 ## Vérification et livraison
 
-Demande et cartes préparées ; aucune réalisation, aucun verdict d’implémentation et aucun commit de tâche.
+Les changements de chaque carte ont reçu un verdict humain explicite avant commit. OPS-130 : `0574ee5360bdc8e80823caa435ed5d58663cf9fd`. OPS-131 : commit identifiable par son scope. La vérification finale de la demande et la livraison restent à faire.

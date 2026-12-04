@@ -7,7 +7,7 @@
 
 ## Constat et décisions
 
-La charge existante ne mesure pas les lectures métier de l’API SaaS via le BFF. L’[analyse](../reports/charge-bff-api-analyse.md) décrit les scénarios retenus et leurs limites ; la [carte OPS-043](../tasks/OPS-043-mesurer-charge-lectures-bff-api.md) conserve les preuves et le verdict humain.
+La charge existante ne mesure pas les lectures métier de l’API SaaS via le BFF. L’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/charge-bff-api-analyse.md) décrit les scénarios retenus et leurs limites ; la [carte OPS-043](../tasks/OPS-043-mesurer-charge-lectures-bff-api.md) conserve les preuves et le verdict humain.
 
 L’humain a ensuite décidé de suspendre le contrôle : sa commande affiche un message sans lancer de test. Les scénarios restent disponibles pour une réactivation ultérieure ; l’exécution réelle et la connexion au VPS restent inconnues.
 

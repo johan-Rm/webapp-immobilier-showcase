@@ -35,7 +35,7 @@ Le bilan complet inclut les correctifs WEB-006/007 committés et la métadonnée
 
 ## Verdict humain
 
-Le verdict global du 2026-11-18 porte sur les cartes et commits identifiés dans le [rapport de verdict](../reports/ops031-verdict-final.json). Les observations historiques ci-dessous conservent leur contexte antérieur.
+Le verdict global du 2026-11-18 porte sur les cartes et commits identifiés dans le [rapport de verdict](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/ops031-verdict-final.json). Les observations historiques ci-dessous conservent leur contexte antérieur.
 
 ```verdict-json
 {
@@ -55,7 +55,7 @@ Le workflow autorisé le 2026-11-15 permet un commit technique local par tâche 
 
 ## Bilan intégré
 
-Le rapport de référence est [ops031-verification.json](../reports/ops031-verification.json). Il distingue suites par cible, mesures, blocages et limites ; les suites communes ne doivent pas être additionnées. Les outils des cartes sont réalisés ; les contrôles globaux ne sont pas tous verts. Aucune validation humaine nouvelle ni livraison n’est déduite de ce bilan.
+Le rapport de référence est [ops031-verification.json](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/ops031-verification.json). Il distingue suites par cible, mesures, blocages et limites ; les suites communes ne doivent pas être additionnées. Les outils des cartes sont réalisés ; les contrôles globaux ne sont pas tous verts. Aucune validation humaine nouvelle ni livraison n’est déduite de ce bilan.
 
 La recette automatisée navigateur est réussie : 82 parcours Dashboard, quatre Client2 et deux Showcase. Les types des trois cibles, lint et formatage réussissent. Le contrôle des traces vérifie 20 cartes sans écart. La nouvelle image est construite et vérifiée avec contrats, Chromium sur les sites, k6 et Lighthouse natifs ; les processus de test possédés sont arrêtés. Les scores supplémentaires exécutés en parallèle ne constituent pas des budgets ni de nouvelles références comparatives.
 

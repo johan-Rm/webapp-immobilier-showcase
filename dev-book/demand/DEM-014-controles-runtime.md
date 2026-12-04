@@ -21,7 +21,7 @@ Inventorier commandes, usages, documentation et références à migrer ; précis
 
 ## Analyse et découpage
 
-L’[analyse](../reports/controles-runtime-analyse.md) conserve l’inventaire, les décisions et les limites. La carte [OPS-042](../tasks/OPS-042-classer-controles-runtime.md) est validée humainement sur le commit `2d80b6a832d312409981e3dc3aafc16b2b3f583d`. L’humain indique que les tests sont passés ; leurs journaux n’ont pas été vérifiés par l’agent. Reconstitution sur `demands/DEM-014` depuis `develop` à `4c04cb2fdab715eb0ea38596961133ef0549ef27` : implémentation `2d80b6a832d312409981e3dc3aafc16b2b3f583d` → `894b0081db71457947059db1e2d70c38320c553a` ; verdict `95000d59f12e77b1163f80a2f86330ad61344f89` → `d1d49cc65639aed8e0cfeb54036892ba0b3dc361`.
+L’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/controles-runtime-analyse.md) conserve l’inventaire, les décisions et les limites. La carte [OPS-042](../tasks/OPS-042-classer-controles-runtime.md) est validée humainement sur le commit `2d80b6a832d312409981e3dc3aafc16b2b3f583d`. L’humain indique que les tests sont passés ; leurs journaux n’ont pas été vérifiés par l’agent. Reconstitution sur `demands/DEM-014` depuis `develop` à `4c04cb2fdab715eb0ea38596961133ef0549ef27` : implémentation `2d80b6a832d312409981e3dc3aafc16b2b3f583d` → `894b0081db71457947059db1e2d70c38320c553a` ; verdict `95000d59f12e77b1163f80a2f86330ad61344f89` → `d1d49cc65639aed8e0cfeb54036892ba0b3dc361`.
 
 Les tests ciblés et leurs preuves figurent dans la carte ; les contrôles avec serveur sont réservés à un lancement humain.
 

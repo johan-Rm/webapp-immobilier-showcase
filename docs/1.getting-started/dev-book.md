@@ -9,7 +9,7 @@ Les demandes et les cartes suivent la **boucle de travail applicable** et les r�
 
 ### Préservation des traces
 
-Le dev-book conserve l’**historique des décisions**, les **preuves** et les **verdicts humains** dans les demandes, cartes et rapports ; ses conventions définissent uniquement les responsabilités et conventions durables.
+Le dev-book conserve l’**historique des décisions**, les **preuves** et les **verdicts humains** dans les demandes, les cartes et les runbooks ; ses conventions définissent uniquement les responsabilités et conventions durables.
 
 - Conserver les tâches et leurs preuves **sans renommage rétroactif**.
 - Identifier les **révisions et versions examinées** dans les traces pour rattacher chaque verdict au contenu concerné.
@@ -20,7 +20,7 @@ Le dev-book conserve l’**historique des décisions**, les **preuves** et les *
 
 ### Usage des modèles
 
-Un **modèle** sert à préparer une demande ou une carte ; il ne constitue **ni une demande réelle ni un verdict**.
+Les modèles sont conservés dans les ressources du dev-book. Un **modèle** sert à préparer une demande ou une carte ; il ne constitue **ni une demande réelle ni un verdict**.
 
 - Remplacer les **champs à renseigner** par des valeurs vérifiées.
 - Prévoir la **déclaration structurée de contribution** pour une demande de consolidation.
