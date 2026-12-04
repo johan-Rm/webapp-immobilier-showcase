@@ -13,6 +13,12 @@ Les extensions VSCode attendues côté éditeur sont déclarées dans `.vscode/e
 (Volar, ESLint, Prettier) : elles garantissent que le formatage et le lint vus par l'humain
 et par l'IA sont identiques.
 
+## Inventaire documentaire et rappel
+
+La liste des références figure dans `.codex/config.toml`, section `document_references`. Les chemins du projet sont relatifs à sa racine ; `~/` désigne le répertoire personnel et doit être développé par le lecteur. Maintenir cette liste lors des ajouts, déplacements et suppressions de sources. Les fichiers globaux peuvent manquer selon la machine.
+
+Les définitions des agents demandent de lire cet inventaire. Le hook `UserPromptSubmit` rappelle de rechercher les documents pertinents pour chaque message. Son activation dépend de l’environnement et de son approbation ; ni le rappel ni la liste ne prouvent une lecture ou une application effective. La liste n’affirme pas que Codex charge automatiquement les fichiers.
+
 ## Routage par nature de demande
 
 L'assistant qualifie d'abord la demande, puis lit la source qui en est propriétaire :

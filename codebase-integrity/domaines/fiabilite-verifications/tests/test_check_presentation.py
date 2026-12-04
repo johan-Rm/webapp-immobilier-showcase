@@ -60,7 +60,7 @@ class PresentationTest(unittest.TestCase):
                     result = presentation.run('conventions-tests-docs', command, {'GD_TARGET': 'client2-immobilier'}, directory)
                 self.assertEqual(result['exit_code'], status)
                 self.assertEqual(result['status'], 'ÉCHEC' if status else 'RÉUSSI')
-                self.assertIn('[conventions-tests-docs | client2-immobilier]', output.getvalue())
+                self.assertIn('[conventions-tests-docs | Codebase Integrity]', output.getvalue())
                 for title in ('Catégorie', 'Type de contrôle', 'Ce qu’on vérifie', 'Commandes Make', 'Outils', 'Niveau'):
                     self.assertIn(title, output.getvalue())
                 log = Path(result['log'])
@@ -68,6 +68,30 @@ class PresentationTest(unittest.TestCase):
                 self.assertIn('Error: exemple', log.read_text())
                 self.assertEqual(json.loads(log.with_name('result.json').read_text())['exit_code'], status)
                 self.assertIsNone(result['warning_count'])
+
+    def test_document_reference_information_is_visible_without_verbose(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = io.StringIO()
+            argv = [sys.executable, '-c', 'print("Information : source globale absente")']
+            with redirect_stdout(output):
+                result = presentation.run('conventions-tests-docs', argv, {}, directory)
+            self.assertEqual(result['exit_code'], 0)
+            self.assertIn('Information : source globale absente', output.getvalue())
+
+    def test_transverse_commands_display_codebase_integrity_for_any_target(self):
+        for command in ('conventions-tests-docs', 'internal-tests-verifiers'):
+            for env in ({}, {'GD_TARGET': 'dashboard'}):
+                with self.subTest(command=command, env=env), tempfile.TemporaryDirectory() as directory:
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        result = presentation.run(command, [sys.executable, '-c', 'pass'], env, directory)
+                    self.assertEqual(result['target'], 'Codebase Integrity')
+                    self.assertIn('Cible              │ Codebase Integrity', output.getvalue())
+                    self.assertIn(f'[{command} | Codebase Integrity]', output.getvalue())
+        with tempfile.TemporaryDirectory() as directory:
+            with redirect_stdout(io.StringIO()):
+                result = presentation.run('internal-tests-unit', [sys.executable, '-c', 'pass'], {'GD_TARGET': 'dashboard'}, directory)
+            self.assertEqual(result['target'], 'dashboard')
 
     def test_descriptions_cover_every_command(self):
         self.assertEqual(set(presentation.DESCRIPTIONS), set(presentation.META))

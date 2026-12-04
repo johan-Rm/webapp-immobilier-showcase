@@ -14,9 +14,7 @@ make test-up
 
 ```bash
 # 1. Cadre et traçabilité
-make internal-tests-verifiers
 make internal-tests-demand-management
-make conventions-tests-docs
 
 # 2. Outils tiers
 make third-party-tests-lint GD_TARGET=showcase-immobilier
@@ -25,6 +23,7 @@ make third-party-tests-types GD_TARGET=showcase-immobilier
 make third-party-tests-security GD_TARGET=showcase-immobilier
 
 # 3. Conventions du projet
+make conventions-tests-docs
 make conventions-tests-frontend GD_TARGET=showcase-immobilier
 make conventions-tests-types-placement GD_TARGET=showcase-immobilier
 make conventions-tests-images GD_TARGET=showcase-immobilier
@@ -41,6 +40,7 @@ make conventions-tests-functions GD_TARGET=showcase-immobilier
 make conventions-tests-duplicates GD_TARGET=showcase-immobilier
 
 # 4. Tests internes
+make internal-tests-verifiers
 make internal-tests-unit GD_TARGET=showcase-immobilier
 make internal-tests-integration GD_TARGET=showcase-immobilier
 make internal-tests-mutation GD_TARGET=showcase-immobilier

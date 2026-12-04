@@ -273,6 +273,21 @@
       ]
     },
     {
+      "id": "agent-document-references",
+      "nom": "Références documentaires des agents",
+      "domaine": "fiabilite-controles",
+      "source": "docs/10.conventions-techniques/codebase-integrity/README.md#rappel-documentaire-des-agents",
+      "controles": [
+        {
+          "id": "agent-document-references",
+          "etat": "implémenté",
+          "mode": "automatique",
+          "fichier": "codebase-integrity/domaines/fiabilite-verifications/scripts/check_agent_references.py",
+          "limite": "Contrôle structurel et chemins ; ni exécution effective du hook ni lecture ou application des documents."
+        }
+      ]
+    },
+    {
       "id": "registry-integrity",
       "nom": "Classement des conventions",
       "domaine": "fiabilite-controles",

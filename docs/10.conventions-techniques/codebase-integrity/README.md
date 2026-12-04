@@ -53,6 +53,13 @@ Les contrôles appliquent les **conventions techniques applicatives** sur un pé
 - **Débogage** : bloquer les instructions `debugger` et signaler les journaux susceptibles de contenir des données de requête ou de réponse. Une exception est limitée à un fichier, une ligne et une empreinte ; elle indique justification, référence d’approbation humaine et date d’expiration. Une exception invalide, absente ou expirée est refusée.
 - **Duplication** : signaler les fragments d’au moins 10 lignes non vides et 200 caractères, espaces normalisés, dans la cible et par comparaison aux autres. Une ressemblance demande une revue, sans imposer une mutualisation.
 
+### Rappel documentaire des agents
+
+La configuration du rappel documentaire et ses références sont vérifiées avant contribution.
+
+- Bloquer les erreurs de syntaxe, les références locales absentes ou illisibles, une structure de rappel invalide et l’absence de consigne de lecture dans les agents concernés. Signaler les références globales absentes sans bloquer.
+- La vérification structurelle ne prouve ni le déclenchement du rappel ni la lecture ou l’application des documents ; ces points relèvent d’une observation distincte.
+
 ### Classement des conventions
 
 Le **registre central** classe les conventions et décrit leurs contrôles, sans recopier les règles définies dans les documents de conventions.
