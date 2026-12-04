@@ -19,7 +19,7 @@ jobs:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile --cwd codebase-integrity
       - name: Tester la fiabilité des vérificateurs
-        run: make internal-tests-verifiers
+        run: make internal-tests-verifiers VERBOSE=1
       - name: Appliquer les conventions documentaires
         run: make conventions-tests-docs
   commits:
