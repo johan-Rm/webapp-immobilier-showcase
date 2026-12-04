@@ -9,7 +9,7 @@ Les résultats de recette et l’environnement utilisé restent dans la carte OP
 ## Préparer l’environnement
 
 Utiliser un assemblage des commits validés et la couche affectée, avec ses ports et
-données isolés ; voir [les worktrees](worktrees.md). Aucun secret d’une
+données isolés ; voir [les worktrees](demandes-et-taches.md). Aucun secret d’une
 pile existante ne doit être copié automatiquement. Ne pas lancer de parcours d’écriture
 contre Symfony sans organisations, projets et comptes de test explicitement affectés.
 

@@ -63,4 +63,4 @@ La commande conserve les ports et le suffixe existants. Elle ne déplace ni le w
 
 ## Publication et clôture
 
-La [procédure de publication et de clôture](../controles/controle-contributions.md#publication-et-clôture-dun-espace-de-demande) décrit les vérifications à effectuer après la revue et la fusion. Avant toute clôture, confirmez que personne n’utilise encore le worktree : un état Git propre ne suffit pas à le démontrer.
+Avant toute clôture, confirmez que personne n’utilise encore le worktree : un état Git propre ne suffit pas à le démontrer.

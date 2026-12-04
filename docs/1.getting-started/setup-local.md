@@ -170,7 +170,7 @@ make dev-check-ssr
 make dev-down
 ```
 
-Pour préparer l’environnement d’une demande, suivre les [commandes des demandes](worktrees.md).
+Pour préparer l’environnement d’une demande, suivre les [commandes des demandes](demandes-et-taches.md).
 Les anciens noms ne sont plus des alias ; utiliser exclusivement les accès du guide
 ci-dessus. La configuration locale est indépendante des vhosts distants.
 

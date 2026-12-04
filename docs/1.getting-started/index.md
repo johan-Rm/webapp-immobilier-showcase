@@ -19,6 +19,6 @@ et workflow des assistants IA.
 
 - [Nginx local](nginx-local.md)
 
-- [Commandes des demandes et des tâches](worktrees.md)
+- [Commandes des demandes et des tâches](demandes-et-taches.md)
 
 - [Utiliser le dev-book](dev-book.md)

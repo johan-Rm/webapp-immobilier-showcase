@@ -9,5 +9,4 @@
 - [Serveur](7.server/index.md)
 - [Référencement](8.seo/index.md)
 - [Performance](9.performance/index.md)
-- [Contrôles](controles/index.md)
 - [Conventions techniques](10.conventions-techniques/index.md)
