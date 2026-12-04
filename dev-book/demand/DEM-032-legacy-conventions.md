@@ -6,6 +6,10 @@
 - Session intervenante : 01a22d27-4c97-7b00-8804-fcf4c6af1b40
 - État : découpage en préparation ; vérification humaine en attente.
 
+## Extension confirmée — 3 décembre 2026
+
+Intégrer à DEM-032 la correction de l'échec du contrôle de sécurité des dépendances constaté pendant sa vérification. La tâche [OPS-125](../tasks/OPS-125-corriger-audit-securite.md) porte cette correction et sa vérification ; elle ne vaut pas validation humaine des autres tâches.
+
 ## Complément de cadrage confirmé — 1 décembre 2026
 
 Le dev-book est un journal : aucun contrôle automatique ne doit vérifier le contenu ni la présence de ses fichiers. Cette interdiction couvre notamment les contrôles des cartes, des demandes, des contributions et des commits. Inventorier tous les contrôles et leurs dépendances, puis adapter les outils, commandes, documentation et tests concernés, en préservant les données du journal et les autres fonctions utiles.
