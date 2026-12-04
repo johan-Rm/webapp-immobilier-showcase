@@ -9,7 +9,7 @@
 
 ## Résultat et critères
 
-Appliquer les décisions et limites de l’[analyse](../reports/controles-runtime-analyse.md). Exposer les trois commandes runtime ; supprimer les six noms obsolètes sans alias, adapter aide, présentation, prérequis, documentation et tests d’interface. Préserver les références historiques et les familles internes utilisées par la CI. Maintenir l’échec technique Lighthouse visible et son code fidèle ; ne pas modifier les workflows ni implémenter de nouveaux scénarios API.
+Appliquer les décisions et limites de l’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/controles-runtime-analyse.md). Exposer les trois commandes runtime ; supprimer les six noms obsolètes sans alias, adapter aide, présentation, prérequis, documentation et tests d’interface. Préserver les références historiques et les familles internes utilisées par la CI. Maintenir l’échec technique Lighthouse visible et son code fidèle ; ne pas modifier les workflows ni implémenter de nouveaux scénarios API.
 
 Ajouter un contrôle déterministe bloquant des noms dans les interfaces et références actives, avec cas conforme, nom obsolète réintroduit, commande manquante et trace historique tolérée. Documenter la convention dans le README responsable et le contrôle dans le registre selon les règles existantes, sans modifier la structure du README. Compléter la déclaration de contribution dans le brouillon.
 

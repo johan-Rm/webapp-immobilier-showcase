@@ -9,7 +9,7 @@
 
 ## Résultat et critères
 
-Appliquer les décisions et limites de l’[analyse](../reports/organisation-ci-cd-analyse.md) : six workflows visibles par famille ; PR et push `develop` / `master` ; trois cibles selon leur pertinence ; SonarQube distinct. Raccorder les contrôles DEM-013 et la couverture selon les niveaux confirmés ; garder `conventions-tests-devbook` et la mutation pilote manuels, la mutation étendue inactive, et Lighthouse uniquement local. Runtime CI sur fixtures locales ; charge sur l’API réelle exclue des PR et manuelle au départ.
+Appliquer les décisions et limites de l’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/organisation-ci-cd-analyse.md) : six workflows visibles par famille ; PR et push `develop` / `master` ; trois cibles selon leur pertinence ; SonarQube distinct. Raccorder les contrôles DEM-013 et la couverture selon les niveaux confirmés ; garder `conventions-tests-devbook` et la mutation pilote manuels, la mutation étendue inactive, et Lighthouse uniquement local. Runtime CI sur fixtures locales ; charge sur l’API réelle exclue des PR et manuelle au départ.
 
 Préserver les contrôles et échecs bloquants existants, la politique indépendante extraite de la base PR, les rapports en échec et l’isolation des secrets. Ne modifier ni contourner les protections GitHub ; identifier les changements de noms des statuts à coordonner. Éviter les duplications de cadre sans faire disparaître de contrôle. Mettre à jour documentation, registre, convention et déclaration de contribution lorsque nécessaire.
 

@@ -7,7 +7,7 @@
 
 ## Constat et décisions
 
-La CI doit rendre visibles les familles de contrôles et compléter les vérifications automatiques. L’[analyse](../reports/organisation-ci-cd-analyse.md) conserve les décisions, les exclusions et les limites ; la [carte OPS-044](../tasks/OPS-044-reorganiser-workflows.md) détaille les preuves et le verdict humain.
+La CI doit rendre visibles les familles de contrôles et compléter les vérifications automatiques. L’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/organisation-ci-cd-analyse.md) conserve les décisions, les exclusions et les limites ; la [carte OPS-044](../tasks/OPS-044-reorganiser-workflows.md) détaille les preuves et le verdict humain.
 
 Les contrôles locaux lancés par l’humain sur Showcase ont réussi. Les autres cibles, les coûts et l’exécution réelle des nouveaux workflows sur GitHub restent à vérifier. Aucun audit Lighthouse ni charge SaaS réelle n’est déclenché par ces workflows.
 

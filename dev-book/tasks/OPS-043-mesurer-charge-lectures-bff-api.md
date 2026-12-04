@@ -9,7 +9,7 @@
 
 ## Résultat et critères
 
-Appliquer les décisions de l’[analyse](../reports/charge-bff-api-analyse.md) : vraie API Symfony SaaS et projets TARGET réels ; liste et détail d’articles via le BFF, lecture métier uniquement, authentification explicite, sélection précise et aucune donnée privée ou secret dans les sorties. Profils bornés à 1 utilisateur / 3 requêtes et 3 utilisateurs / 30 requêtes par scénario. Exécution manuelle initiale, sans supposer d’accès VPS automatique ou de permissions GitHub.
+Appliquer les décisions de l’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/charge-bff-api-analyse.md) : vraie API Symfony SaaS et projets TARGET réels ; liste et détail d’articles via le BFF, lecture métier uniquement, authentification explicite, sélection précise et aucune donnée privée ou secret dans les sorties. Profils bornés à 1 utilisateur / 3 requêtes et 3 utilisateurs / 30 requêtes par scénario. Exécution manuelle initiale, sans supposer d’accès VPS automatique ou de permissions GitHub.
 
 Valider réponses et absence d’écritures ; signaler les échecs techniques. Rapporter les temps bout en bout et les repères convenus sans seuil bloquant, avec limites de réseau, caches et données. Ne pas prétendre mesurer séparément Symfony ou SQL sans preuve. Documenter prérequis, coûts, choix de cible et risques de charge sur le VPS ; aucune donnée n’est créée ou modifiée par le scénario métier.
 

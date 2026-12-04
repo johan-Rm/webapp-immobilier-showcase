@@ -2,12 +2,20 @@
 
 ## Rôle et responsabilités
 
-- **Formaliser les besoins et décisions** dans les demandes.
-- **Décrire l’affectation des cartes** et conserver leurs preuves de vérification et verdicts humains.
-- Fournir les **structures de rédaction** des demandes et des cartes.
-- **Conserver les ressources de suivi** et les traces des opérations exceptionnelles.
+- Conserver les besoins, leur contexte et les décisions de cadrage dans `demand`.
+- Consigner les tâches, leur affectation, leurs critères d’acceptation, leurs preuves de vérification et leurs verdicts humains dans `tasks`.
+- Consigner les opérations exceptionnelles après livraison, leur état d’exécution et leurs preuves dans `runbooks`.
+- Rassembler les ressources d’appui à la réalisation et à la vérification dans `resources`.
 
 ## Conventions techniques
+
+### Structure de la racine
+
+Le dev-book contient exactement quatre sous-dossiers : `demand`, `tasks`, `runbooks` et `resources`. Sa seule autre entrée est le lien symbolique `README.md` existant.
+
+### Périmètre des runbooks
+
+Chaque runbook est propre à une seule livraison. Aucune procédure générique n’est admise.
 
 ### Absence de contrôle
 

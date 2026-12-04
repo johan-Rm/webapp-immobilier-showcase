@@ -17,7 +17,7 @@ Les résultats sont des signalements à examiner par défaut. Les cas sévères 
 
 ## Critères et cartes
 
-L’[analyse](../reports/qualite-code-et-tests-analyse.md) conserve les décisions détaillées, les résultats statiques et leurs limites. Les cartes suivantes relèvent de DevOps et utilisent des commits locaux distincts ; les dépendances sont les commits des cartes indiquées, à identifier après réalisation.
+L’[analyse](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/a0fa3726c7b48c5333f3e93dd849f990e78ee7c5/dev-book/reports/qualite-code-et-tests-analyse.md) conserve les décisions détaillées, les résultats statiques et leurs limites. Les cartes suivantes relèvent de DevOps et utilisent des commits locaux distincts ; les dépendances sont les commits des cartes indiquées, à identifier après réalisation.
 
 - [OPS-036](../tasks/OPS-036-definir-perimetre-qualite.md) : sélection des sources et inventaire commun ; commits `becebc17b24a2776cdc74aafdc1558b3acc27b62`, `ee5176c8c37a7dee5c1550bf1e8233d8247d841e` et `b9f109b7962d545b1ea3adf40530d653b6b5144b`, validés humainement.
 - [OPS-037](../tasks/OPS-037-controler-fonctions-debogage.md) : fonctions, débogage et exceptions ; commits `9523f8f176fc9e01b9186894b3fc5deb1139cfed` et correctif `9dc0cfcffb954fbfc110389b65a9a54bff7b73bd`, validés humainement.
