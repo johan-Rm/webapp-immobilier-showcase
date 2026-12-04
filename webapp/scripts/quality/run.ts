@@ -14,6 +14,7 @@ export const families = [
   'mutation',
   'mutation-extended',
   'coverage',
+  'coverage-with-bun',
   'functions-debug',
   'duplicates',
   'load',
@@ -222,7 +223,12 @@ export function buildPlan(options: Options, root = webappRoot, files = projectFi
           : 'check:conventions')
     plan.commands.push(command(['--no-env-file', 'run', script], integrity, 'bun'))
   } else {
-    const script = `scripts/quality/${family === 'functions-debug' || family === 'duplicates' ? 'source-quality' : family}.ts`
+    const scripts: Partial<Record<Family, string>> = {
+      'functions-debug': 'source-quality',
+      duplicates: 'source-quality',
+      'coverage-with-bun': 'coverage',
+    }
+    const script = `scripts/quality/${scripts[family] ?? family}.ts`
     if (!existsSync(join(root, script)))
       throw new Error(`Famille non installée : ${family} (${script})`)
     plan.files = [script]
@@ -233,6 +239,7 @@ export function buildPlan(options: Options, root = webappRoot, files = projectFi
           'run',
           script,
           ...(family === 'functions-debug' || family === 'duplicates' ? [family] : []),
+          ...(family === 'coverage-with-bun' ? ['--with-bun'] : []),
           ...(options.profile ? ['--profile', options.profile] : []),
         ],
         root,
@@ -271,6 +278,8 @@ const explanations: Record<Family, string> = {
   'mutation-extended':
     'Mesure la mutation des sources compatibles dans une copie isolée ; score informatif.',
   coverage: 'Mesure la couverture Vitest Node et distingue les sources non mesurables.',
+  'coverage-with-bun':
+    'Exécute les suites Vitest Node sous couverture V8 et les tests Bun sans instrumentation.',
   'functions-debug':
     'Signale les fonctions et journaux suspects ; bloque les instructions debugger non exemptées.',
   duplicates: 'Signale les fragments similaires pour revue humaine.',

@@ -248,6 +248,13 @@ _output-internal-tests-mutation:
 _output-internal-tests-coverage:
 	$(call run-control,coverage)
 
+.PHONY: internal-tests-with-coverage _output-internal-tests-with-coverage
+_output-internal-tests-with-coverage:
+	$(call run-control,coverage-with-bun)
+
+internal-tests-with-coverage:
+	@python3 -B codebase-integrity/commun/check_presentation.py internal-tests-with-coverage -- $(MAKE) --no-print-directory _output-internal-tests-with-coverage
+
 _output-internal-tests-mutation-extended:
 	@printf '%s\n' 'INACTIF — Mutation étendue suspendue en raison de sa durée ; aucun test exécuté.'
 

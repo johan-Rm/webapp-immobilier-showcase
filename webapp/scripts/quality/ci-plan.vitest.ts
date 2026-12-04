@@ -303,6 +303,7 @@ describe('préparation explicite de l’image qualité', () => {
   it.each([
     ['internal-tests-unit', 'unit'],
     ['internal-tests-integration', 'integration'],
+    ['internal-tests-with-coverage', 'coverage-with-bun'],
     ['internal-tests-components', 'components'],
     ['runtime-tests-browser', 'browser'],
     ['third-party-tests-security', 'security'],

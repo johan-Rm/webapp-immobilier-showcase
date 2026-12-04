@@ -1,6 +1,32 @@
-import { describe, expect, it } from 'vitest'
+import type * as applicationScope from '../../../codebase-integrity/commun/application-scope'
 
-import { coverageEnvironment, requireCoverage, summarizeCoverage } from './coverage'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { coverageEnvironment, requireCoverage, runCoverage, summarizeCoverage } from './coverage'
+import { runOwned } from './mutation'
+
+// Garder ce fichier dans la famille unitaire : ces E/S ne concernent que les fixtures.
+const { mkdtempSync, readdirSync, rmSync, writeFileSync } = await import('node:fs')
+
+vi.mock('../../../codebase-integrity/commun/application-scope', async (importOriginal) => ({
+  ...(await importOriginal<typeof applicationScope>()),
+  discoverApplicationFiles: () => ({ source: ['webapp/shared/a.ts'], excluded: [] }),
+}))
+vi.mock('./mutation', () => ({ runOwned: vi.fn() }))
+vi.mock('./run', () => ({
+  buildPlan: ({ family }: { family: string }, cwd: string) => {
+    const env = { VERIFY_FAMILY: family }
+    const commands = [
+      { executable: 'node', args: ['node_modules/vitest/vitest.mjs', 'run', family], cwd, env },
+    ]
+    if (family === 'unit')
+      commands.push({ executable: 'bun', args: ['test', 'server/example.test.ts'], cwd, env })
+    return { commands }
+  },
+}))
 
 describe('bilan de couverture', () => {
   const locations = {
@@ -52,5 +78,79 @@ describe('bilan de couverture', () => {
       '/tmp/app',
     )
     expect(result[0]).toMatchObject({ statements: 2, executed: 2 })
+  })
+})
+
+describe('parcours manuel avec couverture', () => {
+  const execute = vi.mocked(runOwned)
+  let root: string
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'coverage-manual-test-'))
+    execute.mockImplementation(async (executable, args) => {
+      if (executable !== 'node') return
+      const directory = args
+        .find((arg) => arg.startsWith('--coverage.reportsDirectory='))
+        ?.slice('--coverage.reportsDirectory='.length)
+      if (!directory) throw new Error('Dossier de couverture absent de la commande')
+      const path = join(root, 'shared/a.ts')
+      writeFileSync(
+        join(directory, 'coverage-final.json'),
+        JSON.stringify({
+          [path]: {
+            path,
+            s: { 0: 1 },
+            statementMap: { 0: { start: { line: 1 }, end: { line: 1 } } },
+          },
+        }),
+      )
+    })
+  })
+
+  afterEach(() => {
+    execute.mockReset()
+    rmSync(root, { recursive: true, force: true })
+  })
+
+  it('exécute les deux familles Node une fois sous V8 et garde Bun séparé', async () => {
+    const result = await runCoverage('showcase-immobilier', root, { withBun: true })
+    expect(execute.mock.calls.map(([executable, args]) => [executable, args[2]])).toEqual([
+      ['node', 'unit'],
+      ['bun', undefined],
+      ['node', 'integration'],
+    ])
+    for (const [executable, args] of execute.mock.calls) {
+      if (executable === 'node') expect(args).toContain('--coverage.provider=v8')
+      else expect(args).toEqual(['test', 'server/example.test.ts'])
+    }
+    const output = join(root, '.tmp/quality/coverage')
+    const [report] = readdirSync(output)
+    expect(readdirSync(join(output, report!)).sort()).toEqual([
+      'integration.json',
+      'summary.json',
+      'unit.json',
+    ])
+    expect(result.notRun.some((reason) => reason.startsWith('Bun'))).toBe(false)
+  })
+
+  it('ne lance pas Bun via la couverture autonome', async () => {
+    const result = await runCoverage('showcase-immobilier', root)
+    expect(execute.mock.calls.map(([executable]) => executable)).toEqual(['node', 'node'])
+    expect(result.notRun[0]).toMatch(/^Bun/)
+  })
+
+  it('propage un échec Bun', async () => {
+    execute.mockImplementationOnce(async () => {})
+    execute.mockRejectedValueOnce(new Error('Échec Bun'))
+    await expect(runCoverage('showcase-immobilier', root, { withBun: true })).rejects.toThrow(
+      'Échec Bun',
+    )
+  })
+
+  it('refuse de réussir si le rapport Vitest est manquant', async () => {
+    execute.mockImplementation(async () => {})
+    await expect(runCoverage('showcase-immobilier', root, { withBun: true })).rejects.toThrow(
+      'coverage-final.json',
+    )
   })
 })
