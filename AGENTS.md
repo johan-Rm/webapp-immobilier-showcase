@@ -27,7 +27,7 @@ lets go c'est validé
 - Ne rebasez pas une branche partagée ou occupée sans coordination.
 
 ## 6. Processus de développement
-- Consultez la demande, les cartes et la [configuration des couches](infra/config/layer-routing.json).
+- Consultez la demande, les cartes et les [couches techniques des cartes](docs/1.getting-started/dev-book.md#couches-techniques-des-cartes).
 - Utilisez un worktree et une branche dédiés par demande dès l’analyse : voir les [worktrees](docs/1.getting-started/worktrees.md).
 - Préservez les anciens worktrees de couche et les traces historiques.
 - Suivez les [conventions du dev-book](docs/10.conventions-techniques/dev-book/README.md) pour les demandes, cartes et sessions.

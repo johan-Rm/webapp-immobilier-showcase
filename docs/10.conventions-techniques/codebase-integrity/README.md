@@ -25,7 +25,7 @@ Les contributions respectent leur **boucle de travail**, leur **périmètre** et
 
 Chaque mission utilise une **couche disponible** et un **environnement isolé**, sans altérer le travail existant.
 
-- **Affectation** : les couches et leurs préfixes de cartes sont déclarés dans la configuration du projet ; leurs identifiants restent stables. Le routage retient le chemin correspondant le plus long : un test dédié à une couche prime sur le dossier général d’une autre couche.
+- **Affectation** : les couches et leurs préfixes de cartes sont documentés par le projet ; leurs identifiants restent stables. En cas de recouvrement, retenir le chemin correspondant le plus précis : un test dédié à une couche prime sur le dossier général d’une autre couche.
 - **Disponibilité** : un seul intervenant écrit dans une couche à la fois. Vérifier les affectations dans les cartes ; un état Git propre ne suffit pas à établir la disponibilité.
 - **Création** : créer un worktree uniquement sur affectation, depuis une base explicite, sans récupération distante Git, démarrage de service ni copie de secrets.
 - **Destination** : réutiliser la branche déjà extraite dans son worktree ; refuser les destinations étrangères, les liens symboliques et les chemins non enregistrés avant toute écriture.
