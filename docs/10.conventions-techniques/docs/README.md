@@ -3,7 +3,7 @@
 ## Rôle et responsabilités
 
 - Décrire l’**architecture**, le fonctionnement des fonctionnalités, leurs responsabilités, flux, contrats et règles métier.
-- Conserver les guides durables de démarrage, d’exploitation et de vérification. Le dev-book porte les demandes, les plans ponctuels, les preuves et les verdicts.
+- Conserver les **guides durables** de démarrage, d’exploitation et de vérification.
 - Définir les **conventions de rédaction** et leur périmètre.
 - Expliquer les sujets avec **pédagogie et concision**.
 
@@ -47,7 +47,7 @@ Les documents de conventions décrivent les responsabilités et règles **sans d
 
 ### Informations durables
 
-Les documents de conventions décrivent les **règles applicables**, sans historique, journal des changements ni suivi de versions.
+Le README de la documentation décrit le **rôle du dossier** et les **conventions applicables**. Il ne contient aucun journal de travail : ni historique des changements, ni suivi de versions, de sessions ou de demandes, ni résultats ponctuels. Cette règle s’applique à tous les documents de conventions.
 
 - Aucun **état temporaire** : résultat ou décompte de tests, inventaire chiffré de fichiers, empreinte Git, date de copie, session, avancement de demande ou verdict de livraison.
 - **Git** conserve l’historique ; les **cartes et rapports** conservent les décisions et preuves.
