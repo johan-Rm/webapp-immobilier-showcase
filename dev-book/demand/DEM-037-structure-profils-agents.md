@@ -3,7 +3,7 @@
 - Type : consolidation
 - Session de création : `cbc896f4-cdc9-46f9-af70-f980b8bc4de3`
 - Source : revue des profils et interview dans la session de création.
-- État : cadrage confirmé ; OPS-136 validée par l’humain avant commit ; verdict final de la demande en attente.
+- État : cadrage confirmé ; DEM-037 validée par l’humain ; livraison non engagée.
 
 ## Constat et résultat attendu
 
@@ -41,3 +41,20 @@ Découpage proposé : une carte DevOps pour les deux profils, car ils partagent 
 | [OPS-136](../tasks/OPS-136-structurer-profils-agents.md) | devops | Les deux profils suivent le modèle confirmé et préservent leur comportement attendu | Aucune |
 
 Le contrôle d’ensemble porte sur la structure commune et les différences de rôle et de validation entre les deux profils. Aucun test exécuté durant l’analyse. La déclaration structurée de contribution sera renseignée à partir du diff et des preuves réels, avant livraison.
+
+## Verdict humain final
+
+Le 5 décembre 2026, l’humain répond « validé » à la demande d’arbitrage de DEM-037 dans son ensemble sur le SHA `983247254c1b56f17727b7122aaaeb68dce9663d`.
+
+La préparation de l’environnement a réussi ; les 29 contrôles du terminal 2 transmis par l’humain ont tous terminé avec le code 0. Empreinte SHA-256 de la sortie jointe : `163a90dc1f55ac87960dbc7535eef532c2166e868b185b349a7291c0fc6f7914`. Ces résultats ne prouvent pas le comportement des profils dans une session Codex ; cette vérification reste non effectuée.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-037 complète, carte OPS-136 ; comportement en session Codex non vérifié",
+  "contenu": {
+    "type": "git",
+    "valeur": "983247254c1b56f17727b7122aaaeb68dce9663d"
+  }
+}
+```

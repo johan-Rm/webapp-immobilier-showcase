@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-037-structure-profils-agents`
 - Worktree : `.` (worktree dédié de la demande)
-- État : implémentée ; validée par l’humain pour commit local.
+- État : implémentée et commitée ; validée lors de l’arbitrage final de DEM-037.
 - Chemins autorisés : `.github/agents/development.agent.md`, `.github/agents/consolidation.agent.md` et leurs traces de demande et de carte.
 - Dépendances de réalisation : aucune.
 
@@ -42,3 +42,20 @@ Empreintes SHA-256 des profils validés :
 
 - Développement : `d0be1eb675300e08d85e9d5e378b07649ce3eba75a41c30c526397d12e1d6e80`.
 - Consolidation : `fe2662187e30ab1ddcdce064ede0eba6eb2c228c60511afef877c476020b5417`.
+
+## Verdict humain final
+
+Le 5 décembre 2026, l’humain répond « validé » à la demande d’arbitrage de DEM-037 dans son ensemble sur le SHA `983247254c1b56f17727b7122aaaeb68dce9663d`.
+
+La préparation de l’environnement a réussi ; les 29 contrôles du terminal 2 transmis par l’humain ont tous terminé avec le code 0. Empreinte SHA-256 de la sortie jointe : `163a90dc1f55ac87960dbc7535eef532c2166e868b185b349a7291c0fc6f7914`. Ces résultats ne prouvent pas le comportement des profils dans une session Codex ; cette vérification reste non effectuée.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-037 complète, carte OPS-136 ; comportement en session Codex non vérifié",
+  "contenu": {
+    "type": "git",
+    "valeur": "983247254c1b56f17727b7122aaaeb68dce9663d"
+  }
+}
+```
