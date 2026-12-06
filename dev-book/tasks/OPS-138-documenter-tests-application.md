@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : `demands/DEM-038-cartographie-guide-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-038-cartographie-guide-tests`
-- État : prête
+- État : guide validé pour commit
 - Chemins autorisés : `docs/3.application/tester-application.md`, `docs/3.application/index.md`, `dev-book/demand/DEM-038-cartographie-guide-tests.md`, `dev-book/tasks/OPS-138-documenter-tests-application.md`.
 - Dépendances : aucune.
 
@@ -21,13 +21,23 @@ Renvoyer à la [documentation des fixtures](../../docs/3.application/contenus-et
 
 ## Réalisation et preuves
 
-Les trois fichiers d’exemple et le sommaire Application existent. Le chemin du nouveau guide est libre. En livraison, contrôler les liens, l’inscription au sommaire et les limites de chaque exemple avec le contrôle documentaire existant et la relecture humaine.
-
-Implémentation en attente du verdict et du commit d’OPS-137, conformément au séquencement de l’étape.
+Guide rédigé, exemples relus et entrée ajoutée au sommaire. Liens locaux vérifiés ; `git diff --check` réussi. `make conventions-tests-docs` : 4/4, code 0 ; deux références globales absentes signalées à titre informatif. Aucun test applicatif relancé.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Verdict humain : « validé ».
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "OPS-138 : guide, entrée au sommaire et traces de suivi présentés ; OPS-139 abandonnée",
+  "contenu": {
+    "type": "sha256",
+    "fichier": "docs/3.application/tester-application.md",
+    "valeur": "c8c81780492c910dfef91c52b20fb53513fe72c0b850b8942cb412ced0178d2b"
+  }
+}
+```
 
 ## Commits
 
