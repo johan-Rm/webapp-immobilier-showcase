@@ -14,6 +14,8 @@ Cette section couvre les conventions de pages, layouts, composants, composables,
 
 - [Contenus, médias et fixtures](contenus-et-fixtures.md)
 
+- [Tester l’application](tester-application.md)
+
 - [Contrat d’intégration du dashboard SaaS](dashboard-saas-contrats.md)
 
 - [Scripts applicatifs](scripts-application.md)
