@@ -33,6 +33,21 @@ Verdict humain : « go », validation du commit de la cartographie corrigée.
 }
 ```
 
+### Vérification d’ensemble
+
+Verdict humain : « c’est validé ». Le [résultat de la suite complète](../demand/DEM-038-cartographie-guide-tests.md#vérification-densemble) porte sur le SHA `664b2329f3ef65efd56ccd6c78ee50b0f8003996`.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "OPS-137, commit b5c3a5276646ae433c4e321c318083ea1451858f, vérification d’ensemble de DEM-038.",
+  "contenu": {
+    "type": "git",
+    "valeur": "664b2329f3ef65efd56ccd6c78ee50b0f8003996"
+  }
+}
+```
+
 ## Commits
 
-Aucun.
+- `b5c3a5276646ae433c4e321c318083ea1451858f` : commit de tâche.

@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : `19045668-780e-4296-9c4d-15b1b9979e5c`
-- État : livrables validés pour commit ; vérification d’ensemble à engager
+- État : vérification d’ensemble validée par l’humain ; livraison non engagée
 - Branche : `demands/DEM-038-cartographie-guide-tests`
 - Base : `79fbb75093e920446979bd0e93ddea0a836e5b50`
 - Worktree : `.` (worktree de la demande)
@@ -51,4 +51,23 @@ Vérification d’ensemble : cohérence avec la recette, exactitude des exemples
 
 ## Vérification et livraison
 
-OPS-137 : cartographie validée et commitée (`b5c3a527`). OPS-138 : guide validé pour commit. OPS-139 : abandonnée, modification locale retirée. Aucune suite complète ni livraison.
+OPS-137 : cartographie validée et commitée (`b5c3a527`). OPS-138 : guide validé pour commit. OPS-139 : abandonnée, modification locale retirée. Livraison non engagée.
+
+### Vérification d’ensemble
+
+Le 6 décembre 2026, l’humain confirme « c’est validé » pour OPS-137 et OPS-138. OPS-139 reste abandonnée.
+
+Commits examinés : OPS-137 (`b5c3a5276646ae433c4e321c318083ea1451858f`) ; OPS-138 (`664b2329f3ef65efd56ccd6c78ee50b0f8003996`).
+
+L’humain rapporte le SHA testé `664b2329f3ef65efd56ccd6c78ee50b0f8003996`, la reconstruction de l’image et le démarrage des fixtures réussis. La sortie transmise contient 29 bilans réussis, tous de code 0, pour le terminal 2. Empreinte SHA-256 de la sortie : `41655bff0a3259c4287d1af0e5e125460291629187b364a7c0c80a52be03a1bb`. Preuve locale sur fixtures, distincte du verdict humain et des contrôles distants de livraison.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "DEM-038 : OPS-137 et OPS-138 ; OPS-139 exclue (abandonnée).",
+  "contenu": {
+    "type": "git",
+    "valeur": "664b2329f3ef65efd56ccd6c78ee50b0f8003996"
+  }
+}
+```
