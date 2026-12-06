@@ -13,7 +13,6 @@ et de l’espagnol.
 - `docs/` : documentation du projet.
 - `dev-book/` : demandes, cartes et suivi des travaux.
 - `design/` : ressources de création graphique et références visuelles.
-- `worktree/` : anciens espaces de travail de couche et de demande.
 - `.github/` : automatisations GitHub.
 - `Makefile` : point d’entrée des commandes du projet.
 
