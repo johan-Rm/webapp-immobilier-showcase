@@ -51,3 +51,27 @@ make internal-tests-with-coverage GD_TARGET=showcase-immobilier
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=desktop
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=mobile
 ```
+
+## Où sont écrits les tests et les contrôles ?
+
+Pour la cible Showcase, les numéros entre crochets correspondent aux blocs du terminal 2.
+
+```text
+.
+├── infra/tests/                           [1] Tests du workflow AIDE
+├── codebase-integrity/domaines/
+│   ├── <domaine>/scripts/                 [3] Vérificateurs des conventions
+│   └── <domaine>/tests/                   [4] Tests des vérificateurs
+└── webapp/
+    ├── server/                            [4] Tests serveur Bun et Vitest
+    ├── services/ et shared/               [4] Tests des services et du code partagé
+    ├── sites/showcase-immobilier/          [4] Tests du site, dont ses composables
+    ├── tests/
+    │   ├── layers/                        [4] Tests d’intégration des couches
+    │   └── e2e/                           [5] Parcours Playwright
+    └── scripts/
+        ├── build/ et autres scripts/      [4] Tests de l’outillage applicatif
+        └── quality/                       [2–5] Lanceurs, dont les outils tiers du bloc 2
+            ├── load/                      [5] Scénario de charge k6
+            └── lighthouse/                [5] Profils des audits desktop et mobile
+```
