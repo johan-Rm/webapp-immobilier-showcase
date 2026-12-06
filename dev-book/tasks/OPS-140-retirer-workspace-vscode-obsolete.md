@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : demands/DEM-039-racine-legacy
 - Worktree : /home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-039-racine-legacy
-- État : réalisée et approuvée pour commit
+- État : réalisée et validée
 - Chemins autorisés : `showcase-immobilier.code-workspace` dans le worktree de la demande, hors traces de suivi
 - Dépendances : aucune
 
@@ -31,6 +31,8 @@ Le README racine reste inchangé à cette étape ; sa mise à jour est prévue e
 
 Retrait du fichier workspace et inclusion de la demande et des deux cartes dans le commit local approuvés explicitement dans la discussion. Tests applicatifs jugés inutiles par l’humain pour ce changement. Cet accord porte sur OPS-140, pas sur la vérification d’ensemble.
 
+Verdict humain d’ensemble ultérieur : « validé », couvrant notamment le retrait dans le commit ci-dessous.
+
 ## Commits
 
-Aucun.
+`a4312b9bae319814af4df6ef24aa0f645458ff39`

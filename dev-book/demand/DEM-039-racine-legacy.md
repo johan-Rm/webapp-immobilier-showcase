@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session de création : 766a425e-43b7-40aa-b9ec-da3c9878062c
-- État : découpée
+- État : vérifiée ; livraison en préparation
 - Branche : demands/DEM-039-racine-legacy
 - Worktree : /home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-039-racine-legacy
 - Cadrage confirmé dans la discussion le 6 décembre 2026.
@@ -32,7 +32,7 @@ La racine conserve un fichier workspace VS Code suivi par Git qui cible d’anci
 
 ## Vérification et livraison
 
-Inventaire local effectué en lecture seule. Aucun verdict, aucune suppression, aucun test, aucun commit et aucune PR à cette étape.
+Verdict humain d’ensemble : « validé ». Il couvre le retrait du workspace VS Code dans le commit `a4312b9bae319814af4df6ef24aa0f645458ff39` (OPS-140) et le nettoyage local effectué et contrôlé (OPS-141). Pas de tests applicatifs, conformément à la décision humaine ; les contrôles GitHub requis restent à vérifier à la livraison.
 
 ## Analyse et découpage
 

@@ -5,7 +5,7 @@
 - Couche : devops
 - Branche : demands/DEM-039-racine-legacy
 - Worktree : /home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-039-racine-legacy
-- État : prête
+- État : réalisée et validée
 - Chemins autorisés : `worktree/DEM-010-sections-script-setup-dashboard`, `worktree/DEM-012-responsabilites-composables`, `worktree/DEM-025-lisibilite-tests-verificateurs`, leur répertoire parent `worktree/` devenu vide et le seul cache Vite sous `node_modules/` du dépôt principal
 - Dépendances : [OPS-140](./OPS-140-retirer-workspace-vscode-obsolete.md) ; présenter d’abord le changement versionné, puis vérifier le SHA réel lors de la reprise.
 
@@ -19,11 +19,17 @@
 
 ## Réalisation et preuves
 
-Non réalisée. Aucune preuve d’exécution.
+Exécutée après le commit OPS-140 (`a4312b9bae319814af4df6ef24aa0f645458ff39`).
+
+- Avant : identités Git vérifiées, aucun changement non ignoré ni processus détecté par `lsof`, aucun conteneur actif lié aux trois chemins. Le contenu ignoré a été supprimé sans sauvegarde conformément au cadrage.
+- Retrait ciblé par `git worktree remove --force` des trois espaces, puis suppression du répertoire vide et du seul cache Vite de la racine.
+- Après : dossier et cache absents ; liste des autres inscriptions Git, références de branches et état Git du dépôt principal comparés à l’identique. Pas de purge globale, aucune intervention sur `.aws` ou les dépendances des sous-projets.
+
+Contrôles locaux ponctuels uniquement ; aucun test applicatif ni nouveau contrôle CI.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Verdict humain explicite : « validé », dans la vérification d’ensemble de DEM-039. Porte sur le nettoyage local et les contrôles avant/après ci-dessus ; aucun commit d’implémentation pour cette opération locale.
 
 ## Commits
 
