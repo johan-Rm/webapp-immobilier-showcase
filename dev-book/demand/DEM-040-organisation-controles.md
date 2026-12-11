@@ -3,7 +3,7 @@
 - Type : consolidation
 - Session de création : `e5a81b16-c7e2-4968-86fd-103cbebaed8d` (session VS Code ; fil Codex `01a26055-8853-71b3-a49f-268d17db4365`).
 - Session intervenante : fil de l’agent consolidation `01a260bb-92ee-7051-9b5f-0d85bcb109ad` (préparation des cartes).
-- État : implémentation en cours ; OPS-142 validée
+- État : implémentation en cours ; OPS-143 validée et clôturée
 - Branche : `demands/DEM-040-organisation-controles`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-040-organisation-controles`
 - Source : discussion « discussion on codebase integrity » et validation explicite du 10 décembre 2026.
@@ -40,7 +40,9 @@ Observations de cadrage : GNU Make affiche sa propre aide avec `--help` et rejet
 
 À l’analyse, le worktree a été ouvert et rattaché ; la demande et ses trois cartes ont été préparées sans test, suppression ni commit.
 
-OPS-142 est validée par l’humain : migration et retrait des documents redondants effectués, contrôle documentaire ciblé réussi (4/4). Les preuves, limites et le périmètre du verdict sont détaillés dans la carte. Ce verdict ne couvre pas OPS-143 ni OPS-144.
+OPS-142 est validée par l’humain et commitée localement à `7e05c70854264ac0581945f158002a4bd71e98d6` : migration et retrait des documents redondants effectués, contrôle documentaire ciblé réussi (4/4). Les preuves, limites et le périmètre du verdict sont détaillés dans la carte. Ce verdict ne couvre pas OPS-143 ni OPS-144.
+
+OPS-143 est validée par l’humain et clôturée : catalogue consultatif vérifié (34 cibles canoniques, 11 commandes complémentaires) ; 22 tests ciblés réussis. Le verdict et les limites figurent dans la carte. OPS-144 n’est pas commencée.
 
 ## Analyse et découpage
 

@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-040-organisation-controles`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-040-organisation-controles`
-- État : prête
+- État : validée par l’humain ; clôturée
 - Dépendances : Aucune.
 
 ## Chemins autorisés
@@ -27,14 +27,26 @@
 
 ## Réalisation et preuves
 
-À produire : exemple de rendu, concordance avec les déclarations Make et résultats ciblés des tests Python du catalogue et de la présentation. Le manuel décrit les contrôles ; il ne valide pas leur exécution.
-
-Aucun contrôle ni changement d’implémentation à ce stade.
+- Le catalogue et le bandeau utilisent les mêmes métadonnées. `python3 -B codebase-integrity/commun/check_catalog.py` affiche 34 cibles canoniques et 11 commandes complémentaires, sans doublon : 6 outils tiers, 15 conventions, 9 tests internes et 4 contrôles runtime. Le rendu fonctionne avec un environnement vide. Sonar est distinct de sa prévisualisation ; la charge SaaS et la mutation étendue sont affichées comme inactives, sans prérequis.
+- Tests Python ciblés via `python3 -B -m unittest discover -s codebase-integrity/domaines/fiabilite-verifications/tests -p 'test_check_catalog.py'` : **5/5**. Même commande pour `test_check_presentation.py` : **17/17**. Couverture : concordance, cibles manquantes ou dupliquées, alias, commentaires, recettes et macros, modes inactifs et séparation Sonar.
+- `git diff --check HEAD` : aucun écart. L’inventaire examine les déclarations littérales du Makefile racine et de ses inclusions directes, sans interpréter les règles dynamiques ni lancer de recette. Aucun test applicatif n’a été exécuté. L’entrée publique Make reste à réaliser en OPS-144.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Verdict humain explicite du 11 décembre 2026 : OPS-143 est validée et peut être clôturée sans enchaîner.
+
+```verdict-json
+{
+  "decision": "validé",
+  "portee": "Lot présenté pour OPS-143 uniquement ; OPS-144 non démarrée.",
+  "contenu": {
+    "type": "sha256",
+    "objet": "manifeste SHA-256 des six fichiers présentés, triés par chemin, avant inscription du verdict",
+    "valeur": "9e5587173b8eaaa1c87a18d03699664ae3dc6767ce518cfa55eaab9ffff883d5"
+  }
+}
+```
 
 ## Commits
 
-Aucun commit.
+Le commit de la carte est identifié par le scope `OPS-143` et la référence `Demande : DEM-040` dans son message.
