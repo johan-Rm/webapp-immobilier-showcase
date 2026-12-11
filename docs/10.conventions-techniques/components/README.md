@@ -38,6 +38,7 @@ Le composant lit l’**état global** et demande ses modifications par des **act
 Les images sont affichées avec **AppImage**, qui encapsule le module image de Nuxt et centralise ses paramètres.
 
 - Réserver les balises `img`, `NuxtImg` et `NuxtPicture` au **composant d’encapsulation à la racine de l’application**.
+- Un composant homonyme à un autre emplacement n’est pas exempté.
 - Fournir les paramètres par **`v-bind` avec un preset nommé** issu de `IMAGE_PRESETS` ou `IMAGE_WARMUP_PRESETS`.
 - Ne pas coder en dur les propriétés `width`, `format`, `quality`, `fit` ou `sizes`.
 - Ne pas utiliser la propriété **`height`**.

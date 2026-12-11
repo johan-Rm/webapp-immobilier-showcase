@@ -6,7 +6,7 @@ SonarQube Cloud complète les contrôles de qualité du projet. Les conventions 
 
 ## Prévisualisation locale
 
-Depuis la racine du worktree, `make third-party-tests-sonar-preview` affiche les chemins et empreintes des fichiers applicatifs suivis retenus. La copie temporaire sert uniquement à vérifier leur préparation puis est supprimée. Elle ne constitue pas un confinement du scanner ni une analyse Sonar ; un fichier suivi peut lui-même contenir une donnée sensible.
+Depuis la racine du worktree, `make third-party-tests-sonar-preview` affiche les chemins et empreintes des fichiers applicatifs suivis retenus : code de la cible, catalogue immobilier, serveur, services et code partagé. La sélection exclut les tests, les contenus, les médias, les secrets et les fichiers générés ; elle refuse les liens symboliques et un périmètre vide. La copie temporaire sert uniquement à vérifier la préparation puis est supprimée. Elle ne constitue pas un confinement du scanner ni une analyse Sonar ; un fichier suivi peut lui-même contenir une donnée sensible.
 
 ## Analyse réelle
 

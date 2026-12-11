@@ -93,9 +93,8 @@ class PresentationTest(unittest.TestCase):
                 result = presentation.run('internal-tests-unit', [sys.executable, '-c', 'pass'], {'GD_TARGET': 'dashboard'}, directory)
             self.assertEqual(result['target'], 'dashboard')
 
-    def test_descriptions_cover_every_command(self):
-        self.assertEqual(set(presentation.DESCRIPTIONS), set(presentation.META))
-        self.assertTrue(all(presentation.DESCRIPTIONS.values()))
+    def test_every_command_has_a_description_and_requirements(self):
+        self.assertTrue(all(control.description and control.requirements for control in presentation.META.values()))
         self.assertIn('38;2;168;185;122', presentation.paint('marque', 'brand', True))
         self.assertNotEqual(presentation.paint('x', 'brand', True), presentation.paint('x', 'green', True))
         self.assertEqual(presentation.paint('marque', 'brand', False), 'marque')
@@ -110,7 +109,6 @@ class PresentationTest(unittest.TestCase):
             self.assertIn(f'test_demand_{name}.py', result.stdout)
         self.assertEqual(result.stdout.count('python3 -B -m unittest discover'), 3)
         self.assertIn('internal-tests-demand-management', presentation.META)
-        self.assertIn('internal-tests-demand-management', presentation.DESCRIPTIONS)
 
     def test_verbose_is_opt_in_and_keeps_full_report_and_failure(self):
         for flag in (None, '0', '1'):

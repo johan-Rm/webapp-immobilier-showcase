@@ -65,6 +65,29 @@ Le **contrôle déterministe** vérifie la forme des documents de conventions ; 
 - **Relecture humaine** : pertinence du texte, inventaires exprimés en langage naturel et formes non reconnues par le script.
 - **Limites** : aucune correction automatique ; un succès technique ne prouve pas l’absence de tout contenu volatil.
 
+### Instructions des agents
+
+Le fichier d’instructions du projet garde une **structure vérifiable** ; la pertinence de son contenu relève de la relecture humaine.
+
+- Vérifier l’unicité du fichier, la présence et l’ordre des **neuf rubriques** et la limite de **50 lignes**.
+
+### Rappel documentaire des agents
+
+La configuration du rappel documentaire et ses références sont vérifiées avant contribution.
+
+- Bloquer les erreurs de syntaxe, les références locales absentes ou illisibles, une structure de rappel invalide ou l’absence de consigne de lecture dans les agents concernés.
+- Signaler les références globales absentes sans bloquer.
+- Vérifier séparément le déclenchement du rappel et la lecture ou l’application des documents : la vérification de structure ne les prouve pas.
+
+### Registre des conventions
+
+Le **registre** classe les conventions et décrit leurs contrôles sans répéter la règle.
+
+- Attribuer à chaque convention recensée **un seul domaine** et une source précise dans le chapitre « Conventions techniques » qui porte la règle.
+- Indiquer les points de contrôle, leur état (`implémenté` ou `à implémenter`), leur mode et leurs limites. Identifier les détections qui nécessitent une relecture humaine.
+- Consigner les résultats des contrôles exécutés dans les cartes. Une réussite automatisée ne vaut pas validation humaine ; l’absence d’entrée ne prouve pas la conformité d’un domaine ni l’exhaustivité du registre.
+- Faire évoluer les règles, leur classement et leurs contrôles par consolidation.
+
 ### Autres documents
 
 La **documentation du projet** explique les standards et leur mise en œuvre. Rédiger au présent et à la voix active, mettre à jour les explications avec le code et illustrer les flux lorsque cela aide le lecteur.

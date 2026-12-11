@@ -56,3 +56,25 @@ Les commandes de cycle de vie des couches distinguent les modes **développement
 - Vérifier l’appartenance et le caractère jetable d’un ancien conteneur avant de libérer son nom ; ne jamais forcer sa suppression.
 - Ne jamais arrêter ni supprimer les conteneurs des autres modes ou projets.
 - Pour les demandes, conserver des **ports de test distincts** des ports de développement et des autres demandes.
+
+### Worktrees et environnements de demande
+
+Une demande utilise un **worktree et une branche dédiés**. Son environnement est isolé de ceux des autres demandes et préserve le travail préexistant.
+
+- Ouvrir le worktree sur affectation et depuis une base explicite, sans récupération Git distante, démarrage de service ni copie de secrets. Si la branche est déjà extraite, reprendre son worktree après vérification de sa disponibilité ; un arbre Git propre ne suffit pas à la confirmer.
+- Avant toute écriture, refuser une destination étrangère, symbolique ou non enregistrée. Les destinations de données restent dans le worktree et ne peuvent pas être des liens symboliques.
+- Isoler les noms Compose, caches, contenus, médias et données par environnement. Une relance ne doit pas écraser les fichiers locaux.
+- Git n’isole pas une API Symfony externe : toute écriture sur cette API exige une affectation explicite et un projet de test dédié.
+- Tester l’outillage Git dans des dépôts temporaires, sans réinitialiser le dépôt de travail de l’utilisateur.
+
+### Exécution des contrôles du projet
+
+Un contrôle annonce son **périmètre**, ses **prérequis** et ses **limites**. Son bilan correspond à son exécution réelle.
+
+- Exposer les commandes publiques par Make, en anglais. Les préfixes `third-party-tests-` désignent les outils tiers, `conventions-tests-` l’application des règles documentées, `internal-tests-` les scénarios écrits pour le projet dont les tests des vérificateurs, et `runtime-tests-` les contrôles avec une application démarrée. Séparer la préparation de l’exécution. Une commande de conventions ne lance pas les tests des vérificateurs.
+- Choisir explicitement la famille et la cible lorsqu’un contrôle les distingue. Séparer les moteurs et environnements Bun, Vitest Node et Nuxt. La consultation de la sélection ne lance aucun test et ne divulgue pas l’environnement privé.
+- Couvrir les cibles pertinentes en CI par familles visibles, dans des environnements isolés. Conserver les rapports même en cas d’échec et indiquer les contrôles réservés à l’exécution locale. Une mesure informative ne masque pas un échec technique.
+- Annoncer catégorie, type, objet, commande, outils et niveau ; expliquer ce qui est vérifié et rattacher progression et bilan à la commande et à sa cible. N’afficher les sorties détaillées en direct que sur demande, avec leur contexte ; conserver les journaux sur l’hôte sans couleur et restituer le code de sortie réel.
+- Distinguer les réussites des échecs, des interruptions et des prérequis manquants. Une suite absente, vide, interrompue ou échouée n’est jamais réussie. Ne pas modifier un contrôle pour contourner un échec. Ne pas déduire un décompte d’avertissements des journaux de scénarios : signaler les décomptes non consolidés.
+- Exiger un serveur de test préparé et une origine explicite pour les contrôles navigateur ; ne démarrer ni pile utilisateur ni API distante implicitement. Utiliser `WEBAPP_BASE_URL` comme origine commune du navigateur, de la charge et de Lighthouse en tenant compte du réseau d’exécution. Configurer le port des fixtures par `WEBAPP_TEST_PORT` et réserver `CHECKS_` aux paramètres internes.
+- Utiliser des environnements jetables sans injection implicite de secrets. Après une modification des sources, reconstruire explicitement les images utilisées par les contrôles.

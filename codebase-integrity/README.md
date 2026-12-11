@@ -1,1 +1,0 @@
-../docs/10.conventions-techniques/codebase-integrity/README.md

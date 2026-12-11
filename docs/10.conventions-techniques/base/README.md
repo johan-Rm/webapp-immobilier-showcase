@@ -14,6 +14,7 @@ Les conventions du socle s’appliquent aux **applications clientes et au catalo
 
 - Une layer déclare ses propres sources ; elle ne sélectionne pas implicitement l’application d’un client.
 - L’application cliente sélectionnée reste explicite ; ce catalogue de layers n’est pas étendu globalement par défaut.
+- Recenser les sources suivies des applications publiques, du Dashboard et du catalogue partagé, y compris les clients inactifs. Appliquer les règles au contexte du fichier : composant, page, layout ou composable.
 - La présence des README communs ne crée **aucune configuration Nuxt ni héritage de code automatique**.
 
 ### Ordre des blocs Vue
@@ -85,3 +86,4 @@ Un **type TypeScript manuel utilisé par plusieurs fichiers** appartient aux typ
 
 - Les contrats générés sont distincts des types manuels et dérivent des schémas YAML.
 - Leur compatibilité est vérifiée par TypeScript.
+- Résoudre les alias dans l’application du fichier. Pour le catalogue partagé, utiliser l’application consommatrice désignée.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Interface des commandes Make : contexte, journal hôte et bilan sans altérer les contrôles."""
 import argparse
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import os
@@ -16,123 +17,263 @@ import time
 from run_aide_checks import paint, supports_color
 
 ROOT = Path(__file__).resolve().parents[2]
-# Catégorie, type, objet, outils, niveau : métadonnées d’affichage uniquement.
+CHECK_IMAGE = 'Image des contrôles préparée.'
+TARGETED = f'{CHECK_IMAGE} GD_TARGET si nécessaire (showcase-immobilier par défaut).'
+FIXTURES = f'{TARGETED} Serveur de fixtures démarré ; WEBAPP_BASE_URL explicite.'
+LOCAL_FIXTURES = f'{FIXTURES} Origine HTTP de boucle locale.'
+NO_REQUIREMENTS = 'Aucun (commande inactive).'
+
+
+@dataclass(frozen=True)
+class Control:
+    category: str
+    kind: str
+    subject: str
+    tools: str
+    level: str
+    description: str
+    requirements: str = TARGETED
+
+
+# Métadonnées utilisées par le bandeau d’exécution et le manuel consultatif.
 META = {
-    'conventions-tests-functions': ('Code', 'Conventions', 'Fonctions et débogage', 'AST TypeScript / Vue', 'Debugger bloquant ; signalements à relire'),
-    'conventions-tests-duplicates': ('Code', 'Conventions', 'Fragments similaires', 'Analyse textuelle', 'Signalements à relire'),
-    'internal-tests-coverage': ('Couverture', 'Tests internes', 'Code exécuté', 'Vitest / V8', 'Exécution bloquante ; résultat informatif'),
-    'internal-tests-with-coverage': ('Tests avec couverture', 'Tests internes', 'Unitaires et intégration', 'Vitest / V8 / Bun', 'Exécution bloquante ; couverture informative'),
-    'internal-tests-mutation-extended': ('Mutation', 'Tests internes', 'Efficacité des tests étendue', 'Stryker / Vitest', 'Exécution bloquante ; score informatif'),
-    'conventions-tests-types-placement': ('Frontend', 'Conventions', 'Placement des types', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-images': ('Frontend', 'Conventions', 'Images Vue', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-business-logic': ('Frontend', 'Conventions', 'Logique des composants', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-script-setup': ('Frontend', 'Conventions', 'Sections script setup', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-responsibilities': ('Frontend', 'Conventions', 'Séparation des responsabilités', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-code-quality': ('Frontend', 'Conventions', 'Conventions de code', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-solid': ('Frontend', 'Conventions', 'Responsabilités SOLID', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire'),
-
-    'internal-tests-unit': ('Tests unitaires', 'Tests internes', 'Logique applicative et outils du projet', 'Vitest / Bun', 'Bloquant'),
-    'internal-tests-integration': ('Intégration', 'Tests internes', 'Interactions applicatives et outils internes', 'Vitest', 'Bloquant'),
-    'internal-tests-components': ('Composants', 'Tests internes', 'Pilote Dashboard', 'Nuxt / Vitest', 'Bloquant'),
-    'runtime-tests-browser': ('Navigateur', 'Tests internes', 'Parcours et accessibilité', 'Playwright / axe-core', 'Assertions bloquantes'),
-    'internal-tests-mutation': ('Mutation', 'Tests internes', 'Efficacité des tests', 'Stryker / Vitest', 'Exécution bloquante ; score informatif'),
-    'third-party-tests-lint': ('Code', 'Outils tiers', 'Règles de code', 'ESLint', 'Bloquant'),
-    'third-party-tests-format': ('Code', 'Outils tiers', 'Mise en forme des fichiers', 'Prettier', 'Bloquant'),
-    'third-party-tests-types': ('Code', 'Outils tiers', 'Types de la cible', 'Nuxt / Vue TSC', 'Bloquant'),
-    'third-party-tests-security': ('Sécurité', 'Outils tiers', 'Avis des dépendances', 'Bun audit', 'High/critical bloquants'),
-    'runtime-tests-saas-api-load': ('Charge', 'Tests internes', 'Lectures SaaS via BFF', 'k6', 'Inactif ; aucun test exécuté'),
-    'runtime-tests-load': ('Charge', 'Tests internes', 'Charge locale bornée', 'k6', 'Exécution bloquante ; latences informatives'),
-    'runtime-tests-lighthouse': ('Pages', 'Outils tiers', 'Audit des pages SSR', 'Lighthouse / Chromium', 'Exécution bloquante ; scores informatifs'),
-    'conventions-tests-frontend': ('Frontend', 'Conventions', 'Structure et marqueurs', 'AST Vue / TypeScript', 'Erreurs bloquantes ; warnings à relire'),
-    'conventions-tests-guards': ('Gardes', 'Conventions', 'Gardes suspectes', 'Vérificateur spécifique', 'Relecture humaine'),
-    'conventions-tests-services': ('Services', 'Conventions', 'Indépendance du framework', 'Vérificateur spécifique', 'Bloquant'),
-    'conventions-tests-architecture': ('Architecture', 'Conventions', 'Imports des services', 'dependency-cruiser', 'Bloquant'),
-    'conventions-tests-contracts': ('Contrats', 'Conventions', 'Reproductibilité locale', 'Générateur YAML', 'Bloquant'),
-    'conventions-tests-docs': ('Documentation', 'Conventions', 'Registre, documentation et README', 'Python', 'Bloquant'),
-    'internal-tests-verifiers': ('Vérificateurs', 'Fiabilité des outils', 'Fonctionnement des vérificateurs', 'Python / Vitest / Bun', 'Bloquant'),
-    'internal-tests-demand-management': ('Demandes', 'Tests internes', 'Gestion des demandes', 'Python unittest', 'Bloquant'),
-    'checks-prepare': ('Préparation', 'Environnement', 'Réutiliser ou construire l’image', 'Docker Compose', 'Prérequis'),
-    'checks-rebuild': ('Préparation', 'Environnement', 'Construire explicitement l’image', 'Docker Compose', 'Prérequis'),
-}
-DESCRIPTIONS = {
-    'conventions-tests-functions': 'Signale les fonctions longues ou complexes et les journaux suspects ; bloque les instructions debugger non exemptées.',
-    'conventions-tests-duplicates': 'Signale les fragments similaires entre sources de la cible, code partagé et autres cibles.',
-    'internal-tests-coverage': 'Mesure la couverture Vitest Node et indique les sources non mesurables ainsi que les environnements non exécutés.',
-    'internal-tests-with-coverage': 'Exécute les tests unitaires et d’intégration Vitest Node une fois sous couverture V8, et les unitaires Bun sans instrumentation.',
-    'internal-tests-mutation-extended': 'Modifie temporairement les sources compatibles dans une copie isolée et présente les mutants et fichiers non mesurables.',
-    'conventions-tests-types-placement': 'Vérifie le placement des types partagés conformément aux conventions du socle.',
-    'conventions-tests-images': 'Vérifie les composants et attributs d’image attendus dans les templates Vue.',
-    'conventions-tests-business-logic': 'Recherche la logique métier interdite dans les composants selon les conventions documentées.',
-    'conventions-tests-script-setup': 'Vérifie les marqueurs présents et leur ordre dans les scripts couverts.',
-    'conventions-tests-responsibilities': 'Vérifie la séparation des responsabilités entre pages et composants.',
-    'conventions-tests-code-quality': 'Vérifie les conventions de code propres au projet sur les sources frontend.',
-    'conventions-tests-solid': 'Vérifie les seuils documentés de responsabilités des composables, composants et types.',
-
-    'internal-tests-unit': (
-        'Exécute avec Vitest et Bun les tests unitaires de la logique applicative et des outils internes : calculs, transformations de données et gestion des erreurs.'
+    'checks-fixture-start': Control(
+        'Serveur de test', 'Environnement', 'Démarrage des fixtures', 'Docker Compose', 'Préparation',
+        'Démarre le serveur de fixtures sans préparer l’image.',
+        'Image des contrôles préparée ; GD_TARGET et WEBAPP_TEST_PORT pour les fixtures.',
     ),
-    'internal-tests-integration': (
-        'Vérifie les échanges entre modules, les réponses HTTP simulées et le fonctionnement des commandes de préparation et de contrôle.'
+    'checks-fixture-stop': Control(
+        'Serveur de test', 'Environnement', 'Arrêt des fixtures', 'Docker', 'Préparation',
+        'Arrête le conteneur de fixtures de la cible sans arrêter les autres.',
+        'Docker et conteneur de fixtures de la cible ; GD_TARGET si nécessaire.',
     ),
-    'internal-tests-components': (
-        'Monte le formulaire pilote Dashboard dans un environnement Nuxt et vérifie ses champs, ses interactions et ses états.'
+    'checks-prepare': Control(
+        'Préparation', 'Environnement', 'Réutiliser ou construire l’image', 'Docker Compose', 'Prérequis',
+        'Vérifie la présence de l’image Docker des contrôles et la construit lorsqu’elle est absente '
+        'pour préparer les prochaines commandes.',
+        'Docker Compose ; réseau si une construction est nécessaire.',
     ),
-    'runtime-tests-browser': (
-        'Exécute les parcours navigateur de la cible dans Chromium et contrôle les réponses HTTP, les éléments attendus et les erreurs du navigateur selon les assertions de chaque scénario.'
+    'checks-rebuild': Control(
+        'Préparation', 'Environnement', 'Construire explicitement l’image', 'Docker Compose', 'Prérequis',
+        'Reconstruit l’image Docker des contrôles à partir des sources et dépendances actuelles du '
+        'worktree.',
+        'Docker Compose ; dépendances nécessaires à la reconstruction.',
     ),
-    'internal-tests-mutation': (
-        'Modifie volontairement le module pilote et relance ses tests pour mesurer les erreurs détectées, les mutations survivantes et les parties couvertes.'
+    'conventions-tests-architecture': Control(
+        'Architecture', 'Conventions', 'Imports des services', 'dependency-cruiser', 'Bloquant',
+        'Construit le graphe des dépendances des services et vérifie les règles d’imports documentées '
+        'avec dependency-cruiser.',
+        CHECK_IMAGE,
     ),
-    'third-party-tests-lint': (
-        'Analyse le code de l’application Nuxt et des vérificateurs avec ESLint : contrôle le respect des règles configurées et signale les erreurs et avertissements.'
+    'conventions-tests-business-logic': Control(
+        'Frontend', 'Conventions', 'Logique des composants', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Recherche la logique métier interdite dans les composants selon les conventions documentées.',
     ),
-    'third-party-tests-format': (
-        'Vérifie la mise en forme des fichiers de l’application et des vérificateurs selon la configuration Prettier du projet : indentation, guillemets, points-virgules, retours à la ligne et ordre des classes Tailwind.'
+    'conventions-tests-code-quality': Control(
+        'Frontend', 'Conventions', 'Conventions de code', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie les conventions de code propres au projet sur les sources frontend.',
     ),
-    'third-party-tests-types': (
-        'Prépare les fichiers générés par Nuxt, puis vérifie la cohérence des types TypeScript, des composants Vue et de leurs usages pour la cible sélectionnée.'
+    'conventions-tests-contracts': Control(
+        'Contrats', 'Conventions', 'Reproductibilité locale', 'Générateur YAML', 'Bloquant',
+        'Génère deux fois les contrats YAML locaux dans des environnements isolés et compare les '
+        'résultats pour vérifier leur reproductibilité.',
+        CHECK_IMAGE,
     ),
-    'third-party-tests-security': (
-        'Analyse les dépendances de l’application et des vérificateurs à partir de leurs fichiers de verrouillage et recense les vulnérabilités connues par niveau de gravité.'
+    'conventions-tests-docs': Control(
+        'Documentation', 'Conventions', 'Registre, documentation et README', 'Python', 'Bloquant',
+        'Vérifie le registre, les règles documentaires et les références du rappel des agents.',
+        'Git et Python 3 ; documents et registre du dépôt.',
     ),
-    'runtime-tests-saas-api-load': (
-        'Contrôle de charge des lectures SaaS conservé mais inactif ; aucun test exécuté.'
+    'conventions-tests-duplicates': Control(
+        'Code', 'Conventions', 'Fragments similaires', 'Analyse textuelle', 'Signalements à relire',
+        'Signale les fragments similaires entre sources de la cible, code partagé et autres cibles.',
     ),
-    'runtime-tests-load': (
-        'Envoie un nombre borné de requêtes au serveur de test local avec k6 et mesure les temps de réponse ainsi que les erreurs rencontrées.'
+    'conventions-tests-frontend': Control(
+        'Frontend', 'Conventions', 'Structure et marqueurs', 'AST Vue / TypeScript', 'Erreurs bloquantes ; warnings à relire',
+        'Analyse les sources Vue pour vérifier les marqueurs de pages et de composants, les sections '
+        'sémantiques et les règles de structure frontend documentées.',
+        CHECK_IMAGE,
     ),
-    'runtime-tests-lighthouse': (
-        'Audite les pages servies par le serveur de test avec Lighthouse et Chromium et produit les mesures de performance, d’accessibilité, de bonnes pratiques et de référencement.'
+    'conventions-tests-functions': Control(
+        'Code', 'Conventions', 'Fonctions et débogage', 'AST TypeScript / Vue', 'Debugger bloquant ; signalements à relire',
+        'Signale les fonctions longues ou complexes et les journaux suspects ; bloque les instructions '
+        'debugger non exemptées.',
     ),
-    'conventions-tests-frontend': (
-        'Analyse les sources Vue pour vérifier les marqueurs de pages et de composants, les sections sémantiques et les règles de structure frontend documentées.'
+    'conventions-tests-guards': Control(
+        'Gardes', 'Conventions', 'Gardes suspectes', 'Vérificateur spécifique', 'Relecture humaine',
+        'Repère les conditions de protection potentiellement redondantes et fournit les occurrences à '
+        'examiner avec leur contexte de code.',
+        CHECK_IMAGE,
     ),
-    'conventions-tests-guards': (
-        'Repère les conditions de protection potentiellement redondantes et fournit les occurrences à examiner avec leur contexte de code.'
+    'conventions-tests-images': Control(
+        'Frontend', 'Conventions', 'Images Vue', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie les composants et attributs d’image attendus dans les templates Vue.',
     ),
-    'conventions-tests-services': (
-        'Vérifie que les services respectent leur indépendance vis-à-vis du framework en recherchant les imports interdits par les conventions du projet.'
+    'conventions-tests-responsibilities': Control(
+        'Frontend', 'Conventions', 'Séparation des responsabilités', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie la séparation des responsabilités entre pages et composants.',
     ),
-    'conventions-tests-architecture': (
-        'Construit le graphe des dépendances des services et vérifie les règles d’imports documentées avec dependency-cruiser.'
+    'conventions-tests-script-setup': Control(
+        'Frontend', 'Conventions', 'Sections script setup', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie les marqueurs présents et leur ordre dans les scripts couverts.',
     ),
-    'conventions-tests-contracts': (
-        'Génère deux fois les contrats YAML locaux dans des environnements isolés et compare les résultats pour vérifier leur reproductibilité.'
+    'conventions-tests-services': Control(
+        'Services', 'Conventions', 'Indépendance du framework', 'Vérificateur spécifique', 'Bloquant',
+        'Vérifie que les services respectent leur indépendance vis-à-vis du framework en recherchant '
+        'les imports interdits par les conventions du projet.',
+        CHECK_IMAGE,
     ),
-    'conventions-tests-docs': (
-        'Vérifie le registre, les règles documentaires et les références du rappel des agents.'
+    'conventions-tests-solid': Control(
+        'Frontend', 'Conventions', 'Responsabilités SOLID', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie les seuils documentés de responsabilités des composables, composants et types.',
     ),
-    'internal-tests-verifiers': (
-        'Exécute les tests Python, Vitest et Bun de nos vérificateurs sur des exemples conformes, des violations et des exceptions pour contrôler leurs diagnostics et leurs codes de sortie.'
+    'conventions-tests-types-placement': Control(
+        'Frontend', 'Conventions', 'Placement des types', 'Vérificateur spécifique', 'Erreurs bloquantes ; warnings à relire',
+        'Vérifie le placement des types partagés conformément aux conventions du socle.',
     ),
-    'internal-tests-demand-management': (
-        'Vérifie la création des worktrees, la gestion des environnements et la livraison des demandes dans des dépôts temporaires avec Docker simulé.'
+    'dev-check-dashboard-ssr': Control(
+        'Serveur SSR', 'Exploitation', 'Contrôle de la pile locale avec Dashboard', 'Python / Docker Compose', 'Diagnostic',
+        'Contrôle les routes SSR de la pile de développement avec Dashboard.',
+        'Pile SSR Dashboard de développement démarrée derrière Nginx.',
     ),
-    'checks-prepare': (
-        'Vérifie la présence de l’image Docker des contrôles et la construit lorsqu’elle est absente pour préparer les prochaines commandes.'
+    'dev-check-ssr': Control(
+        'Serveur SSR', 'Exploitation', 'Contrôle de la pile locale', 'Python / Docker Compose', 'Diagnostic',
+        'Contrôle les routes SSR de la pile de développement.',
+        'Pile SSR de développement démarrée derrière Nginx.',
     ),
-    'checks-rebuild': (
-        'Reconstruit l’image Docker des contrôles à partir des sources et dépendances actuelles du worktree.'
+    'dev-playwright': Control(
+        'Navigateur', 'Parcours de développement', 'Tests Playwright en développement', 'Docker Compose / Playwright', 'Assertions bloquantes',
+        'Exécute le parcours Playwright dans la pile de développement, distincte du serveur de '
+        'fixtures.',
+        'Docker Compose et environnement de développement ; BUILD=1 pour reconstruire.',
+    ),
+    'dev-playwright-report': Control(
+        'Navigateur', 'Rapports', 'Rapport Playwright de développement', 'Bun / Playwright', 'Consultation',
+        'Ouvre le rapport Playwright déjà produit ; ne lance pas de test.',
+        'Bun et rapport Playwright disponible.',
+    ),
+    'internal-tests-components': Control(
+        'Composants', 'Tests internes', 'Pilote Dashboard', 'Nuxt / Vitest', 'Bloquant',
+        'Monte le formulaire pilote Dashboard dans un environnement Nuxt et vérifie ses champs, ses '
+        'interactions et ses états.',
+        'Image des contrôles préparée ; GD_TARGET=dashboard uniquement.',
+    ),
+    'internal-tests-coverage': Control(
+        'Couverture', 'Tests internes', 'Code exécuté', 'Vitest / V8', 'Exécution bloquante ; résultat informatif',
+        'Mesure la couverture Vitest Node et indique les sources non mesurables ainsi que les '
+        'environnements non exécutés.',
+    ),
+    'internal-tests-demand-management': Control(
+        'Demandes', 'Tests internes', 'Gestion des demandes', 'Python unittest', 'Bloquant',
+        'Vérifie la création des worktrees, la gestion des environnements et la livraison des demandes '
+        'dans des dépôts temporaires avec Docker simulé.',
+        'Git et Python 3 ; tous les tests de gestion des demandes.',
+    ),
+    'internal-tests-integration': Control(
+        'Intégration', 'Tests internes', 'Interactions applicatives et outils internes', 'Vitest', 'Bloquant',
+        'Vérifie les échanges entre modules, les réponses HTTP simulées et le fonctionnement des '
+        'commandes de préparation et de contrôle.',
+    ),
+    'internal-tests-mutation': Control(
+        'Mutation', 'Tests internes', 'Efficacité des tests', 'Stryker / Vitest', 'Exécution bloquante ; score informatif',
+        'Modifie volontairement le module pilote et relance ses tests pour mesurer les erreurs '
+        'détectées, les mutations survivantes et les parties couvertes.',
+        CHECK_IMAGE,
+    ),
+    'internal-tests-mutation-extended': Control(
+        'Mutation', 'Tests internes', 'Efficacité des tests étendue', 'Stryker / Vitest', 'Inactif',
+        'Contrôle de mutation étendue suspendu ; aucun test exécuté.',
+        NO_REQUIREMENTS,
+    ),
+    'internal-tests-unit': Control(
+        'Tests unitaires', 'Tests internes', 'Logique applicative et outils du projet', 'Vitest / Bun', 'Bloquant',
+        'Exécute avec Vitest et Bun les tests unitaires de la logique applicative et des outils '
+        'internes : calculs, transformations de données et gestion des erreurs.',
+    ),
+    'internal-tests-verifiers': Control(
+        'Vérificateurs', 'Fiabilité des outils', 'Fonctionnement des vérificateurs', 'Python / Vitest / Bun', 'Bloquant',
+        'Exécute les tests Python, Vitest et Bun de nos vérificateurs sur des exemples conformes, des '
+        'violations et des exceptions pour contrôler leurs diagnostics et leurs codes de sortie.',
+        CHECK_IMAGE,
+    ),
+    'internal-tests-with-coverage': Control(
+        'Tests avec couverture', 'Tests internes', 'Unitaires et intégration', 'Vitest / V8 / Bun', 'Exécution bloquante ; couverture informative',
+        'Exécute les tests unitaires et d’intégration Vitest Node une fois sous couverture V8, et les '
+        'unitaires Bun sans instrumentation.',
+    ),
+    'preprod-check': Control(
+        'Déploiement', 'Exploitation', 'Contrôle de la configuration de préproduction', 'Docker Compose', 'Prévol bloquant',
+        'Vérifie la configuration de préproduction avant la construction et le démarrage.',
+        'Docker Compose et configuration de préproduction (PREPROD_ENV_FILE si personnalisé).',
+    ),
+    'prod-check': Control(
+        'Déploiement', 'Exploitation', 'Contrôle de la configuration de production', 'Docker Compose', 'Prévol bloquant',
+        'Vérifie la configuration de production avant la construction et le démarrage.',
+        'Docker Compose et configuration de production (PROD_ENV_FILE si personnalisé).',
+    ),
+    'runtime-tests-browser': Control(
+        'Navigateur', 'Tests internes', 'Parcours et accessibilité', 'Playwright / axe-core', 'Assertions bloquantes',
+        'Exécute les parcours navigateur de la cible dans Chromium et contrôle les réponses HTTP, les '
+        'éléments attendus et les erreurs du navigateur selon les assertions de chaque scénario.',
+        FIXTURES,
+    ),
+    'runtime-tests-lighthouse': Control(
+        'Pages', 'Outils tiers', 'Audit des pages SSR', 'Lighthouse / Chromium', 'Exécution bloquante ; scores informatifs',
+        'Audite les pages servies par le serveur de test avec Lighthouse et Chromium et produit les '
+        'mesures de performance, d’accessibilité, de bonnes pratiques et de référencement.',
+        f'{LOCAL_FIXTURES} PROFILE=desktop ou mobile requis.',
+    ),
+    'runtime-tests-load': Control(
+        'Charge', 'Tests internes', 'Charge locale bornée', 'k6', 'Exécution bloquante ; latences informatives',
+        'Envoie un nombre borné de requêtes au serveur de test local avec k6 et mesure les temps de '
+        'réponse ainsi que les erreurs rencontrées.',
+        f'{LOCAL_FIXTURES} LOAD_PROFILE=smoke (défaut) ou measure.',
+    ),
+    'runtime-tests-saas-api-load': Control(
+        'Charge', 'Tests internes', 'Lectures SaaS via BFF', 'k6', 'Inactif',
+        'Contrôle de charge des lectures SaaS suspendu ; aucun test exécuté.',
+        NO_REQUIREMENTS,
+    ),
+    'test-up': Control(
+        'Serveur de test', 'Environnement', 'Démarrage des fixtures', 'Docker Compose', 'Préparation',
+        'Prépare l’image si nécessaire et construit le serveur SSR de fixtures.',
+        'Docker Compose ; GD_TARGET et WEBAPP_TEST_PORT si le port par défaut ne convient pas.',
+    ),
+    'third-party-tests-format': Control(
+        'Code', 'Outils tiers', 'Mise en forme des fichiers', 'Prettier', 'Bloquant',
+        'Vérifie la mise en forme des fichiers de l’application et des vérificateurs selon la '
+        'configuration Prettier du projet : indentation, guillemets, points-virgules, retours à la '
+        'ligne et ordre des classes Tailwind.',
+        CHECK_IMAGE,
+    ),
+    'third-party-tests-lint': Control(
+        'Code', 'Outils tiers', 'Règles de code', 'ESLint', 'Bloquant',
+        'Analyse le code de l’application Nuxt et des vérificateurs avec ESLint : contrôle le respect '
+        'des règles configurées et signale les erreurs et avertissements.',
+        CHECK_IMAGE,
+    ),
+    'third-party-tests-security': Control(
+        'Sécurité', 'Outils tiers', 'Avis des dépendances', 'Bun audit', 'High/critical bloquants',
+        'Analyse les dépendances de l’application et des vérificateurs à partir de leurs fichiers de '
+        'verrouillage et recense les vulnérabilités connues par niveau de gravité.',
+        f'{CHECK_IMAGE} Accès au registre des avis de sécurité.',
+    ),
+    'third-party-tests-sonar': Control(
+        'Code', 'Outils tiers', 'Analyse SonarQube Cloud', 'SonarScanner', 'Service distant',
+        'Soumet à SonarQube Cloud une analyse isolée des sources de Showcase Immobilier.',
+        'Linux x64, Git, Python 3, Bubblewrap, socat, curl, unzip, sha256sum et accès réseau ; '
+        'SONAR_ORGANIZATION, SONAR_PROJECT_KEY et SONAR_TOKEN configurés.',
+    ),
+    'third-party-tests-sonar-preview': Control(
+        'Code', 'Outils tiers', 'Périmètre SonarQube', 'Python / Git', 'Aperçu local',
+        'Affiche les fichiers de Showcase Immobilier retenus et leurs empreintes ; ne lance ni ne '
+        'soumet d’analyse.',
+        'Git et Python 3.',
+    ),
+    'third-party-tests-types': Control(
+        'Code', 'Outils tiers', 'Types de la cible', 'Nuxt / Vue TSC', 'Bloquant',
+        'Prépare les fichiers générés par Nuxt, puis vérifie la cohérence des types TypeScript, des '
+        'composants Vue et de leurs usages pour la cible sélectionnée.',
     ),
 }
 
@@ -204,7 +345,7 @@ def run(command, argv, env=None, report_root=None):
     target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers')
               else env.get('GD_TARGET') or 'showcase-immobilier')
     profile = env.get('PROFILE', '')
-    category, kind, subject, tools, level = META[command]
+    control = META[command]
     color = supports_color(sys.stdout, env)
     verbose = env.get('VERBOSE') == '1'
     context = f'{command} | {target}' + (f' | {profile}' if profile else '')
@@ -214,10 +355,10 @@ def run(command, argv, env=None, report_root=None):
     print(paint(f'NOM — make {command}', 'brand', color), flush=True)
     print()
     print(paint('DESCRIPTION', 'brand', color), flush=True)
-    print(paint(textwrap.fill(DESCRIPTIONS[command], width=88), 'brand', color), flush=True)
+    print(paint(textwrap.fill(control.description, width=88), 'brand', color), flush=True)
     print(paint('─' * 88, 'gray', color), flush=True)
     for label, value in zip(('Catégorie', 'Type de contrôle', 'Ce qu’on vérifie', 'Commandes Make', 'Outils', 'Niveau'),
-                            (category, kind, subject, f'make {command}', tools, level)):
+                            (control.category, control.kind, control.subject, f'make {command}', control.tools, control.level)):
         print(paint(f'{label:18}', 'gray', color) + ' │ ' + value, flush=True)
     print('Cible              │ ' + target + (f' ; profil {profile}' if profile else ''), flush=True)
     print(paint('═' * 88, 'brand', color), flush=True)

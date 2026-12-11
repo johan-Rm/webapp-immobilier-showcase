@@ -3,7 +3,6 @@
 - [assets](assets/README.md)
 - [base](base/README.md)
 - [client2-immobilier](client2-immobilier/README.md)
-- [codebase-integrity](codebase-integrity/README.md)
 - [components](components/README.md)
 - [composables](composables/README.md)
 - [dashboard](dashboard/README.md)
@@ -23,3 +22,4 @@
 - [sites](sites/README.md)
 - [stores](stores/README.md)
 - [utils](utils/README.md)
+- [webapp](webapp/README.md)
