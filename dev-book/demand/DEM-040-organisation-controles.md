@@ -3,7 +3,7 @@
 - Type : consolidation
 - Session de création : `e5a81b16-c7e2-4968-86fd-103cbebaed8d` (session VS Code ; fil Codex `01a26055-8853-71b3-a49f-268d17db4365`).
 - Session intervenante : fil de l’agent consolidation `01a260bb-92ee-7051-9b5f-0d85bcb109ad` (préparation des cartes).
-- État : implémentation en cours ; OPS-143 validée et clôturée
+- État : implémentation des trois cartes terminée ; vérification finale non engagée
 - Branche : `demands/DEM-040-organisation-controles`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-040-organisation-controles`
 - Source : discussion « discussion on codebase integrity » et validation explicite du 10 décembre 2026.
@@ -42,7 +42,9 @@ Observations de cadrage : GNU Make affiche sa propre aide avec `--help` et rejet
 
 OPS-142 est validée par l’humain et commitée localement à `7e05c70854264ac0581945f158002a4bd71e98d6` : migration et retrait des documents redondants effectués, contrôle documentaire ciblé réussi (4/4). Les preuves, limites et le périmètre du verdict sont détaillés dans la carte. Ce verdict ne couvre pas OPS-143 ni OPS-144.
 
-OPS-143 est validée par l’humain et clôturée : catalogue consultatif vérifié (34 cibles canoniques, 11 commandes complémentaires) ; 22 tests ciblés réussis. Le verdict et les limites figurent dans la carte. OPS-144 n’est pas commencée.
+OPS-143 est validée par l’humain et clôturée : catalogue consultatif vérifié (34 cibles canoniques, 11 commandes complémentaires) ; 22 tests ciblés réussis. Le verdict et les limites figurent dans la carte.
+
+OPS-144 est validée par l’humain sur le lot présenté : vues Make consultatives, garde runtime et preuves ciblées. Le verdict et son empreinte figurent dans la carte ; il ne constitue pas un verdict final sur la consolidation complète.
 
 ## Analyse et découpage
 

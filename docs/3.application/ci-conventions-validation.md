@@ -8,6 +8,8 @@ Les [conventions du socle](../10.conventions-techniques/base/README.md) portent 
 
 La documentation explique les règles sans les recopier. La [recette de livraison](../../TEST.md) regroupe les commandes de vérification.
 
+Consulter le manuel des contrôles avec `make codebase-integrity`, ou l’inventaire par domaine avec `make codebase-integrity VIEW=domains`. Ces deux vues n’exécutent aucun contrôle. `make integrity-domains` reste disponible pour consulter le même inventaire ; un domaine sans convention recensée n’est pas évalué par cette vue.
+
 ## Règles et contrôles
 
 Le [registre des conventions](../10.conventions-techniques/docs/README.md#registre-des-conventions) relie chaque convention à sa source et à ses contrôles. Les paramètres déclaratifs appartiennent aux règles YAML quand le moteur les utilise. Chaque règle possède un identifiant stable et un niveau de sévérité ; `requiresManualReview` distingue les détections à relire des écarts déterministes bloquants.
