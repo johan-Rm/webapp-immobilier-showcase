@@ -51,6 +51,10 @@ Verdict humain explicite du 11 décembre 2026 : « validé » pour le lot OPS-14
 }
 ```
 
+### Verdict final de consolidation
+
+Validé sans réserve par l’humain le 11 décembre 2026 pour le commit `d95f9798bc0d752938d16f4f5370b2f7f1044735`. La [demande DEM-040](../demand/DEM-040-organisation-controles.md#verdict-final) consigne la recette exécutée par l’humain sur `d95f9798bc0d752938d16f4f5370b2f7f1044735` et le périmètre du verdict global.
+
 ## Commits
 
 Le commit de la carte est identifié par le scope `OPS-144` et la référence `Demande : DEM-040` dans son message.

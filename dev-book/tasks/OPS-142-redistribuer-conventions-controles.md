@@ -75,6 +75,10 @@ Verdict explicite du 11 décembre 2026 : « parfait validé ». Il autorise le c
 }
 ```
 
+### Verdict final de consolidation
+
+Validé sans réserve par l’humain le 11 décembre 2026 pour le commit `7e05c70854264ac0581945f158002a4bd71e98d6`. La [demande DEM-040](../demand/DEM-040-organisation-controles.md#verdict-final) consigne la recette exécutée par l’humain sur `d95f9798bc0d752938d16f4f5370b2f7f1044735` et le périmètre du verdict global.
+
 ## Commits
 
 Le commit initial de la carte est identifié par le scope `OPS-142` et la référence `Demande : DEM-040` dans son message.

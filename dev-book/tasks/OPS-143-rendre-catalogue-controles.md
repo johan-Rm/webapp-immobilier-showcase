@@ -47,6 +47,10 @@ Verdict humain explicite du 11 décembre 2026 : OPS-143 est validée et peut êt
 }
 ```
 
+### Verdict final de consolidation
+
+Validé sans réserve par l’humain le 11 décembre 2026 pour le commit `b4035f2499bdfc5bd968fcdf40b828f885a8fbce`. La [demande DEM-040](../demand/DEM-040-organisation-controles.md#verdict-final) consigne la recette exécutée par l’humain sur `d95f9798bc0d752938d16f4f5370b2f7f1044735` et le périmètre du verdict global.
+
 ## Commits
 
 Le commit de la carte est identifié par le scope `OPS-143` et la référence `Demande : DEM-040` dans son message.

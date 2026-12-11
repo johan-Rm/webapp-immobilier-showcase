@@ -3,7 +3,7 @@
 - Type : consolidation
 - Session de création : `e5a81b16-c7e2-4968-86fd-103cbebaed8d` (session VS Code ; fil Codex `01a26055-8853-71b3-a49f-268d17db4365`).
 - Session intervenante : fil de l’agent consolidation `01a260bb-92ee-7051-9b5f-0d85bcb109ad` (préparation des cartes).
-- État : implémentation des trois cartes terminée ; vérification finale non engagée
+- État : consolidation validée par l’humain ; livraison non engagée
 - Branche : `demands/DEM-040-organisation-controles`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-040-organisation-controles`
 - Source : discussion « discussion on codebase integrity » et validation explicite du 10 décembre 2026.
@@ -45,6 +45,16 @@ OPS-142 est validée par l’humain et commitée localement à `7e05c70854264ac0
 OPS-143 est validée par l’humain et clôturée : catalogue consultatif vérifié (34 cibles canoniques, 11 commandes complémentaires) ; 22 tests ciblés réussis. Le verdict et les limites figurent dans la carte.
 
 OPS-144 est validée par l’humain sur le lot présenté : vues Make consultatives, garde runtime et preuves ciblées. Le verdict et son empreinte figurent dans la carte ; il ne constitue pas un verdict final sur la consolidation complète.
+
+### Verdict final
+
+Le 11 décembre 2026, l’humain a confirmé sans réserve le verdict final présenté pour OPS-142, OPS-143 et OPS-144. Le périmètre validé correspond aux commits suivants :
+
+- OPS-142 : `7e05c70854264ac0581945f158002a4bd71e98d6`.
+- OPS-143 : `b4035f2499bdfc5bd968fcdf40b828f885a8fbce`.
+- OPS-144 : `d95f9798bc0d752938d16f4f5370b2f7f1044735`.
+
+La [recette de livraison](../../TEST.md) a été exécutée par l’humain sur `d95f9798bc0d752938d16f4f5370b2f7f1044735` : image reconstruite, fixtures prêtes sur `http://127.0.0.1:19856`, et 27 contrôles du terminal 2 réussis (code 0), dont les tests des vérificateurs et Lighthouse desktop et mobile. Aucun test reporté à ajouter ; aucun commit de tests.
 
 ## Analyse et découpage
 
