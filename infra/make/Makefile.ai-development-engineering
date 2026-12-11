@@ -40,6 +40,11 @@ demands:
 tasks:
 	@python3 -B infra/scripts/demand_status.py tasks
 
+define run-demand-tests
+	@if [ "$(VERBOSE)" = 1 ]; then printf '%s\n' 'Groupe de tests : $(2)'; fi
+	@python3 -B -m unittest discover -s infra/tests -p '$(1)' $(if $(filter 1,$(VERBOSE)),-v)
+endef
+
 _output-conventions-tests-docs:
 	@python3 -B codebase-integrity/commun/run_aide_checks.py
 

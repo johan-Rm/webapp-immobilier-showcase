@@ -281,7 +281,9 @@ ANSI = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
 # Les producteurs peuvent annoncer un groupe, un total réel et des avertissements
 # informatifs ; les lignes non reconnues restent des diagnostics.
 TEST_GROUP = 'Groupe de tests : '
-TEST_TOTAL = re.compile(r'(?:Total : \d+ tests?\.?|Ran \d+ tests? in .+)')
+TEST_TOTAL = re.compile(
+    r'(?:Total : \d+ tests?\.?|Ran \d+ tests? (?:in|across) .+|Tests\s+.+ \(\d+\))'
+)
 TEST_WARNINGS = re.compile(r'(\d+) avertissements? à relire(?:\s*[.;].*)?')
 ORANGE = '\x1b[38;2;255;165;0m'
 
