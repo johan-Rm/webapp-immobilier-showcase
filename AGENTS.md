@@ -12,7 +12,7 @@ lets go c'est validé
 ## 3. Architecture et conventions
 - Consultez les [standards d’architecture](docs/2.architecture/index.md) utiles à la tâche.
 - Avant modification d’une page, consultez le [modèle de pages](docs/2.architecture/3.page-layout-screen-model.md).
-- Appliquez les [conventions Codebase Integrity](docs/10.conventions-techniques/codebase-integrity/README.md).
+- Appliquez les [conventions techniques du projet](docs/10.conventions-techniques/index.md) et consultez le [guide des contrôles](docs/3.application/ci-conventions-validation.md).
 
 ## 4. Agents et orchestration
 - Ne déléguez que sur demande explicite de l’utilisateur.

@@ -9,7 +9,7 @@ et de l’espagnol.
 
 - `webapp/` : application, sites clients, tests et données de démonstration.
 - `infra/` : infrastructure locale, configuration Docker, Nginx et Make.
-- `codebase-integrity/` : conventions techniques et contrôles du projet.
+- `codebase-integrity/` : vérificateurs des conventions et tests de ces vérificateurs.
 - `docs/` : documentation du projet.
 - `dev-book/` : demandes, cartes et suivi des travaux.
 - `design/` : ressources de création graphique et références visuelles.
@@ -23,5 +23,5 @@ sont décrits dans le [guide d’installation locale](https://github.com/johan-R
 
 ## Vérifications
 
-Les conventions et les contrôles sont présentés dans
-[Codebase Integrity](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/develop/docs/10.conventions-techniques/codebase-integrity/README.md).
+Le [sommaire des conventions techniques](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/develop/docs/10.conventions-techniques/index.md) donne accès aux règles du projet.
+Le [guide de validation continue](https://github.com/johan-Rm/webapp-immobilier-showcase/blob/develop/docs/3.application/ci-conventions-validation.md) explique leur vérification.

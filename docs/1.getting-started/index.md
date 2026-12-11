@@ -3,15 +3,11 @@
 - Rôle : section d'entrée pour comprendre rapidement le projet et son organisation documentaire.
 - Source of truth : [../../README.md](../../README.md)
 
-Cette section regroupe les points d'entrée du projet : démarrage, organisation documentaire
-et workflow des assistants IA.
+Cette section regroupe les points d’entrée du projet : démarrage, exploitation et organisation documentaire.
 
 ## Pages disponibles
 
 - [Setup local](setup-local.md) : reset Docker complet, BDD, setup et données de démonstration.
-
-- [Workflow IA dans VSCode](ai-workflow.md) : comment Claude Code et Codex lisent la
-  gouvernance, dans quel ordre, et comment ils livrent.
 
 - [Médias préprod VPS](preprod-media-vps.md) : montages, Nginx et validation des uploads.
 
