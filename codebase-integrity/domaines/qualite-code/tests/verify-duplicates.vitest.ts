@@ -17,6 +17,15 @@ describe('fragments similaires', () => {
     expect(findDuplicates({ a: 'x\n'.repeat(10), b: 'x\n'.repeat(10) }, new Set(['a']))).toEqual([])
     expect(findDuplicates({ a: text(12), b: text(12) }, new Set(['z']))).toEqual([])
   })
+  it('accepte exactement 10 lignes et 200 caractères normalisés, mais refuse 199', () => {
+    const exact = Array.from({ length: 10 }, (_, index) => String(index).repeat(20)).join('\n')
+    const short = exact.slice(0, -1)
+
+    expect(findDuplicates({ a: short, b: short }, new Set(['a']))).toEqual([])
+    expect(findDuplicates({ a: exact, b: exact }, new Set(['a']))).toEqual([
+      { first: 'a', firstLine: 1, second: 'b', secondLine: 1, lines: 10 },
+    ])
+  })
   it('trouve les doublons dans un même fichier et les différences restent distinctes', () => {
     const content = `${text(10)}\nconst other = true\n${text(10)}`
     expect(findDuplicates({ a: content }, new Set(['a']))).toHaveLength(1)

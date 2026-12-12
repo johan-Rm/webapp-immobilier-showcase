@@ -14,7 +14,12 @@ Les contrôles de qualité examinent le code de la **cible**, le catalogue immob
 
 - Signaler pour relecture une fonction de plus de **50 lignes** ou de complexité supérieure à **10**. Les fonctions imbriquées comptent dans la longueur, mais pas dans la complexité de leur parent.
 - Bloquer les instructions `debugger` et signaler les journaux susceptibles de contenir des données de requête ou de réponse. Une exception à un blocage identifie un fichier, une ligne et une empreinte et indique sa justification, son approbation humaine et son expiration. Refuser les exceptions invalides ou expirées et les instructions sans exception valable.
-- Signaler les fragments similaires d’au moins **10 lignes non vides et 200 caractères**, après normalisation des espaces, dans la cible et par comparaison avec les autres cibles. Le signalement demande une relecture, pas une mutualisation automatique.
+
+### Duplication de code applicatif
+
+Examiner séparément les **composables JavaScript et TypeScript**, la **logique applicative** (composables, services JavaScript et TypeScript et blocs `script setup` Vue, comparés entre eux) et les **blocs template Vue**. Le contrôle couvre les sources applicatives du socle, du BFF, des services, du code partagé, du Dashboard et des sites, sans séparer les cibles. Les tests, déclarations de types et sources générées ne font pas partie du corpus.
+
+Signaler les fragments textuels identiques d’au moins **10 lignes non vides et 200 caractères** après normalisation des espaces. Indiquer les deux fichiers et leurs lignes d’origine. Un signalement demande une relecture, pas une mutualisation automatique. L’automatisation historique par cible conserve son périmètre et compare aussi avec les autres cibles.
 
 ### Audit des dépendances
 

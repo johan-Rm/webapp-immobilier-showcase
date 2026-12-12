@@ -3,6 +3,17 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+export const duplicationModes = [
+  'duplicates-composables',
+  'duplicates-logic',
+  'duplicates-templates',
+] as const
+export type DuplicationMode = (typeof duplicationModes)[number]
+
+export function isDuplicationMode(value: string | undefined): value is DuplicationMode {
+  return duplicationModes.some((mode) => mode === value)
+}
+
 export const families = [
   'unit',
   'integration',
@@ -17,6 +28,7 @@ export const families = [
   'coverage-with-bun',
   'functions-debug',
   'duplicates',
+  ...duplicationModes,
   'load',
   'lighthouse',
   'contracts',
@@ -38,7 +50,12 @@ type Family = (typeof families)[number]
 type Target = (typeof targets)[number]
 export type Options = { family: Family; target: Target; list: boolean; profile?: string }
 type Command = { executable: string; args: string[]; cwd: string; env: NodeJS.ProcessEnv }
-export type Plan = { family: Family; target: Target; files: string[]; commands: Command[] }
+export type Plan = {
+  family: Family
+  target: Target | 'webapp'
+  files: string[]
+  commands: Command[]
+}
 
 export const webappRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -47,7 +64,8 @@ export function parseOptions(args: string[]): Options {
   const family = remaining.shift()
   if (!families.includes(family as Family))
     throw new Error(`Famille attendue : ${families.join(', ')}`)
-  let target = process.env.GD_TARGET || 'showcase-immobilier'
+  const wholeWebapp = isDuplicationMode(family)
+  let target = wholeWebapp ? 'showcase-immobilier' : process.env.GD_TARGET || 'showcase-immobilier'
   let list = false
   let profile: string | undefined
   while (remaining.length) {
@@ -56,8 +74,10 @@ export function parseOptions(args: string[]): Options {
     else if (arg === '--target' || arg === '--profile') {
       const value = remaining.shift()
       if (!value || value.startsWith('-')) throw new Error(`Valeur absente pour ${arg}`)
-      if (arg === '--target') target = value
-      else profile = value
+      if (arg === '--target') {
+        if (wholeWebapp) throw new Error('Ce contrôle examine la webapp sans cible')
+        target = value
+      } else profile = value
     } else throw new Error(`Argument inconnu : ${arg}`)
   }
   if (!targets.includes(target as Target)) throw new Error(`Cible inconnue : ${target}`)
@@ -123,14 +143,15 @@ const conventionScripts: Partial<Record<Family, string>> = {
 
 export function buildPlan(options: Options, root = webappRoot, files = projectFiles(root)): Plan {
   const { family, target } = options
-  const env = { GD_TARGET: target, VERIFY_FAMILY: family }
+  const wholeWebapp = isDuplicationMode(family)
+  const env = { VERIFY_FAMILY: family, ...(wholeWebapp ? {} : { GD_TARGET: target }) }
   const command = (args: string[], cwd = root, executable = process.execPath): Command => ({
     executable,
     args,
     cwd,
     env,
   })
-  const plan: Plan = { family, target, files: [], commands: [] }
+  const plan: Plan = { family, target: wholeWebapp ? 'webapp' : target, files: [], commands: [] }
   if (family === 'unit' || family === 'integration') {
     plan.files = nodeTestFiles(root, target, files).filter(
       (file) =>
@@ -224,11 +245,11 @@ export function buildPlan(options: Options, root = webappRoot, files = projectFi
     plan.commands.push(command(['--no-env-file', 'run', script], integrity, 'bun'))
   } else {
     const scripts: Partial<Record<Family, string>> = {
-      'functions-debug': 'source-quality',
-      duplicates: 'source-quality',
       'coverage-with-bun': 'coverage',
     }
-    const script = `scripts/quality/${scripts[family] ?? family}.ts`
+    const sourceQuality =
+      family === 'functions-debug' || family === 'duplicates' || isDuplicationMode(family)
+    const script = `scripts/quality/${sourceQuality ? 'source-quality' : (scripts[family] ?? family)}.ts`
     if (!existsSync(join(root, script)))
       throw new Error(`Famille non installée : ${family} (${script})`)
     plan.files = [script]
@@ -238,7 +259,7 @@ export function buildPlan(options: Options, root = webappRoot, files = projectFi
           '--no-env-file',
           'run',
           script,
-          ...(family === 'functions-debug' || family === 'duplicates' ? [family] : []),
+          ...(sourceQuality ? [family] : []),
           ...(family === 'coverage-with-bun' ? ['--with-bun'] : []),
           ...(options.profile ? ['--profile', options.profile] : []),
         ],
@@ -283,6 +304,9 @@ const explanations: Record<Family, string> = {
   'functions-debug':
     'Signale les fonctions et journaux suspects ; bloque les instructions debugger non exemptées.',
   duplicates: 'Signale les fragments similaires pour revue humaine.',
+  'duplicates-composables': 'Signale les fragments similaires entre composables.',
+  'duplicates-logic': 'Compare les composables, services et blocs script setup.',
+  'duplicates-templates': 'Compare les blocs template des composants Vue.',
   load: 'Mesure une charge locale bornée ; les erreurs bloquent, les latences sont informatives.',
   lighthouse: 'Audite les vraies pages SSR trois fois ; scores informatifs, erreurs bloquantes.',
   contracts: 'Compare deux générations isolées des contrats YAML locaux.',

@@ -1,8 +1,12 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
+import { parse } from 'vue/compiler-sfc'
+
 import {
+  classifySource,
   discoverApplicationFiles,
+  discoverApplicationPaths,
   selectApplicationFiles,
 } from '../../../codebase-integrity/commun/application-scope'
 import { findDuplicates } from '../../../codebase-integrity/domaines/qualite-code/scripts/verify-duplicates'
@@ -11,7 +15,7 @@ import {
   type DebuggerException,
 } from '../../../codebase-integrity/domaines/qualite-code/scripts/verify-functions-debug'
 
-import { webappRoot } from './run'
+import { isDuplicationMode, type DuplicationMode, webappRoot } from './run'
 
 export function evaluateSourceQuality(
   sources: Record<string, string>,
@@ -27,6 +31,65 @@ export function evaluateSourceQuality(
   }
 }
 
+const duplicationRoots = ['base', 'server', 'services', 'shared', 'dashboard', 'sites']
+
+function duplicationSource(path: string, mode: DuplicationMode) {
+  const segments = path.split('/')
+  if (segments[0] !== 'webapp' || !duplicationRoots.includes(segments[1])) return false
+  if (classifySource(path) !== 'source') return false
+  if (path.endsWith('.vue')) return mode !== 'duplicates-composables'
+  if (mode === 'duplicates-templates' || !/\.[jt]s$/.test(path)) return false
+  return (
+    segments.includes('composables') ||
+    (mode === 'duplicates-logic' && segments.includes('services'))
+  )
+}
+
+function readSource(imageRoot: string, path: string) {
+  const full = join(imageRoot, path)
+  if (!existsSync(full)) throw new Error(`Source absente de l’image : ${path}`)
+  return readFileSync(full, 'utf8')
+}
+
+function runTargetedDuplication(mode: DuplicationMode, root = webappRoot) {
+  const imageRoot = resolve(root, '..')
+  const repo = process.env.VERIFY_GIT_ROOT || imageRoot
+  const sources: Record<string, string> = {}
+  for (const path of discoverApplicationPaths(repo)) {
+    if (!duplicationSource(path, mode)) continue
+    const text = readSource(imageRoot, path)
+    if (!path.endsWith('.vue')) {
+      sources[path] = text
+      continue
+    }
+    const { descriptor, errors } = parse(text, { filename: path })
+    if (errors.length) throw new Error(`Composant Vue invalide (${path}) : ${errors.join('; ')}`)
+    const block = mode === 'duplicates-templates' ? descriptor.template : descriptor.scriptSetup
+    if (block) {
+      // Preserve source line numbers without introducing text into the compared fragment.
+      sources[path] = '\n'.repeat(block.loc.start.line - 1) + block.content
+    }
+  }
+  if (!Object.keys(sources).length) throw new Error('Périmètre de duplication vide')
+  const result = { findings: findDuplicates(sources, new Set(Object.keys(sources))), blocking: [] }
+  const directory = writeReport(root, mode, { mode, ...result })
+  for (const { first, firstLine, second, secondLine, lines } of result.findings) {
+    process.stdout.write(`${first}:${firstLine} ↔ ${second}:${secondLine} (${lines} lignes)\n`)
+  }
+  process.stdout.write(
+    `${result.findings.length} signalement(s), 0 erreur(s) bloquante(s). Rapport : ${directory}\n`,
+  )
+  return result
+}
+
+function writeReport(root: string, prefix: string, report: object) {
+  const output = join(root, '.tmp/quality/source-quality')
+  mkdirSync(output, { recursive: true })
+  const directory = mkdtempSync(join(output, `${prefix}-`))
+  writeFileSync(join(directory, 'summary.json'), JSON.stringify(report, null, 2) + '\n')
+  return directory
+}
+
 export function runSourceQuality(
   mode: 'functions-debug' | 'duplicates',
   target: string,
@@ -37,13 +100,7 @@ export function runSourceQuality(
   if (!selection.source.length) throw new Error('Périmètre applicatif vide')
   const imageRoot = resolve(root, '..')
   const read = (paths: string[]) =>
-    Object.fromEntries(
-      paths.map((path) => {
-        const full = join(imageRoot, path)
-        if (!existsSync(full)) throw new Error(`Source absente de l’image : ${path}`)
-        return [path, readFileSync(full, 'utf8')]
-      }),
-    )
+    Object.fromEntries(paths.map((path) => [path, readSource(imageRoot, path)]))
   const source = read(selection.source)
   const comparison = mode === 'duplicates' ? read(selection.comparison) : {}
   const allExceptions = JSON.parse(
@@ -64,13 +121,12 @@ export function runSourceQuality(
     exceptions,
     new Date().toISOString().slice(0, 10),
   )
-  const output = join(root, '.tmp/quality/source-quality')
-  mkdirSync(output, { recursive: true })
-  const directory = mkdtempSync(join(output, `${mode}-${target}-`))
-  writeFileSync(
-    join(directory, 'summary.json'),
-    JSON.stringify({ target, mode, ...result, exclusions: selection.excluded }, null, 2) + '\n',
-  )
+  const directory = writeReport(root, `${mode}-${target}`, {
+    target,
+    mode,
+    ...result,
+    exclusions: selection.excluded,
+  })
   process.stdout.write(
     `${result.findings.length} signalement(s), ${result.blocking.length} erreur(s) bloquante(s). Rapport : ${directory}\n`,
   )
@@ -98,9 +154,10 @@ export function runSourceQuality(
 if (import.meta.main) {
   try {
     const mode = process.argv[2]
-    if (mode !== 'functions-debug' && mode !== 'duplicates')
-      throw new Error('Mode de contrôle invalide')
-    runSourceQuality(mode, process.env.GD_TARGET || 'showcase-immobilier')
+    if (isDuplicationMode(mode)) runTargetedDuplication(mode)
+    else if (mode === 'functions-debug' || mode === 'duplicates')
+      runSourceQuality(mode, process.env.GD_TARGET || 'showcase-immobilier')
+    else throw new Error('Mode de contrôle invalide')
   } catch (error) {
     console.error(error)
     process.exitCode = 1

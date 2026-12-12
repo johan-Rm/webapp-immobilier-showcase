@@ -18,8 +18,10 @@ describe('catalogue public du lanceur', () => {
         const plan = buildPlan({ family, target, list: true })
         expect(plan.files.length).toBeGreaterThan(0)
         expect(plan.commands.length).toBeGreaterThan(0)
-        for (const command of plan.commands)
-          expect(command.env).toEqual({ GD_TARGET: target, VERIFY_FAMILY: family })
+        const expectedEnv = family.startsWith('duplicates-')
+          ? { VERIFY_FAMILY: family }
+          : { GD_TARGET: target, VERIFY_FAMILY: family }
+        for (const command of plan.commands) expect(command.env).toEqual(expectedEnv)
       }
   })
 })
