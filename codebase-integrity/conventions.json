@@ -329,7 +329,15 @@
           "mode": "revue humaine",
           "fichier": "codebase-integrity/domaines/qualite-code/scripts/verify-functions-debug.ts",
           "limite": "Métriques et journaux à relire ; seules les instructions debugger non exemptées bloquent. Les journaux indirects peuvent échapper à la détection."
-        },
+        }
+      ]
+    },
+    {
+      "id": "application-duplication",
+      "nom": "Duplication de code applicatif",
+      "domaine": "qualite",
+      "source": "docs/10.conventions-techniques/webapp/README.md#duplication-de-code-applicatif",
+      "controles": [
         {
           "id": "application-duplicates",
           "etat": "implémenté",

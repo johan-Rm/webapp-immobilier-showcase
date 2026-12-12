@@ -81,7 +81,7 @@ Réponse « oui » à la confirmation du seuil pour les trois modes : **10 ligne
         "webapp/scripts/quality/run.ts",
         "docs/10.conventions-techniques/webapp/README.md"
       ],
-      "convention": "docs/10.conventions-techniques/webapp/README.md#qualité-applicative-par-cible",
+      "convention": "docs/10.conventions-techniques/webapp/README.md#duplication-de-code-applicatif",
       "controles": [
         "codebase-integrity/domaines/qualite-code/tests/verify-duplicates.vitest.ts",
         "webapp/scripts/quality/source-quality.vitest.ts"

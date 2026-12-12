@@ -73,6 +73,9 @@ function runTargetedDuplication(mode: DuplicationMode, root = webappRoot) {
   if (!Object.keys(sources).length) throw new Error('Périmètre de duplication vide')
   const result = { findings: findDuplicates(sources, new Set(Object.keys(sources))), blocking: [] }
   const directory = writeReport(root, mode, { mode, ...result })
+  for (const { first, firstLine, second, secondLine, lines } of result.findings) {
+    process.stdout.write(`${first}:${firstLine} ↔ ${second}:${secondLine} (${lines} lignes)\n`)
+  }
   process.stdout.write(
     `${result.findings.length} signalement(s), 0 erreur(s) bloquante(s). Rapport : ${directory}\n`,
   )

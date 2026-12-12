@@ -6,12 +6,13 @@
 - Couche : devops
 - Branche : `demands/DEM-042-duplication-webapp`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-042-duplication-webapp`
-- État : prête à implémenter
+- État : implémentée, accord humain sur le diff
 - Dépendances : [OPS-149](OPS-149-cibler-corpus-duplication.md) — modes et résultats disponibles avant intégration Make.
 
 ## Chemins autorisés
 
 - `infra/make/Makefile.dev`
+- `webapp/scripts/quality/source-quality.ts` (rendu des signalements ciblés uniquement)
 - `codebase-integrity/commun/check_presentation.py`
 - `codebase-integrity/commun/check_catalog.py`
 - `codebase-integrity/domaines/fiabilite-verifications/tests/test_check_presentation.py`
@@ -35,6 +36,13 @@
 - Vérifier les tests ciblés du catalogue, de la garde des noms et de la présentation ; vérifier que le manuel liste les trois entrées sans lancer de test et que l'ancien nom ne figure plus parmi les entrées actives.
 - Consigner la preuve des sorties console et du rapport. Faire vérifier par l'humain les trois commandes avec `VERBOSE=1` sur les vraies sources ; ne pas assimiler cette recette à un résultat acquis.
 
+## Réalisation et preuves observées
+
+- Trois cibles publiques Make et trois entrées du catalogue ; ancienne cible refusée par Make, sans alias ni agrégat. Les entrées ciblées ignorent cible et profil ; workflows CI et commande Bun historique inchangés.
+- Image de vérification propre au worktree construite avec `make checks-prepare VERBOSE=1`. Trois exécutions réelles avec `VERBOSE=1 GD_TARGET=invalid PROFILE=mobile` : codes 0, respectivement 0, 63 et 91 signalements, aucun bloquant. Les sorties détaillées comportent 63 et 91 lignes de paires ; les trois `summary.json` concordent (composables `ZCJI8H`, logique `eSJRcA`, templates `KW2cJ0`).
+- Tests Python de catalogue et présentation : 30 succès ; garde des noms : 7 succès. Vérification du registre et `make conventions-tests-docs` réussis ; deux références globales de skills absentes signalées à titre informatif. `git diff --check` réussi.
+- Ni recette humaine ni CI GitHub exécutées à ce stade. Le manuel local a été vérifié ; le contenu exact de la PR #38 n’a pas été vérifié.
+
 ## Verdict et commits
 
-Aucun verdict humain ni commit à cette étape.
+Verdict humain « validé » sur le lot OPS-150 présenté, autorisant son commit initial uniquement ; ne vaut pas validation finale de DEM-042.

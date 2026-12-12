@@ -84,9 +84,20 @@ META = {
         'Vérifie le registre, les règles documentaires et les références du rappel des agents.',
         'Git et Python 3 ; documents et registre du dépôt.',
     ),
-    'conventions-tests-duplicates': Control(
-        'Code', 'Conventions', 'Fragments similaires', 'Analyse textuelle', 'Signalements à relire',
-        'Signale les fragments similaires entre sources de la cible, code partagé et autres cibles.',
+    'conventions-tests-webapp-code-duplication-composables': Control(
+        'Code', 'Conventions', 'Composables', 'Analyse textuelle', 'Signalements à relire',
+        'Compare les fichiers JavaScript et TypeScript des composables de la webapp.',
+        CHECK_IMAGE,
+    ),
+    'conventions-tests-webapp-code-duplication-logic': Control(
+        'Code', 'Conventions', 'Logique applicative', 'Analyse textuelle', 'Signalements à relire',
+        'Compare les composables, les services et les blocs script setup de la webapp.',
+        CHECK_IMAGE,
+    ),
+    'conventions-tests-webapp-code-duplication-templates': Control(
+        'Code', 'Conventions', 'Templates Vue', 'Analyse textuelle', 'Signalements à relire',
+        'Compare les blocs template des composants Vue de la webapp.',
+        CHECK_IMAGE,
     ),
     'conventions-tests-frontend': Control(
         'Frontend', 'Conventions', 'Structure et marqueurs', 'AST Vue / TypeScript', 'Erreurs bloquantes ; warnings à relire',
@@ -351,9 +362,12 @@ def lighthouse_scores(log, target, profile, color):
 
 def run(command, argv, env=None, report_root=None):
     env = dict(os.environ if env is None else env)
-    target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers')
-              else env.get('GD_TARGET') or 'showcase-immobilier')
-    profile = env.get('PROFILE', '')
+    if command.startswith('conventions-tests-webapp-code-duplication-'):
+        target, profile = 'webapp', ''
+    else:
+        target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers')
+                  else env.get('GD_TARGET') or 'showcase-immobilier')
+        profile = env.get('PROFILE', '')
     control = META[command]
     color = supports_color(sys.stdout, env)
     verbose = env.get('VERBOSE') == '1'
