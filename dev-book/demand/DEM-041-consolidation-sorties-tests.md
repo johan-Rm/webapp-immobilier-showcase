@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session intervenante : `825ad2d2-95f0-4bc0-99da-231b9ab5534e` (analyse et préparation des cartes).
-- État : découpée
+- État : implémentée
 - Branche : `demands/DEM-041-consolidation-sorties-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-041-consolidation-sorties-tests`
 - Base : `f0148b1d9f90cfb0814d73230061973f547bdd3b` (`develop` local).
@@ -57,7 +57,16 @@ Recommandation : structurer les comptages et diagnostics des producteurs interne
 
 ## Vérification et livraison
 
-Aucun test ni contrôle exécuté à cette étape. Aucun verdict d’implémentation, commit ou PR.
+Les quatre cartes sont implémentées et leurs diffs ont été explicitement validés avant leur commit local. Les preuves automatisées détaillées figurent dans les cartes ; elles ne valent pas verdict d’ensemble.
+
+| Carte | Commit local de réalisation | Verdict sur le diff |
+| --- | --- | --- |
+| OPS-145 | `b433e6d5` | Validé |
+| OPS-146 | `459667d7` | Validé |
+| OPS-147 | `256c67a4` | Validé |
+| OPS-148 | Commit local `test(OPS-148)` qui clôt cette matrice | Validé |
+
+La vérification humaine de la demande et la recette complète restent à faire. Aucune PR créée.
 
 ## Déclaration de contribution
 

@@ -1,3 +1,8 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+
 import { describe, expect, it } from 'vitest'
 
 import { diagnosticLimit } from '../../../commun/console-context'
@@ -101,4 +106,36 @@ describe('signalement du seuil des composables', () => {
     expect(findings[0].message).toContain('comptage incomplet')
     expect(solidExitCode(findings)).toBe(0)
   })
+})
+
+it('restitue ensemble l’erreur et l’avertissement SOLID sans modifier le rapport', () => {
+  const root = mkdtempSync(join(tmpdir(), 'solid-presentation-'))
+  try {
+    execFileSync('git', ['init', '-q', root])
+    const app = join(root, 'webapp')
+    const composables = join(app, 'sites/client-a/app/composables')
+    mkdirSync(composables, { recursive: true })
+    writeFileSync(join(composables, 'useBad.ts'), 'export function useBad( {')
+    writeFileSync(
+      join(composables, 'useLarge.ts'),
+      'export function useLarge() { return {a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9} }',
+    )
+    const run = (verbose: string) =>
+      spawnSync('bun', [resolve(import.meta.dirname, '../scripts/verify-solid.ts')], {
+        encoding: 'utf8',
+        env: { ...process.env, AIDE_WEBAPP_ROOT: app, AIDE_GIT_ROOT: root, VERBOSE: verbose },
+      })
+    const report = join(app, '.tmp/quality/solid.json')
+    const concise = run('0')
+    const expected = readFileSync(report, 'utf8')
+    const verbose = run('1')
+    expect(concise.status).toBe(1)
+    expect(verbose.status).toBe(concise.status)
+    expect(readFileSync(report, 'utf8')).toBe(expected)
+    expect(concise.stdout).not.toContain('useLarge.ts')
+    expect(verbose.stdout).toMatch(/Erreurs à corriger :[\s\S]*useBad\.ts/)
+    expect(verbose.stdout).toMatch(/Avertissements à relire :[\s\S]*useLarge\.ts/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })

@@ -6,6 +6,8 @@
 
 Les [conventions du socle](../10.conventions-techniques/base/README.md) portent les règles communes de Nuxt. Les [conventions de l’application web](../10.conventions-techniques/webapp/README.md) portent la qualité du code au-delà du frontend et l’audit des dépendances. Les [conventions d’exécution des contrôles](../10.conventions-techniques/infra/README.md#exécution-des-contrôles-du-projet) définissent les familles, les prérequis et les garanties de restitution. Le [contrat documentaire](../10.conventions-techniques/docs/README.md) décrit la structure des sources.
 
+Pour examiner les détails d’un contrôle enveloppé par Make, passer `VERBOSE=1`. Les garanties et les exceptions relèvent des conventions d’exécution ci-dessus.
+
 La documentation explique les règles sans les recopier. La [recette de livraison](../../TEST.md) regroupe les commandes de vérification.
 
 Consulter le manuel des contrôles avec `make codebase-integrity`, ou l’inventaire par domaine avec `make codebase-integrity VIEW=domains`. Ces deux vues n’exécutent aucun contrôle. `make integrity-domains` reste disponible pour consulter le même inventaire ; un domaine sans convention recensée n’est pas évalué par cette vue.
