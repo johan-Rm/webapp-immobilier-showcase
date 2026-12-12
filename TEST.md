@@ -43,6 +43,7 @@ make conventions-tests-webapp-code-duplication-templates VERBOSE=1
 
 # 4. Tests internes
 make internal-tests-verifiers
+make internal-tests-unit GD_TARGET=showcase-immobilier
 make internal-tests-mutation GD_TARGET=showcase-immobilier
 
 # 5. Tests runtime
