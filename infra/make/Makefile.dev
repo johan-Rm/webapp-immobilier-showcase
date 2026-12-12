@@ -96,7 +96,7 @@ quality-generate-schemas:
 	$(DOCKER_RUN) bun run scripts/run-schema-hook.mjs
 
 _output-conventions-tests-frontend:
-	$(call run-integrity-control,codebase-integrity/domaines/qualite-code/scripts/verify-frontend-conventions.ts)
+	$(call run-integrity-control,codebase-integrity/domaines/qualite-code/scripts/verify-frontend-conventions.ts,-e VERBOSE)
 
 
 dev-content-sync:
@@ -205,7 +205,7 @@ define run-control
 	@mkdir -p webapp/.tmp/quality/console-tmp
 	@image=$$($(CHECKS_COMPOSE) config --format json | python3 -c 'import sys,json; c=json.load(sys.stdin); print(c["services"]["verify"].get("image") or c["name"]+"-verify")') || exit 2; \
 	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image des contrôles absente ou Docker indisponible : lancer make checks-prepare."; exit 2; }
-	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm verify $(1) --target $(if $(GD_TARGET),$(GD_TARGET),showcase-immobilier) $(if $(PROFILE),--profile $(PROFILE),)
+	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm $(2) verify $(1) --target $(if $(GD_TARGET),$(GD_TARGET),showcase-immobilier) $(if $(PROFILE),--profile $(PROFILE),)
 
 endef
 
@@ -259,10 +259,10 @@ _output-internal-tests-mutation-extended:
 	@printf '%s\n' 'INACTIF — Mutation étendue suspendue en raison de sa durée ; aucun test exécuté.'
 
 _output-conventions-tests-functions:
-	$(call run-control,functions-debug)
+	$(call run-control,functions-debug,-e VERBOSE)
 
 _output-conventions-tests-duplicates:
-	$(call run-control,duplicates)
+	$(call run-control,duplicates,-e VERBOSE)
 
 .PHONY: runtime-tests-load
 _output-runtime-tests-load:
@@ -278,7 +278,7 @@ _output-conventions-tests-contracts:
 
 .PHONY: conventions-tests-architecture
 _output-conventions-tests-architecture:
-	$(call run-control,architecture)
+	$(call run-control,architecture,-e VERBOSE)
 
 .PHONY: third-party-tests-lint
 _output-third-party-tests-lint:
@@ -567,7 +567,7 @@ conventions-tests-solid:
 	@python3 -B codebase-integrity/commun/check_presentation.py conventions-tests-solid -- $(MAKE) --no-print-directory _output-conventions-tests-solid
 
 _output-conventions-tests-solid:
-	$(call run-control,solid)
+	$(call run-control,solid,-e VERBOSE)
 
 .PHONY: runtime-tests-saas-api-load _output-runtime-tests-saas-api-load
 runtime-tests-saas-api-load:

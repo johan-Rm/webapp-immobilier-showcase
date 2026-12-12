@@ -394,11 +394,18 @@ function report(violations: Violation[]): void {
     )
   }
   process.stdout.write(`  ${exemptions.length} exceptions temporaires explicites.\n`)
-  const displayed = errors.length
-    ? errors.slice(0, diagnosticLimit(errors.length))
-    : warnings.slice(0, diagnosticLimit(warnings.length))
-  for (const v of displayed) {
-    process.stdout.write(`  ${rel(v.file)} [${v.rule}]\n    ${v.message}\n`)
+  const verbose = process.env.VERBOSE === '1'
+  const groups = verbose ? [errors, warnings] : [errors.length ? errors : warnings]
+  for (const group of groups) {
+    if (!group.length) continue
+    if (verbose) {
+      const heading = group === errors ? 'Erreurs à corriger' : 'Avertissements à relire'
+      process.stdout.write(`${heading} :\n`)
+    }
+    const displayed = verbose ? group : group.slice(0, diagnosticLimit(group.length))
+    for (const v of displayed) {
+      process.stdout.write(`  ${rel(v.file)} [${v.rule}]\n    ${v.message}\n`)
+    }
   }
   process.stdout.write(
     '\n' +

@@ -6,11 +6,12 @@
 - Couche : devops
 - Branche : `demands/DEM-041-consolidation-sorties-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-041-consolidation-sorties-tests`
-- État : prête
+- État : implémentée
 - Dépendances : [OPS-145](OPS-145-presentation-commune.md)
 
 ## Chemins autorisés
 
+- `infra/make/Makefile.dev` (propagation de `VERBOSE` aux cinq seules cibles de la carte)
 - `codebase-integrity/domaines/qualite-code/scripts/verify-frontend-conventions.ts`
 - `codebase-integrity/domaines/qualite-code/scripts/verify-solid.ts`
 - `webapp/scripts/quality/architecture.ts`
@@ -26,12 +27,17 @@
 
 ## Réalisation et preuves
 
-À produire : Comparer console, rapports et codes sur des cas mixtes, dont un doublon à deux emplacements et un import non résolu distinct d’une violation.
+- En mode verbeux, Frontend annonce les erreurs et avertissements détaillés ; SOLID affiche les deux groupes et garde les exemptions distinctes. Architecture distingue les violations des imports non résolus. Fonctions affiche le chemin, la ligne, la règle, la mesure si disponible et le statut des exceptions ; Duplication affiche les deux emplacements et le nombre de lignes.
+- Les autres producteurs recensés restent inchangés : types, images, sections Vue, responsabilités, logique métier, gardes, services, qualité et Contrats. Aucun algorithme, seuil ni format de rapport n’a changé.
+- Frontend et SOLID : cas mixtes jetables validés, mêmes rapports et code 1 dans les deux modes. Sur les sources locales, les deux commandes renvoient 0 dans les deux modes. Les 56 tests Vitest ciblés des vérificateurs passent.
+- Architecture : un graphe injecté permet de vérifier les catégories distinctes, les rapports identiques et les codes 0 (import seul) et 1 (violation et import). Le contrôle réel local n’a pas abouti faute de dependency-cruiser.
+- Fonctions et Duplication : exécutions locales dans les deux modes (code 0) ; rapports JSON identiques ; les 114 signalements Fonctions et les 161 doublons sont retrouvés dans la console verbeuse, emplacements et mesures inclus.
+- `make -n` confirme le passage de `VERBOSE` aux cinq cibles ; `git diff --check` est sans anomalie. La voie Docker n'a pas été exécutée ; les suites Vitest webapp n'ont pas démarré faute de configuration Nuxt générée dans le worktree.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Diff OPS-147 explicitement validé par l’humain le 12 décembre 2026 ; accord recueilli avant le commit local.
 
 ## Commits
 
-Aucun commit.
+Commit initial : celui qui introduit les diagnostics validés (`refactor(OPS-147)`).

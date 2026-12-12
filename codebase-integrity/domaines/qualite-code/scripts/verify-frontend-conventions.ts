@@ -77,16 +77,25 @@ export function runFrontendPolicy() {
   )
   say(paint('[3/3] RÉUSSI — Enregistrer le rapport détaillé', 32))
   say(`  Rapport complet : ${report}\n`)
+  const verbose = process.env.VERBOSE === '1'
   if (errors.length) {
     say(
       paint(
-        errors.length <= 8
+        verbose || errors.length <= 8
           ? 'Erreurs à corriger :'
           : 'Premières erreurs à corriger (3 affichées) :',
         31,
       ),
     )
-    for (const entry of errors.slice(0, diagnosticLimit(errors.length))) {
+    for (const entry of errors.slice(0, verbose ? errors.length : diagnosticLimit(errors.length))) {
+      say(`  ${entry.file}:${entry.line}`)
+      say(`    ${entry.message} [${entry.rule}]`)
+    }
+    say('')
+  }
+  if (verbose && warnings.length) {
+    say('Avertissements à relire :')
+    for (const entry of warnings) {
       say(`  ${entry.file}:${entry.line}`)
       say(`    ${entry.message} [${entry.rule}]`)
     }
