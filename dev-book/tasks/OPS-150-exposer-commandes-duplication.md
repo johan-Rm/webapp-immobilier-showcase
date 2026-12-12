@@ -1,0 +1,40 @@
+# OPS-150 — Exposer et documenter les trois commandes Make
+
+- Demande : [DEM-042](../demand/DEM-042-duplication-webapp.md)
+- Type : consolidation
+- Session de création : `8a587759-f0ff-4f58-a773-d2e8236c83cb`
+- Couche : devops
+- Branche : `demands/DEM-042-duplication-webapp`
+- Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-042-duplication-webapp`
+- État : prête à implémenter
+- Dépendances : [OPS-149](OPS-149-cibler-corpus-duplication.md) — modes et résultats disponibles avant intégration Make.
+
+## Chemins autorisés
+
+- `infra/make/Makefile.dev`
+- `codebase-integrity/commun/check_presentation.py`
+- `codebase-integrity/commun/check_catalog.py`
+- `codebase-integrity/domaines/fiabilite-verifications/tests/test_check_presentation.py`
+- `codebase-integrity/domaines/fiabilite-verifications/tests/test_check_catalog.py`
+- `codebase-integrity/domaines/fiabilite-verifications/scripts/check_runtime_names.py`
+- `codebase-integrity/domaines/fiabilite-verifications/tests/test_runtime_names.py`
+- `codebase-integrity/conventions.json`
+- `TEST.md`
+- `docs/10.conventions-techniques/webapp/README.md`
+- `dev-book/demand/DEM-042-duplication-webapp.md`
+- `dev-book/tasks/OPS-150-exposer-commandes-duplication.md`
+
+## Résultat et critères
+
+- Publier exactement les trois cibles Make confirmées, sans `GD_TARGET`, sans commande globale et sans alias pour `conventions-tests-duplicates`.
+- Avec `VERBOSE=1`, afficher chaque paire avec ses deux chemins et lignes ; conserver le rapport machine et la présentation commune. Ne rendre aucun signalement bloquant. Reprendre le contrat de DEM-041 si déjà disponible, sans étendre cette demande à sa réintégration.
+- Aligner le manuel consultatif `make codebase-integrity`, les références actives du registre, la convention de revue des duplications et la recette de `TEST.md`. Préserver l'explication du mode historique CI, les historiques et les workflows.
+
+## Réalisation et preuves attendues
+
+- Vérifier les tests ciblés du catalogue, de la garde des noms et de la présentation ; vérifier que le manuel liste les trois entrées sans lancer de test et que l'ancien nom ne figure plus parmi les entrées actives.
+- Consigner la preuve des sorties console et du rapport. Faire vérifier par l'humain les trois commandes avec `VERBOSE=1` sur les vraies sources ; ne pas assimiler cette recette à un résultat acquis.
+
+## Verdict et commits
+
+Aucun verdict humain ni commit à cette étape.

@@ -50,7 +50,7 @@ export function selectApplicationFiles(files: string[], target: string) {
   return { target, source, comparison, excluded }
 }
 
-export function discoverApplicationFiles(root: string, target: string) {
+export function discoverApplicationPaths(root: string) {
   const output = execFileSync(
     'git',
     [
@@ -65,8 +65,9 @@ export function discoverApplicationFiles(root: string, target: string) {
     ],
     { cwd: root, encoding: 'utf8' },
   )
-  return selectApplicationFiles(
-    output.split('\0').filter((path) => path && existsSync(join(root, path))),
-    target,
-  )
+  return output.split('\0').filter((path) => path && existsSync(join(root, path)))
+}
+
+export function discoverApplicationFiles(root: string, target: string) {
+  return selectApplicationFiles(discoverApplicationPaths(root), target)
 }
