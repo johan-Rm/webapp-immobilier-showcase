@@ -27,11 +27,20 @@ PROFILES = {
 }
 
 
+TEST_GROUPS = {
+    'tests-python': 'Vérifier les outils Python sur des cas conformes et non conformes',
+    'tests-typescript': 'Vérifier avec Vitest les règles TypeScript et leurs exceptions',
+    'tests-bun': 'Vérifier avec Bun les sections Vue et le placement des types',
+}
+
+
 def run(profile, command):
     if profile == 'tests-typescript' and os.environ.get('VERBOSE') == '1':
         command = [*command, '--reporter=verbose']
     # Le présentateur parent capture déjà le journal complet et gère le contexte.
     if os.environ.get('VERBOSE') == '1' and os.environ.get('CHECK_PRESENTATION_ACTIVE') == '1':
+        if profile in TEST_GROUPS:
+            print(f'Groupe de tests : {TEST_GROUPS[profile]}', flush=True)
         try:
             if profile == 'conventions' and '--env-file' in command:
                 index = command.index('--env-file') + 1

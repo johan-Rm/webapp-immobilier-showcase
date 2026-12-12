@@ -129,6 +129,45 @@ class PresentationTest(unittest.TestCase):
                 self.assertIn('detail-unique', Path(result['log']).read_text())
                 self.assertIn('erreur-unique', Path(result['log']).read_text())
 
+    def test_named_groups_native_totals_and_informative_warning_summary(self):
+        cases = (
+            ('conforme', 0, ['Total : 2 tests', 'Tests  3 passed (3)', 'Ran 4 tests across 1 file.'], ''),
+            ('avertissement', 0, ['1 avertissement à relire.'], '1 avertissement à relire'),
+            ('mixte', 7, ['erreur bloquante', '2 avertissements à relire ; 3 exemptions explicites.'],
+             '2 avertissements à relire'),
+            ('exemption', 0, ['0 avertissement à relire ; 1 exemption explicite.'], ''),
+        )
+        for name, code, details, warning in cases:
+            for color in (False, True):
+                with self.subTest(name=name, color=color), tempfile.TemporaryDirectory() as directory:
+                    lines = ['Groupe de tests : Vérifier les exemples', 'premier détail', *details]
+                    env = {'VERBOSE': '1', 'TERM': 'xterm'}
+                    if not color:
+                        env['NO_COLOR'] = '1'
+                    payload = '\n'.join(lines)
+                    argv = [sys.executable, '-c', f'print({payload!r}); raise SystemExit({code})']
+                    output = io.StringIO()
+                    with redirect_stdout(output), patch.object(output, 'isatty', return_value=True):
+                        result = presentation.run('internal-tests-verifiers', argv, env, directory)
+                    screen = output.getvalue()
+                    plain = presentation.ANSI.sub('', screen)
+                    self.assertEqual(result['exit_code'], code)
+                    self.assertEqual(plain.count('TESTS — Vérifier les exemples'), 1)
+                    self.assertIn('premier détail\n', plain)
+                    totals = [line for line in plain.splitlines()
+                              if line.startswith(('Total :', 'Tests  ', 'Ran '))]
+                    self.assertEqual(totals, details if name == 'conforme' else [])
+                    if color:
+                        for total in totals:
+                            self.assertIn(presentation.paint(total, 'brand', True), screen)
+                    else:
+                        self.assertEqual(screen, plain)
+                    summaries = [line for line in plain.splitlines() if line.startswith('AVERTISSEMENTS —')]
+                    self.assertEqual(summaries, ['AVERTISSEMENTS — ' + warning] if warning else [])
+                    if warning and color:
+                        self.assertIn(presentation.ORANGE + summaries[0], screen)
+                    self.assertEqual(Path(result['log']).read_text(), '\n'.join(lines) + '\n')
+
     def test_verifier_modes_propagate_environment_and_preserve_results(self):
         for verbose in ('0', '1'):
             for status in (0, 7):

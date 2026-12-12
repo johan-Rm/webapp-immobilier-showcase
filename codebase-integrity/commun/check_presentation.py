@@ -278,6 +278,15 @@ META = {
 }
 
 ANSI = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
+# Les producteurs peuvent annoncer un groupe, un total réel et des avertissements
+# informatifs ; les lignes non reconnues restent des diagnostics.
+TEST_GROUP = 'Groupe de tests : '
+TEST_TOTAL = re.compile(
+    r'(?:Total : \d+ tests?\.?|Ran \d+ tests? (?:in|across) .+|Tests\s+.+ \(\d+\))'
+)
+TEST_WARNINGS = re.compile(r'(\d+) avertissements? à relire(?:\s*[.;].*)?')
+ORANGE = '\x1b[38;2;255;165;0m'
+
 
 
 def precondition(command, env):
@@ -348,9 +357,37 @@ def run(command, argv, env=None, report_root=None):
     control = META[command]
     color = supports_color(sys.stdout, env)
     verbose = env.get('VERBOSE') == '1'
+    grouped = verbose and (command.startswith('conventions-tests-') or command in (
+        'internal-tests-demand-management', 'internal-tests-verifiers',
+    ))
+    group_started = False
+    informative = []
     context = f'{command} | {target}' + (f' | {profile}' if profile else '')
     def say(status, message, tone='blue'):
         print(paint(f'[{context}] {status} — {message}', tone, color), flush=True)
+    def relay_line(line):
+        nonlocal group_started
+        line = ANSI.sub('', line)
+        if not grouped:
+            say('OUTIL', line, 'gray')
+            return
+        if line.startswith(TEST_GROUP) and line[len(TEST_GROUP):].strip():
+            say('TESTS', line[len(TEST_GROUP):], 'gray')
+            group_started = True
+            return
+        total = TEST_TOTAL.fullmatch(line.strip())
+        if not group_started and line.strip():
+            say('TESTS', control.subject, 'gray')
+            group_started = True
+        if total:
+            print(paint(line, 'brand', color), flush=True)
+        else:
+            print(paint(line, 'gray', color) if line else '', flush=True)
+        warning = TEST_WARNINGS.fullmatch(line.strip())
+        if warning and int(warning[1]):
+            count = int(warning[1])
+            informative.append(f'{count} avertissement{"s" if count != 1 else ""} à relire')
+
     print('\n' + paint('═' * 88, 'brand', color), flush=True)
     print(paint(f'NOM — make {command}', 'brand', color), flush=True)
     print()
@@ -389,9 +426,9 @@ def run(command, argv, env=None, report_root=None):
                     lines = pending.split('\n')
                     pending = lines.pop()
                     for line in lines:
-                        say('OUTIL', ANSI.sub('', line), 'gray')
+                        relay_line(line)
                     if final and pending:
-                        say('OUTIL', ANSI.sub('', pending), 'gray')
+                        relay_line(pending)
                         pending = ''
                 heartbeat = time.monotonic()
                 child = subprocess.Popen(argv, cwd=ROOT, env=child_env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
@@ -431,8 +468,9 @@ def run(command, argv, env=None, report_root=None):
                 say('INFO', line.strip(), 'yellow')
     # Pas de total d’avertissements inventé à partir des logs des fixtures.
     warnings = [line.strip() for line in raw.splitlines() if re.search(r'\d+ (avertissements à relire|garde\(s\).*revue|occurrence\(s\).*revue)', line)]
-    for line in dict.fromkeys(warnings):
-        say('À RELIRE', line, 'yellow')
+    if not grouped:
+        for line in dict.fromkeys(warnings):
+            say('À RELIRE', line, 'yellow')
     elapsed = round(time.monotonic() - start, 2)
     say('BILAN ' + state, f'{elapsed:.1f} s ; code {code}', 'green' if code == 0 else 'yellow' if missing or interrupted else 'red')
     if command == 'runtime-tests-lighthouse' and code == 0:
@@ -442,9 +480,12 @@ def run(command, argv, env=None, report_root=None):
             say('INFO', 'Scores médians indisponibles dans le rapport Lighthouse courant.', 'gray')
         else:
             print('\n' + '\n\n'.join(blocks) + '\n', flush=True)
-    if warnings:
+    if warnings and not grouped:
         say('AVERTISSEMENTS', 'Signalements à relire ; décompte global non consolidé.', 'yellow')
     say('RAPPORT', str(log), 'gray')
+    if informative:
+        summary = 'AVERTISSEMENTS — ' + ' ; '.join(dict.fromkeys(informative))
+        print(f'{ORANGE}{summary}\x1b[0m' if color else summary, flush=True)
     result = {'command': command, 'target': target, 'profile': profile, 'status': state, 'exit_code': code,
               'duration_seconds': elapsed, 'log': str(log), 'warning_count': None,
               'reason': missing, 'timestamp': datetime.now(timezone.utc).isoformat()}

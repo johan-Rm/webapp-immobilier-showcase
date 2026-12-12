@@ -52,6 +52,8 @@ make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=mobile
 ```
 
+Pour vérifier la restitution détaillée, ajouter `VERBOSE=1` aux commandes de gestion des demandes, de tests de vérificateurs et de conventions concernées, sans modifier la cible ni les prérequis. Par exemple : `make conventions-tests-frontend GD_TARGET=showcase-immobilier VERBOSE=1`.
+
 ## Où sont écrits les tests et les contrôles ?
 
 Pour la cible Showcase, les numéros entre crochets correspondent aux blocs du terminal 2.

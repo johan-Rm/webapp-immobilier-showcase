@@ -74,6 +74,23 @@ export function runSourceQuality(
   process.stdout.write(
     `${result.findings.length} signalement(s), ${result.blocking.length} erreur(s) bloquante(s). Rapport : ${directory}\n`,
   )
+  if (process.env.VERBOSE === '1') {
+    for (const finding of result.findings) {
+      if ('first' in finding) {
+        process.stdout.write(
+          `  ${finding.first}:${finding.firstLine} ↔ ${finding.second}:${finding.secondLine} (${finding.lines} lignes)\n`,
+        )
+        continue
+      }
+      const location = `${finding.path}:${finding.line}`
+      const measure = finding.value === undefined ? '' : ` : ${finding.value}`
+      const status =
+        'exceptions' in result && result.exceptions?.includes(location)
+          ? ' (exception explicite)'
+          : ''
+      process.stdout.write(`  ${location} [${finding.rule}]${measure}${status}\n`)
+    }
+  }
   if (result.blocking.length) process.exitCode = 1
   return result
 }

@@ -130,8 +130,15 @@ export function runArchitecture(appRoot = root): number {
   say(
     `Architecture services : ${result.entryModules} entrées, ${result.summary.modules} modules, ${result.summary.dependencies} dépendances, ${result.summary.violations.length} violations, ${result.summary.unresolved.length} imports non résolus.`,
   )
-  for (const issue of result.summary.unresolved.slice(0, 8))
-    say(`À examiner : ${issue.from} → ${issue.module}`)
+  const verbose = process.env.VERBOSE === '1'
+  if (verbose && result.summary.violations.length) {
+    say('Violations à corriger :')
+    for (const issue of result.summary.violations)
+      say(`  ${issue.from} → ${issue.to} [${issue.rule.name}]`)
+  }
+  if (verbose && result.summary.unresolved.length) say('Imports non résolus à examiner :')
+  const unresolved = verbose ? result.summary.unresolved : result.summary.unresolved.slice(0, 8)
+  for (const issue of unresolved) say(`À examiner : ${issue.from} → ${issue.module}`)
   say(
     'Limites : imports explicites TypeScript, types compris ; pas de couverture des auto-imports Nuxt ou des templates Vue. Les imports non résolus sont exposés, sans nouvelle interdiction implicite.',
   )

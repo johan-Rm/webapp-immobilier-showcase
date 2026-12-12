@@ -29,6 +29,7 @@ def paint(text, color, enabled):
 
 
 def main():
+    verbose = os.environ.get('VERBOSE') == '1'
     colored = supports_color(sys.stdout, os.environ)
     def style(text, color):
         return paint(text, color, colored)
@@ -40,6 +41,8 @@ def main():
     print('Contexte : ' + str(ROOT) + '\n', flush=True)
     print(style('INFO — Applique les conventions du registre et des documents ; les tests des vérificateurs se lancent séparément avec make internal-tests-verifiers.', 'blue') + '\n', flush=True)
     for number, (title, explanation, script) in enumerate(STEPS, 1):
+        if verbose:
+            print(f'Groupe de tests : {explanation}', flush=True)
         print(style(f'[{number}/{total}] EN COURS — {title}', 'blue'), flush=True)
         print('  ' + style(explanation, 'gray'), flush=True)
         start = time.monotonic()
@@ -55,12 +58,13 @@ def main():
         status = 'RÉUSSI' if code == 0 else 'ÉCHEC'
         print('  ' + style(status, 'green' if code == 0 else 'red') + style(f' — {time.monotonic() - start:.1f} s', 'gray'), flush=True)
         for line in detail.splitlines():
-            if line.startswith('Information :'):
+            if verbose or line.startswith('Information :'):
                 print('  ' + line, flush=True)
         if code:
             failed.append(title)
             print('  Détails : ' + str(log), flush=True)
-            print('  ' + '\n  '.join(detail.splitlines() if len(detail.splitlines()) <= 8 else detail.splitlines()[:3]), flush=True)
+            if not verbose:
+                print('  ' + '\n  '.join(detail.splitlines() if len(detail.splitlines()) <= 8 else detail.splitlines()[:3]), flush=True)
         print(flush=True)
     print(style(f'Résultat : {total - len(failed)}/{total} étapes réussies.', 'red' if failed else 'green'), flush=True)
     if failed:
