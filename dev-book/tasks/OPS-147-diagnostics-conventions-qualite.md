@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-041-consolidation-sorties-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-041-consolidation-sorties-tests`
-- État : implémentée
+- État : validée
 - Dépendances : [OPS-145](OPS-145-presentation-commune.md)
 
 ## Chemins autorisés
@@ -37,6 +37,8 @@
 ## Verdict humain
 
 Diff OPS-147 explicitement validé par l’humain le 12 décembre 2026 ; accord recueilli avant le commit local.
+
+Verdict d’ensemble du 12 décembre 2026 : « validé ». OPS-147 est couverte par la validation de DEM-041 sur `cc8012c201c053981ce12213a79ac297b90ab2ea`, au commit de réalisation `256c67a45d478b91046fc5cbaafc2ced9f6fea18`. Les preuves par version figurent dans la demande.
 
 ## Commits
 

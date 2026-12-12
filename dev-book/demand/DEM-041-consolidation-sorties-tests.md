@@ -2,7 +2,7 @@
 
 - Type : consolidation
 - Session intervenante : `825ad2d2-95f0-4bc0-99da-231b9ab5534e` (analyse et préparation des cartes).
-- État : implémentée
+- État : validée
 - Branche : `demands/DEM-041-consolidation-sorties-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-041-consolidation-sorties-tests`
 - Base : `f0148b1d9f90cfb0814d73230061973f547bdd3b` (`develop` local).
@@ -61,12 +61,17 @@ Les quatre cartes sont implémentées et leurs diffs ont été explicitement val
 
 | Carte | Commit local de réalisation | Verdict sur le diff |
 | --- | --- | --- |
-| OPS-145 | `b433e6d5` | Validé |
-| OPS-146 | `459667d7` | Validé |
-| OPS-147 | `256c67a4` | Validé |
-| OPS-148 | Commit local `test(OPS-148)` qui clôt cette matrice | Validé |
+| OPS-145 | `b433e6d5a175ec4e3da1f193fd4831944471b53a` | Validé |
+| OPS-146 | `459667d7108b51d39dc5a0b61205e43534afaba4` | Validé |
+| OPS-147 | `256c67a45d478b91046fc5cbaafc2ced9f6fea18` | Validé |
+| OPS-148 | `7b2656f0a2be4fe4ebf6557c37fdebb21f898237` | Validé |
 
-La vérification humaine de la demande et la recette complète restent à faire. Aucune PR créée.
+**Verdict humain d’ensemble (12 décembre 2026) :** « validé » pour DEM-041 et les cartes OPS-145 à OPS-148 sur `cc8012c201c053981ce12213a79ac297b90ab2ea`.
+
+- Recette humaine : 26 contrôles réussis sur `c37aec3acf81548cdb937d9cc3310608efaf172a` avant le correctif de mise en forme.
+- Sur `cc8012c201c053981ce12213a79ac297b90ab2ea` : reconstruction des images et relance réussie des contrôles lint et format ; la recette complète n’a pas été relancée sur ce SHA. Le message d’OPS-148 a ensuite été complété avec `Demande : DEM-041` : nouveau SHA `7b2656f0a2be4fe4ebf6557c37fdebb21f898237`, arbre Git strictement identique.
+
+Aucune PR créée.
 
 ## Déclaration de contribution
 

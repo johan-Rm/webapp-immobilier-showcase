@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-041-consolidation-sorties-tests`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-041-consolidation-sorties-tests`
-- État : implémentée
+- État : validée
 - Dépendances : [OPS-146](OPS-146-sorties-tests-documentaires-aide.md), [OPS-147](OPS-147-diagnostics-conventions-qualite.md)
 
 ## Chemins autorisés
@@ -39,6 +39,8 @@
 ## Verdict humain
 
 Diff OPS-148 explicitement validé par l’humain le 12 décembre 2026 ; accord recueilli avant le commit local.
+
+Verdict d’ensemble du 12 décembre 2026 : « validé ». OPS-148 est couverte par la validation de DEM-041 sur `cc8012c201c053981ce12213a79ac297b90ab2ea`, au commit de réalisation `7b2656f0a2be4fe4ebf6557c37fdebb21f898237` (message corrigé uniquement, arbre identique au SHA validé). Les preuves par version figurent dans la demande.
 
 ## Commits
 
