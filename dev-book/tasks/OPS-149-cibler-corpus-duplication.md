@@ -43,3 +43,5 @@
 ## Verdict et commits
 
 Verdict humain « validé » sur le lot OPS-149 présenté, autorisant son commit initial uniquement ; ne vaut pas validation finale de DEM-042.
+
+Après présentation du rebase, l’humain a demandé explicitement « envoi la pr » pour la version `cd5446e18f32a5d028eca55fdd9095bf93e77701` (OPS-149 `ca430609`, OPS-150 `cd5446e1`). Cette décision autorise la publication vers `develop` ; elle ne constitue pas une attestation d’exécution humaine de la recette.
