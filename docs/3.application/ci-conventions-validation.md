@@ -32,6 +32,35 @@ Les workflows PR couvrent les trois cibles, avec installations verrouillées, te
 
 Les fixtures simulent les dépendances distantes ; elles ne prouvent ni le fonctionnement d’une API réelle ni la qualité du déploiement de production. Un workflow configuré n’est réputé exécuté qu’après observation de son résultat distant.
 
+## Rejouer la CI localement
+
+Depuis la racine du checkout ouvert, lancer la tâche **Lancer la CI locale (Docker)**
+dans VS Code ou Agents, ou exécuter `bash infra/scripts/run-local-ci.sh`.
+Prévoir Docker Compose, Bash, Python 3, curl, flock et setsid. Le script reconstruit
+l’image de contrôles, puis utilise des fixtures SSR isolées sans lancer la pile
+de développement ni charger un fichier d’environnement privé.
+
+| Workflow | Commandes Make rejouées | Portée |
+| --- | --- | --- |
+| Qualité | `third-party-tests-lint`, `third-party-tests-format`, `third-party-tests-types` | Trois cibles |
+| Qualité, contrôles transversaux | `conventions-tests-architecture`, `third-party-tests-security` | Dépôt |
+| Conventions | Contrôles `conventions-tests-*` du frontend, des types, images, composants, scripts, responsabilités, qualité, SOLID, gardes et services | Dépôt, sans matrice |
+| Conventions, qualité du code source | `conventions-tests-functions`, `conventions-tests-duplicates` | Trois cibles |
+| Tests internes | `internal-tests-unit`, `internal-tests-integration`, `conventions-tests-contracts`, `internal-tests-coverage` ; `internal-tests-components` pour le dashboard | Trois cibles, sauf composants |
+| Runtime | `checks-fixture-start` (build SSR), `runtime-tests-browser` (Chromium), `runtime-tests-load` (k6) | Trois cibles |
+| AIDE | `conventions-tests-docs`, `internal-tests-verifiers` | Dépôt |
+
+`internal-tests-demand-management` complète localement les contrôles du dépôt.
+Les règles de PR, dont le contrôle des messages avec la politique de la base,
+la publication des artefacts GitHub et SonarQube distant ne sont pas rejoués.
+
+Chaque lancement annonce un dossier unique sous `webapp/.tmp/quality/`, avec
+`run.log`, les journaux de démarrage et les rapports navigateur et charge
+produits. Deux lancements dans le même dossier ne partagent pas les rapports :
+le second est refusé avec un journal distinct. Le code de sortie affiché
+distingue réussite, échec et interruption. Les latences k6 restent informatives ;
+une erreur fonctionnelle, une fixture absente ou un échec navigateur bloque.
+
 ## Mesures à la demande
 
 - **Mutation pilote** : muter une fonction pure dans une copie temporaire isolée, avec ses tests directs. Les tests et les contrats générés ne sont pas mutés. Refuser des tests initiaux en échec et toute mesure vide, incomplète ou interrompue. Le rapport donne les mutants détectés, survivants et non couverts, les erreurs, la durée et les fichiers non mesurables. Préserver les sources, arrêter uniquement les processus du contrôle et garder le score informatif tant qu’aucun budget n’a été approuvé. La mutation étendue est inactive.

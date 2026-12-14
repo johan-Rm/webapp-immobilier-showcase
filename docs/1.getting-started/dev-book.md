@@ -20,7 +20,7 @@ Le dev-book conserve l’**historique des décisions**, les **preuves** et les *
 
 ### Usage des modèles
 
-Les modèles sont conservés dans les ressources du dev-book. Un **modèle** sert à préparer une demande ou une carte ; il ne constitue **ni une demande réelle ni un verdict**.
+Les modèles sont conservés dans le dossier `skills/references/` de la configuration Codex : `template_demand.md` pour les demandes et `template_task.md` pour les cartes. Un **modèle** sert à préparer une demande ou une carte ; il ne constitue **ni une demande réelle ni un verdict**.
 
 - Remplacer les **champs à renseigner** par des valeurs vérifiées.
 - Prévoir la **déclaration structurée de contribution** pour une demande de consolidation.
