@@ -88,6 +88,8 @@ services:
         condition: service_healthy
 
   nginx:
+    ports: !override
+      - "127.0.0.1:${PUBLIC_PORT:-8080}:80"
     environment:
       DASHBOARD_ENABLED: "1"
     depends_on:

@@ -40,6 +40,34 @@ Utilisez `TARGET=dashboard` pour préparer et démarrer le dashboard. Les comman
 
 Pour arrêter une cible, utilisez `make demand-down TARGET=site` ou `make demand-down TARGET=dashboard`. Pour consulter ses journaux, utilisez `make demand-logs` avec la cible concernée.
 
+## Démarrer depuis VS Code ou Agents
+
+Les tâches s’exécutent depuis le dossier ouvert, sans repli vers le checkout
+principal. Dans le checkout principal :
+
+| Tâche Docker | Adresses par défaut |
+| --- | --- |
+| Site en développement (Showcase Immobilier ou Client 2) | `http://localhost:3000` pour le site sélectionné |
+| Site SSR | `http://showcase-immobilier.preprod.localhost:8080` et `http://client2.preprod.localhost:8080` |
+| Dashboard | `http://dashboard.preprod.localhost:8080/connexion` ; proxy lié à la boucle locale |
+
+Les trois hôtes SSR passent par le proxy Nginx : le port ne suffit pas pour
+choisir le site. Les tâches SSR partagent le port du proxy du checkout principal ;
+ne lancez pas ces deux piles simultanément sur le même port.
+
+Dans un worktree de demande, la tâche site démarre Showcase en développement
+et la tâche dashboard démarre le dashboard en développement. Par exemple pour
+DEM-044, les adresses de proxy sont
+`http://showcase-immobilier.dem-044.localhost:<port-proxy-site>` et
+`http://dashboard.dem-044.localhost:<port-proxy-dashboard>/connexion`.
+Client 2 en développement et le site SSR sont refusés dans ce contexte.
+
+`make demand-ports` affiche les noms et ports publiés des conteneurs Compose
+actifs, y compris ceux des autres piles. Pour une demande, repérez les
+conteneurs de sa cible (site ou dashboard) et utilisez le port publié du
+conteneur Nginx avec l’hôte annoncé au démarrage. Le port du conteneur web
+est l’accès direct, distinct du port du proxy.
+
 ## Utiliser les fixtures de test
 
 Depuis le worktree de la demande, démarrez ou arrêtez les fixtures de la cible :
