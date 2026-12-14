@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-044-consolidation-taches-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-044-consolidation-taches-vscode`
-- État : réalisée, contenu validé pour le commit
+- État : vérifiée et validée humainement
 - Chemins autorisés : `.vscode/tasks.json`, `infra/docker/docker-compose.dashboard.yml`, `infra/make/Makefile.ai-development-engineering`, `docs/1.getting-started/demandes-et-taches.md`
 - Dépendances : aucune pour réaliser ; recette de la tâche CI après [OPS-152](OPS-152-rejouer-ci-locale.md).
 
@@ -42,6 +42,8 @@ le proxy et la lecture des ports publiés.
 
 Validation interactive explicite du contenu OPS-151 : « Valider et continuer ». Inclusion des quatre fiches de cadrage également validée. La vérification finale de DEM-044 reste distincte.
 
+Verdict final explicite : « Valider », dans la [vérification de DEM-044](../demand/DEM-044-consolidation-taches-vscode.md#vérification-et-verdict-final). Les démarrages et refus du worktree DEM-044 ont été confirmés par l’humain ; les modes du checkout principal ne sont pas attestés séparément. La tâche de CI a été vérifiée par l’exécution intégrale rapportée dans la demande.
+
 ## Commits
 
-Commit initial identifié par le scope OPS-151 sur la branche de demande.
+Commit examiné : `0198131b789f2e9f8c7ce8ff7e31f296bc6b0519`.

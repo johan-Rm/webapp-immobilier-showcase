@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-044-consolidation-taches-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-044-consolidation-taches-vscode`
-- État : réalisée, contenu validé pour le commit
+- État : vérifiée et validée humainement
 - Chemins autorisés : `infra/scripts/run-local-ci.sh`, `docs/3.application/ci-conventions-validation.md`
 - Dépendances : aucune.
 
@@ -51,6 +51,8 @@ Chaque fixture tourne en boucle locale et est retirée avec ses ressources.
 
 Validation interactive explicite du contenu OPS-152 : « Valider et continuer ». La vérification finale de DEM-044 reste distincte.
 
+Verdict final explicite : « Valider », dans la [vérification de DEM-044](../demand/DEM-044-consolidation-taches-vscode.md#vérification-et-verdict-final). L’exécution humaine de la CI locale complète sur la version présentée a terminé avec le code 0 (`webapp/.tmp/quality/ci-local.O98Xa5/run.log`). Les trois rapports Chromium et les trois résumés k6 sont présents ; la CI distante reste hors périmètre.
+
 ## Commits
 
-Commit initial identifié par le scope OPS-152 sur la branche de demande.
+Commit examiné : `d38b24da869b65d74e8e43ccfa3434b24a8805a8`.

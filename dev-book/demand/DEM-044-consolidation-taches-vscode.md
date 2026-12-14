@@ -3,7 +3,7 @@
 - Type : consolidation.
 - Session d’origine et d’analyse : `945ee6dd-4fd8-4da0-9333-49977603c552`.
 - Conversation de découpage : `30ba8428-e939-42e9-8a3f-c3afe09c03d8`.
-- État : découpée.
+- État : vérifiée et validée humainement ; livraison non engagée.
 - Branche : `demands/DEM-044-consolidation-taches-vscode`.
 - Base examinée : `f0148b1d9f90cfb0814d73230061973f547bdd3b` (develop local, deux commits derrière la référence locale origin/develop au découpage).
 
@@ -38,3 +38,19 @@ Le brouillon du checkout principal (`tmp/demande-consolidation-taches-vscode.md`
 Références : [conventions d’infrastructure](../../docs/10.conventions-techniques/infra/README.md#exécution-des-contrôles-du-projet), [guide CI](../../docs/3.application/ci-conventions-validation.md), [guide Nginx](../../docs/1.getting-started/nginx-local.md).
 
 Aucun test exécuté en analyse. Aucun verdict d’implémentation, commit de tâche ni livraison.
+
+### Vérification et verdict final
+
+L’humain a exécuté la CI locale complète dans le worktree DEM-044 sur la version présentée `7ca4f5866665e0b6d378f686ff5a3738adf70696`. Le journal `webapp/.tmp/quality/ci-local.O98Xa5/run.log` confirme le code 0 ; trois rapports Chromium et trois résumés k6 sont présents. Le SHA est celui du worktree vérifié ; le journal lui-même ne l’imprime pas.
+
+L’humain a confirmé les démarrages et les refus attendus dans le worktree DEM-044 (« Oui, tout fonctionne »). Les modes du checkout principal n’ont pas fait l’objet d’une attestation distincte. Les contrôles propres à GitHub et SonarQube distant ne sont pas couverts par cette exécution locale.
+
+Verdict final explicite : « Valider » les trois cartes présentées, sans engager la livraison.
+
+| Carte | Commit examiné |
+| --- | --- |
+| OPS-151 | `0198131b789f2e9f8c7ce8ff7e31f296bc6b0519` |
+| OPS-152 | `d38b24da869b65d74e8e43ccfa3434b24a8805a8` |
+| OPS-153 | `7ca4f5866665e0b6d378f686ff5a3738adf70696` |
+
+Aucun test automatisé n’était reporté ; aucun commit de tests n’a été créé.

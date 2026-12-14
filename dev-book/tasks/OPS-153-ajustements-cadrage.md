@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-044-consolidation-taches-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-044-consolidation-taches-vscode`
-- État : réalisée, contenu validé pour le commit
+- État : vérifiée et validée humainement
 - Chemins autorisés : `.codex/config.toml`, `docs/1.getting-started/dev-book.md`
 - Dépendances : aucune.
 
@@ -35,6 +35,8 @@ des deux modèles dans le guide.
 
 Validation interactive explicite du contenu OPS-153 : « Valider le dernier commit ». La vérification finale de DEM-044 reste distincte.
 
+Verdict final explicite : « Valider », dans la [vérification de DEM-044](../demand/DEM-044-consolidation-taches-vscode.md#vérification-et-verdict-final). Le périmètre documentaire et TOML présenté est inchangé. Les deux références personnelles manquantes déjà signalées restent informatives.
+
 ## Commits
 
-Commit initial identifié par le scope OPS-153 sur la branche de demande.
+Commit examiné : `7ca4f5866665e0b6d378f686ff5a3738adf70696`.
