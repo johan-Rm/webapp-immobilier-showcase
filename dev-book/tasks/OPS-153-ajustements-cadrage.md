@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-044-consolidation-taches-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-044-consolidation-taches-vscode`
-- État : prête
+- État : réalisée, contenu validé pour le commit
 - Chemins autorisés : `.codex/config.toml`, `docs/1.getting-started/dev-book.md`
 - Dépendances : aucune.
 
@@ -18,12 +18,23 @@
 
 ## Réalisation et preuves
 
-À renseigner à la réalisation. Aucun contrôle exécuté à cette étape.
+Reprise à l’identique des deux diffs du checkout principal, laissé intact :
+retrait de la section `[context]` et indication de l’emplacement exact
+des deux modèles dans le guide.
+
+- Diff comparé aux deux diffs sources : aucune divergence ; `git diff --check` réussi.
+- TOML valide : seul le bloc `context` a été retiré ; les références sont inchangées.
+  Les 74 références projet et les deux modèles annoncés existent.
+- `make conventions-tests-docs` : 4/4 étapes réussies, code 0.
+  Deux références personnelles préexistantes restent absentes :
+  `~/.codex/skills/references/agents-md.md` et
+  `~/.codex/skills/references/tests-lourds.md`. Elles sont signalées à titre
+  informatif par le contrôle et ne sont pas modifiées hors périmètre.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation interactive explicite du contenu OPS-153 : « Valider le dernier commit ». La vérification finale de DEM-044 reste distincte.
 
 ## Commits
 
-Aucun commit de tâche.
+Commit initial identifié par le scope OPS-153 sur la branche de demande.
