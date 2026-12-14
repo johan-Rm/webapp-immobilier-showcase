@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-044-consolidation-taches-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-044-consolidation-taches-vscode`
-- État : prête
+- État : réalisée, contenu validé pour le commit
 - Chemins autorisés : `infra/scripts/run-local-ci.sh`, `docs/3.application/ci-conventions-validation.md`
 - Dépendances : aucune.
 
@@ -20,12 +20,37 @@
 
 ## Réalisation et preuves
 
-À renseigner à la réalisation. Aucun contrôle exécuté à cette étape.
+Le lanceur s’appuie sur la matrice des points d’entrée Make du
+[guide CI](../../docs/3.application/ci-conventions-validation.md). Un projet
+Compose et un journal sont attribués à chaque lancement ; un verrou empêche
+deux CI de réutiliser en même temps les chemins de rapport du même worktree.
+Chaque fixture tourne en boucle locale et est retirée avec ses ressources.
+
+- Syntaxe Bash et `git diff --check` : réussis.
+- Harnais temporaire : succès, échec d’un contrôle, échec du journal,
+  rapport de charge absent, concurrence et interruption SIGTERM vérifiés.
+- Second lancement pendant la CI Docker : refus (code 1, aucun contrôle),
+  journal distinct `webapp/.tmp/quality/ci-local.2JXXwV/run.log`.
+- Premier passage Docker, `webapp/.tmp/quality/ci-local.pTM1zE/run.log` :
+  image, contrôles transversaux, matrices des trois cibles et composants
+  Dashboard réussis. Chromium et k6 Showcase ont réussi, puis le passage a
+  rendu 1 après une course avec la suppression automatique de Compose.
+- Retrait Docker corrigé et contrôlé séparément : réussite quand la course
+  disparaît, échec explicite si le conteneur ne disparaît pas.
+- Rejeu Docker de la partie runtime avec le code corrigé, sans répéter les
+  matrices : `webapp/.tmp/quality/ci-local.pW4gZA/run.log`, code 0.
+  Les trois fixtures SSR ont répondu et Chromium a exécuté sans substitution
+  4 scénarios Showcase, 2 Client 2 et 82 Dashboard. Le dossier contient les
+  trois `*-playwright/index.html` et les trois `*-smoke-*/summary.json` k6.
+  Aucun conteneur ni image du projet de ce rejeu ne subsiste.
+- Pas de second passage intégral : matrices du premier passage et runtime
+  du rejeu ciblé sont les preuves distinctes ; ni la tâche interactive
+  VS Code/Agents ni la CI distante n’ont été exécutées.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation interactive explicite du contenu OPS-152 : « Valider et continuer ». La vérification finale de DEM-044 reste distincte.
 
 ## Commits
 
-Aucun commit de tâche.
+Commit initial identifié par le scope OPS-152 sur la branche de demande.
