@@ -6,9 +6,9 @@
 - Couche : devops
 - Branche : `demands/DEM-047-consolidation-taches-runtime-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-047-consolidation-taches-runtime-vscode`
-- État : préparée, réalisation en attente de DEM-044
+- État : validée pour commit
 - Chemins autorisés : `.vscode/tasks.json`, `dev-book/demand/DEM-047-consolidation-taches-runtime-vscode.md`, `dev-book/tasks/OPS-161-ajouter-taches-runtime-vscode.md`
-- Dépendances : DEM-044 ; relever le SHA intégré dans develop et vérifier la disponibilité du socle sur la branche de demande. Aucun SHA d’intégration confirmé. OPS-160 ne conditionne que la comparaison finale.
+- Dépendances : DEM-044 ; relever le SHA intégré dans develop et vérifier la disponibilité du socle sur la branche de demande. SHA d95f5ecc06682afbf3e62bea45705e8003e47e56 confirmé dans HEAD après rebase sur bd2cafe4. OPS-160 ne conditionne que la comparaison finale.
 
 ## Résultat et critères
 
@@ -16,12 +16,14 @@ Ajouter exactement les quatre tâches indépendantes du tableau de la demande. C
 
 ## Réalisation et preuves
 
-Aucune réalisation à ce stade. Consigner la comparaison du JSON avant/après : quatre libellés uniques ajoutés, arguments Make exacts, profils uniquement pour Lighthouse, aucune dépendance de démarrage ou d’arrêt, aucune perte d’entrée. Refuser tout écart. Comparer ensuite avec le bloc 5 final. Faire vérifier par l’humain les quatre lancements successifs sur le serveur partagé et la remontée d’un échec serveur absent, sans relance automatique. Relever sorties, statuts et limites ; ne pas transformer les scores en seuils.
+Ajout de quatre processus Make indépendants à la racine ouverte, chacun dans un nouveau terminal. Comparaison Python du JSON à HEAD et à la recette : succès. Quatre tâches initiales et entrées inchangées, quatre libellés uniques conformes, commandes exactes, profils Lighthouse uniquement, aucun dependsOn. Recette identique à develop : couverture en section 3 et quatre appels runtime en section 4. Diff Git sans erreur d’espacement.
+
+À vérifier dans VS Code : quatre lancements après un seul démarrage avec make test-up, puis échec visible serveur absent sans relance automatique. Aucun lancement runtime effectué.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation explicite de la configuration pour commit, hors essais runtime et verdict final. Contrôle documentaire réussi (code 0).
 
 ## Commits
 
-Aucun commit de tâche.
+Commit initial identifié par le scope OPS-161.

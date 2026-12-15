@@ -68,6 +68,80 @@
         "panel": "new"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Audit mobile (Lighthouse)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-lighthouse",
+        "GD_TARGET=showcase-immobilier",
+        "WEBAPP_BASE_URL=http://127.0.0.1:19856",
+        "PROFILE=mobile"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Audit ordinateur (Lighthouse)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-lighthouse",
+        "GD_TARGET=showcase-immobilier",
+        "WEBAPP_BASE_URL=http://127.0.0.1:19856",
+        "PROFILE=desktop"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Montée en charge (k6)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-load",
+        "GD_TARGET=showcase-immobilier",
+        "WEBAPP_BASE_URL=http://127.0.0.1:19856"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Parcours utilisateur (Playwright)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-browser",
+        "GD_TARGET=showcase-immobilier",
+        "WEBAPP_BASE_URL=http://127.0.0.1:19856"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
     }
   ]
 }
