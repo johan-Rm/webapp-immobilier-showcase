@@ -106,6 +106,9 @@ class MakeEntryPoint(unittest.TestCase):
 
 class IsolatedScan(unittest.TestCase):
     def setUp(self):
+        reader = patch.object(runner, "follow")
+        self.follow = reader.start()
+        self.addCleanup(reader.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name) / "repo"
@@ -137,6 +140,7 @@ class IsolatedScan(unittest.TestCase):
                 self.root, self.scanner, "fake-token", "org", "project", "demands/DEM-017",
                 show_details=True,
             )
+        self.follow.assert_called_once_with("fake", "project", "fake-token")
         self.assertIn("project, branche demands/DEM-017 (1 fichiers préparés)", output.getvalue())
         self.assertIn("soumise", result)
         self.assertIn("https://sonarcloud.io/dashboard?id=project&branch=demands%2FDEM-017", result)
@@ -148,6 +152,9 @@ class IsolatedScan(unittest.TestCase):
         report.parent.mkdir()
         report.write_text("ceTaskId=https://foreign.invalid/\n")
         self.assertIsNone(runner.report_task_id(self.root))
+        for invalid in ("ceTaskId=A\nceTaskId=B", "ceTaskId=A\n" + "x" * 65536):
+            report.write_text(invalid)
+            self.assertIsNone(runner.report_task_id(self.root))
         report.write_text("ceTaskId=Aa01234_-Ab\n")
         self.assertEqual(runner.report_task_id(self.root), "Aa01234_-Ab")
 
@@ -155,11 +162,13 @@ class IsolatedScan(unittest.TestCase):
     def test_no_report_does_not_claim_success(self):
         self.fake_scanner("exit 0")
         self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop"))
+        self.follow.assert_not_called()
 
     @unittest.skipUnless(isolated_network_available(), "isolation réseau indisponible")
     def test_symlink_report_does_not_claim_success(self):
         self.fake_scanner("mkdir -p /work/scanner; ln -s /etc/passwd /work/scanner/report-task.txt")
         self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop"))
+        self.follow.assert_not_called()
 
     def test_pull_request_never_starts_scanner(self):
         output = io.StringIO()
@@ -199,6 +208,7 @@ class IsolatedScan(unittest.TestCase):
     def test_failed_scanner_does_not_reveal_token(self):
         self.fake_scanner('echo "$SONAR_TOKEN"; echo "$SONAR_TOKEN" >&2; exit 1')
         result = runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop")
+        self.follow.assert_not_called()
         self.assertIn("échec", result)
         self.assertNotIn("fake-token", result)
         logs = list((self.root / "webapp/.tmp/sonarqube").glob("*.log"))

@@ -19,6 +19,7 @@ from urllib.parse import quote, urlencode
 from sonar_scope import ROOT, copy_selection, select
 from sonar_git_preview import build_filtered_git, git
 from sonar_egress import start_relay
+from sonar_result import follow
 
 
 SONAR_URL = "https://sonarcloud.io"
@@ -78,8 +79,12 @@ def report_task_id(work: Path) -> str | None:
                 with os.fdopen(descriptor, "rb") as report:
                     if not stat.S_ISREG(os.fstat(report.fileno()).st_mode):
                         return None
-                    task = re.search(rb"(?m)^ceTaskId=([A-Za-z0-9_-]{1,128})\r?$", report.read(65536))
-                    return task[1].decode("ascii") if task else None
+                    data = report.read(65537)
+                    ids = re.findall(rb"(?m)^ceTaskId=([^\n]*)", data)
+                    if len(data) > 65536 or len(ids) != 1:
+                        return None
+                    task = ids[0].removesuffix(b"\r")
+                    return task.decode("ascii") if re.fullmatch(rb"[A-Za-z0-9_-]{1,128}", task) else None
             finally:
                 os.close(scanner)
         finally:
@@ -178,7 +183,11 @@ def run(root: Path, scanner: Path, token: str, organization: str, project: str, 
         if not task_id:
             return f"Analyse SonarQube non réalisée : échec technique ou rapport absent. Journal privé : {log_path}"
 
-        summary = f"Analyse SonarQube soumise. Traitement distant à vérifier. Journal privé : {log_path}"
+        remote = follow(task_id, project, token)
+        summary = f"Analyse SonarQube soumise. Journal privé : {log_path}"
+        summary += f"\nTraitement : {remote.processing} ; Quality Gate : {remote.gate or 'indisponible'}"
+        if remote.problem:
+            summary += f" ({remote.problem})"
         if show_target:
             dashboard = urlencode({"id": project, "branch": branch})
             summary += f"\nTableau de bord : {SONAR_URL}/dashboard?{dashboard}"
