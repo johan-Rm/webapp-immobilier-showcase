@@ -24,7 +24,7 @@ jobs:
           if python3 webapp/scripts/quality/sonar_scope.py; then
             echo 'ok=true' >> "$GITHUB_OUTPUT"
           else
-            echo '::warning::Analyse SonarQube non réalisée : sélection refusée.'
+            echo '::warning::Analyse SonarQube non réalisée : sélection refusée.' | tee -a "$GITHUB_STEP_SUMMARY"
             echo 'ok=false' >> "$GITHUB_OUTPUT"
           fi
 
@@ -35,7 +35,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           if [ -z "$SONAR_TOKEN" ]; then
-            echo 'Analyse SonarQube non réalisée : token absent.'
+            echo 'Analyse SonarQube non réalisée : token absent.' | tee -a "$GITHUB_STEP_SUMMARY"
             echo 'available=false' >> "$GITHUB_OUTPUT"
           else
             echo 'available=true' >> "$GITHUB_OUTPUT"
@@ -50,11 +50,12 @@ jobs:
           elif timeout 90s sudo -n apt-get update && timeout 90s sudo -n apt-get install -y bubblewrap socat; then
             echo 'available=true' >> "$GITHUB_OUTPUT"
           else
-            echo 'Analyse SonarQube non réalisée : outils d’isolation indisponibles.'
+            echo 'Analyse SonarQube non réalisée : outils d’isolation indisponibles.' | tee -a "$GITHUB_STEP_SUMMARY"
             echo 'available=false' >> "$GITHUB_OUTPUT"
           fi
 
       - name: Installer le scanner vérifié
+        id: scanner
         if: steps.isolation.outputs.available == 'true'
         env:
           SCANNER_VERSION: 8.4.0.16527
@@ -65,14 +66,14 @@ jobs:
           if curl --fail --silent --show-error --location "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${SCANNER_VERSION}-linux-x64.zip" --output "$archive" &&
              printf '%s  %s\n' "$SCANNER_SHA256" "$archive" | sha256sum --check &&
              unzip -q "$archive" -d "$scanner_temp"; then
-            echo 'Scanner téléchargé et vérifié.'
+            echo 'available=true' >> "$GITHUB_OUTPUT"
             printf 'SONAR_SCANNER_HOME=%s/sonar-scanner-%s-linux-x64\n' "$scanner_temp" "$SCANNER_VERSION" >> "$GITHUB_ENV"
           else
-            echo 'Analyse SonarQube non réalisée : installation du scanner impossible.'
+            echo 'Analyse SonarQube non réalisée : installation du scanner impossible.' | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Analyser dans un environnement isolé
-        if: steps.isolation.outputs.available == 'true'
+        if: steps.scanner.outputs.available == 'true'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
@@ -83,13 +84,11 @@ jobs:
           SONAR_PR_BRANCH: ${{ github.event.pull_request.head.ref }}
           SONAR_PR_BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
         run: |
-          if make third-party-tests-sonar; then
-            echo 'Soumission SonarQube effectuée ; résultat distant à vérifier.'
-          else
-            echo '::warning::Analyse SonarQube non réalisée : journal privé sur le runner, non publié.'
+          if ! make third-party-tests-sonar; then
+            echo '::warning::Analyse SonarQube non réalisée : journal privé sur le runner, non publié.' | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Signaler l’analyse PR externe non réalisée
-        if: github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]' || github.event.pull_request.user.login == 'dependabot[bot]')
+        if: steps.preview.outputs.ok == 'true' && github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]' || github.event.pull_request.user.login == 'dependabot[bot]')
         run: |
-          echo 'Analyse SonarQube non réalisée : contexte de PR non fiable.'
+          echo 'Analyse SonarQube non réalisée : contexte de PR non fiable.' | tee -a "$GITHUB_STEP_SUMMARY"

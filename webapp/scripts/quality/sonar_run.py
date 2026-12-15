@@ -14,12 +14,14 @@ import stat
 import subprocess
 import sys
 import tempfile
-from urllib.parse import quote, urlencode
+from typing import NamedTuple
+from urllib.parse import quote
 
 from sonar_scope import ROOT, copy_selection, select
 from sonar_git_preview import build_filtered_git, git
 from sonar_egress import start_relay
 from sonar_result import follow
+from sonar_summary import render
 
 
 SONAR_URL = "https://sonarcloud.io"
@@ -27,7 +29,7 @@ SONAR_IDENTIFIER = re.compile(r"[A-Za-z0-9_.:/-]+")
 SONAR_SETTINGS = ("SONAR_ORGANIZATION", "SONAR_PROJECT_KEY", "SONAR_TOKEN")
 
 
-def create_log(root: Path) -> tuple[int, Path]:
+def create_log(root: Path) -> tuple[int, Path, bytes]:
     directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         for name in ("webapp", ".tmp", "sonarqube"):
@@ -46,7 +48,7 @@ def create_log(root: Path) -> tuple[int, Path]:
         os.close(directory)
 
 
-def run_logged(command: list[str], env: dict[str, str], root: Path, token: str) -> tuple[int, Path]:
+def run_logged(command: list[str], env: dict[str, str], root: Path, token: str) -> tuple[int, Path, bytes]:
     descriptor, log_path = create_log(root)
     with os.fdopen(descriptor, "wb") as log:
         process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -63,10 +65,10 @@ def run_logged(command: list[str], env: dict[str, str], root: Path, token: str) 
         for secret in {token.encode(), quote(token, safe="").encode(), base64.b64encode(token.encode())}:
             if secret:
                 sanitized = sanitized.replace(secret, b"[masque]")
-        log.write(sanitized)
         if truncated:
-            log.write(b"\n[journal tronque a 4 Mio]\n")
-        return result, log_path
+            sanitized += b"\n[journal tronque a 4 Mio]\n"
+        log.write(sanitized)
+        return result, log_path, sanitized
 
 
 def report_task_id(work: Path) -> str | None:
@@ -93,19 +95,24 @@ def report_task_id(work: Path) -> str | None:
         return None
 
 
+class Scan(NamedTuple):
+    submitted: bool
+    message: str
+
+
 def run(root: Path, scanner: Path, token: str, organization: str, project: str, branch: str,
         pull_request: dict[str, str] | None = None, use_relay: bool = False,
-        show_details: bool = False) -> str:
+        show_details: bool = False) -> Scan:
     if not token:
-        return "Analyse SonarQube non réalisée : token absent."
+        return Scan(False, "Analyse SonarQube non réalisée : token absent.")
     if not all(SONAR_IDENTIFIER.fullmatch(value or "") for value in (organization, project, branch)):
-        return "Analyse SonarQube non réalisée : configuration absente ou invalide."
+        return Scan(False, "Analyse SonarQube non réalisée : configuration absente ou invalide.")
     bwrap = shutil.which("bwrap")
     if not bwrap or (use_relay and not shutil.which("socat")) or not scanner.is_dir() or not (scanner / "bin/sonar-scanner").is_file():
-        return "Analyse SonarQube non réalisée : scanner ou confinement absent."
+        return Scan(False, "Analyse SonarQube non réalisée : scanner ou confinement absent.")
     scanner = scanner.resolve()
     if scanner == root.resolve() or root.resolve() in scanner.parents or scanner in root.resolve().parents:
-        return "Analyse SonarQube non réalisée : installation du scanner dans le dépôt ou un dossier parent."
+        return Scan(False, "Analyse SonarQube non réalisée : installation du scanner dans le dépôt ou un dossier parent.")
     with tempfile.TemporaryDirectory(prefix="sonar-isolated-") as temporary:
         temp = Path(temporary)
         snapshot, work, home = (temp / part for part in ("snapshot", "work", "home"))
@@ -178,22 +185,19 @@ def run(root: Path, scanner: Path, token: str, organization: str, project: str, 
                 flush=True,
             )
         with start_relay(proxy_socket) if use_relay else nullcontext():
-            result, log_path = run_logged(command, env, root, token)
+            result, log_path, log = run_logged(command, env, root, token)
         task_id = report_task_id(work) if not result else None
         if not task_id:
-            return f"Analyse SonarQube non réalisée : échec technique ou rapport absent. Journal privé : {log_path}"
+            details = f" Journal privé : {log_path}" if show_details else ""
+            return Scan(False, "Analyse SonarQube non réalisée : échec technique ou rapport absent." + details)
 
         remote = follow(task_id, project, token)
-        summary = f"Analyse SonarQube soumise. Journal privé : {log_path}"
-        summary += f"\nTraitement : {remote.processing} ; Quality Gate : {remote.gate or 'indisponible'}"
-        if remote.problem:
-            summary += f" ({remote.problem})"
-        if show_target:
-            dashboard = urlencode({"id": project, "branch": branch})
-            summary += f"\nTableau de bord : {SONAR_URL}/dashboard?{dashboard}"
-            if not any(secret in task_id for secret in token_forms):
+        summary = render(remote, log, project, branch, pull_request and pull_request["key"], token_forms)
+        if show_details:
+            summary += f"\nJournal privé : {log_path}"
+            if show_target and not any(secret in task_id for secret in token_forms):
                 summary += f"\nSuivi du traitement : {SONAR_URL}/api/ce/task?id={task_id}"
-        return summary
+        return Scan(True, summary)
 
 
 def scanner_settings(root: Path, environment: dict[str, str]) -> dict[str, str]:
@@ -262,8 +266,16 @@ def main(check_config: bool = False) -> int:
             ROOT, scanner, settings["SONAR_TOKEN"], organization, project, branch, pull_request,
             use_relay=True, show_details=not event,
         )
-        print(result)
-        return 0 if result.startswith("Analyse SonarQube soumise") else 1
+        print(result.message)
+        if not result.submitted:
+            return 1
+        if event and os.environ.get("GITHUB_STEP_SUMMARY"):
+            try:
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+                    print(result.message.replace("\n", "  \n"), file=output)
+            except OSError:
+                print("::warning::Résumé SonarQube indisponible.")
+        return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError):
         print("Analyse SonarQube non réalisée : préparation ou confinement impossible.")
     return 1
