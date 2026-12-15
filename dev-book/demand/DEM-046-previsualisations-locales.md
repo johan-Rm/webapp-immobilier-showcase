@@ -36,7 +36,6 @@ demande. Les constats runtime viennent du prototype, pas d’une recette sur cet
 | [OPS-154](../tasks/OPS-154-demarrer-previsualisations.md) | Démarrage, SSR, images et contrat d’URL | Aucune |
 | [OPS-155](../tasks/OPS-155-aligner-taches-vscode.md) | Tâches VS Code | OPS-154 |
 | [OPS-156](../tasks/OPS-156-lister-urls-demandes.md) | Inventaire Make | OPS-154 |
-
 | [OPS-157](../tasks/OPS-157-recapitulatif-hook.md) | Récapitulatif des actions restantes dans le chat | Aucune |
 
 La recette d’ensemble suit les quatre cartes. Les verdicts d’implémentation sont
