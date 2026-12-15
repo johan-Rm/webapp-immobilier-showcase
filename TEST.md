@@ -13,22 +13,17 @@ make test-up
 ## Terminal 2
 
 ```bash
-# 1. Cadre et traçabilité
-make internal-tests-demand-management
-
-# 2. Outils tiers
+# 1. Outils tiers
+# 1.1. Outils locaux
 make third-party-tests-lint GD_TARGET=showcase-immobilier
 make third-party-tests-format GD_TARGET=showcase-immobilier
 make third-party-tests-types GD_TARGET=showcase-immobilier
 make third-party-tests-security GD_TARGET=showcase-immobilier
 
-# SonarQube facultatif : décommenter uniquement la commande souhaitée.
-# Aperçu local sans envoi :
-# make third-party-tests-sonar-preview
-# Analyse distante avec envoi des sources sélectionnées et verdict informatif :
-# make third-party-tests-sonar GD_TARGET=showcase-immobilier
+# 1.2. Outils distants — le verdict du Quality Gate est informatif
+make third-party-tests-sonar GD_TARGET=showcase-immobilier
 
-# 3. Conventions du projet
+# 2. Conventions du projet
 make conventions-tests-docs
 make conventions-tests-frontend GD_TARGET=showcase-immobilier
 make conventions-tests-types-placement GD_TARGET=showcase-immobilier
@@ -47,21 +42,24 @@ make conventions-tests-webapp-code-duplication-composables VERBOSE=1
 make conventions-tests-webapp-code-duplication-logic VERBOSE=1
 make conventions-tests-webapp-code-duplication-templates VERBOSE=1
 
-# 4. Tests internes
+# 3. Tests internes
+make internal-tests-demand-management
 make internal-tests-verifiers
 make internal-tests-unit GD_TARGET=showcase-immobilier
 make internal-tests-mutation GD_TARGET=showcase-immobilier
+make internal-tests-with-coverage GD_TARGET=showcase-immobilier
 
-# 5. Tests runtime
+# 4. Tests runtime
 make runtime-tests-browser GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856
 make runtime-tests-load GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856
 
-make internal-tests-with-coverage GD_TARGET=showcase-immobilier
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=desktop
 make runtime-tests-lighthouse GD_TARGET=showcase-immobilier WEBAPP_BASE_URL=http://127.0.0.1:19856 PROFILE=mobile
 ```
 
 Pour vérifier la restitution détaillée, ajouter `VERBOSE=1` aux commandes de gestion des demandes, de tests de vérificateurs et de conventions concernées, sans modifier la cible ni les prérequis. Par exemple : `make conventions-tests-frontend GD_TARGET=showcase-immobilier VERBOSE=1`.
+
+Pour vérifier uniquement la sélection sans lancer d’analyse, utiliser `make third-party-tests-sonar-preview`. Voir le [guide SonarQube Cloud](docs/3.application/sonarqube-cloud.md) pour les prérequis.
 
 ## Où sont écrits les tests et les contrôles ?
 
@@ -69,20 +67,20 @@ Pour la cible Showcase, les numéros entre crochets correspondent aux blocs du t
 
 ```text
 .
-├── infra/tests/                           [1] Tests du workflow AIDE
+├── infra/tests/                           [3] Tests du workflow AIDE
 ├── codebase-integrity/domaines/
-│   ├── <domaine>/scripts/                 [3] Vérificateurs des conventions
-│   └── <domaine>/tests/                   [4] Tests des vérificateurs
+│   ├── <domaine>/scripts/                 [2] Vérificateurs des conventions
+│   └── <domaine>/tests/                   [3] Tests des vérificateurs
 └── webapp/
-    ├── server/                            [4] Tests serveur Bun et Vitest
-    ├── services/ et shared/               [4] Tests des services et du code partagé
-    ├── sites/showcase-immobilier/          [4] Tests du site, dont ses composables
+    ├── server/                            [3] Tests serveur Bun et Vitest
+    ├── services/ et shared/               [3] Tests des services et du code partagé
+    ├── sites/showcase-immobilier/          [3] Tests du site, dont ses composables
     ├── tests/
-    │   ├── layers/                        [4] Tests d’intégration des couches
-    │   └── e2e/                           [5] Parcours Playwright
+    │   ├── layers/                        [3] Tests d’intégration des couches
+    │   └── e2e/                           [4] Parcours Playwright
     └── scripts/
-        ├── build/ et autres scripts/      [4] Tests de l’outillage applicatif
-        └── quality/                       [2–5] Lanceurs, dont les outils tiers du bloc 2
-            ├── load/                      [5] Scénario de charge k6
-            └── lighthouse/                [5] Profils des audits desktop et mobile
+        ├── build/ et autres scripts/      [3] Tests de l’outillage applicatif
+        └── quality/                       [1–4] Lanceurs, dont les outils tiers du bloc 1
+            ├── load/                      [4] Scénario de charge k6
+            └── lighthouse/                [4] Profils des audits desktop et mobile
 ```

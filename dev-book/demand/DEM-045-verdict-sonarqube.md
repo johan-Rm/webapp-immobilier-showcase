@@ -1,7 +1,7 @@
 # DEM-045 — Afficher le verdict SonarQube en local et dans GitHub Actions
 
 - Type : consolidation.
-- État : implémentation terminée ; vérification humaine d’ensemble en attente.
+- État : correctif OPS-159 validé ; vérification d’ensemble en attente.
 - Session de création : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35` (session hôte : `938d2093-cf2d-4695-b947-d69bbdc1660b`).
 - Source : entretien du 15 décembre 2026 à partir de l’analyse de `develop` sur Showcase Immobilier.
 
@@ -60,9 +60,15 @@ L’humain confirme une lecture commune corrélée à l’analyse soumise, avec 
 | --- | --- | --- | --- |
 | [OPS-157](../tasks/OPS-157-suivre-analyse-sonarqube.md) | devops | Corrélation et délai par simulations déterministes. | Aucune. |
 | [OPS-158](../tasks/OPS-158-restituer-verdict-sonarqube.md) | devops | Parité des rendus, confidentialité et exceptions. | OPS-157 : contrat du résultat distant. |
-| [OPS-159](../tasks/OPS-159-documenter-verdict-sonarqube.md) | devops | Guide, recette et catalogue cohérents. | OPS-158 : restitution stabilisée. |
+| [OPS-159](../tasks/OPS-159-documenter-verdict-sonarqube.md) | devops | Guide, catalogue et recette à quatre familles ; analyse SonarQube active. | OPS-158 : restitution stabilisée. |
 
 Les cartes se réalisent dans l’ordre indiqué. La comparaison humaine avec SonarCloud et GitHub est une vérification d’ensemble, pas une dépendance de réalisation. Les modules et tests nouveaux sont des chemins candidats ; ajuster la déclaration aux fichiers effectivement modifiés avant livraison.
+
+## Ajustement confirmé après vérification — OPS-159
+
+Conserver quatre familles dans la recette, avec deux sous-groupes pour les outils tiers : locaux et distants. L’analyse SonarQube fait partie du bloc exécuté ; son verdict reste informatif. L’aperçu ne remplace pas l’analyse. Une cinquième famille pour les services distants dupliquerait le classement Make et nécessiterait de modifier le catalogue sans changer le contrôle.
+
+Écart limité à [la recette](../../TEST.md) : le catalogue classe déjà la gestion des demandes et la couverture parmi les tests internes. Aligner les commandes et les renvois du terminal 2 sur les préfixes existants. Les tests du catalogue distinguent aperçu et analyse mais ne contrôlent pas le bloc Markdown : vérifier sa syntaxe, les familles, les commandes actives et les doublons hors réseau. Aucun changement de CI, de seuil ou de règle d’accès. Les commits OPS-157 et OPS-158 restent applicables.
 
 ## Déclaration de contribution
 
