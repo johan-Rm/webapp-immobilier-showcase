@@ -91,7 +91,10 @@ demand-release:
 	python3 -B infra/scripts/demand_delivery.py release "$${DEMAND}" --target "$${TARGET}" --squash "$${SQUASH}"
 
 .PHONY: demand-env demand-env-rebind demand-setup demand-up demand-down demand-logs demand-test-up demand-test-down
-.PHONY: demand-ports
+.PHONY: demand-ports demand-urls
+
+demand-urls:
+	@python3 -B infra/scripts/demand_urls.py --demand "$${DEMAND:-}"
 
 demand-ports:
 	@docker ps --filter 'label=com.docker.compose.project' --format 'table {{.Names}}\t{{.Ports}}'

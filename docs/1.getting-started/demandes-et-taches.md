@@ -71,11 +71,16 @@ Make historiques restent accessibles en terminal (`make dev-webapp-localhost`,
 démarrent pas les environnements de demande. Client 2 n’est plus proposé
 dans les tâches VS Code ; ses commandes Make ne changent pas.
 
-`make demand-ports` affiche les noms et ports publiés des conteneurs Compose
-actifs, y compris ceux des autres piles. Pour une demande, repérez les
-conteneurs de sa cible (site ou dashboard) et utilisez le port publié du
-conteneur Nginx avec l’hôte annoncé au démarrage. Le port du conteneur web
-est l’accès direct, distinct du port du proxy.
+## Retrouver les URLs des prévisualisations actives
+
+`make demand-urls` liste les URLs publiées dans ce dépôt, avec la demande,
+la cible et le mode (`client` ou `ssr`). Pour limiter la liste à une demande,
+utilisez `make demand-urls DEMAND=DEM-043`. Les services arrêtés et les piles
+étrangères ne sont pas inclus ; la commande n’effectue aucune modification.
+
+Pour diagnostiquer les ports des conteneurs Compose, utilisez
+`make demand-ports`. Le port du conteneur web donne un accès direct,
+distinct de l’URL publiée par le proxy.
 
 ## Utiliser les fixtures de test
 
