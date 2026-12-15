@@ -133,3 +133,12 @@ OPS-157 : 33 tests hors réseau réussis, dont 5 relancés avec Bubblewrap. Comm
 ### Verdict global du 15 décembre 2026
 
 « validé, c'est good » pour OPS-157 (`b5213bc1`), OPS-158 (`085f821a`) et OPS-159 (`f98c0576`, correctif `b035767c`). Les 42 tests ciblés ont réussi. L’analyse réelle `AaJ53CBTqzp3cTJju-HT` a été traitée avec succès ; l’organisation refuse la lecture du Quality Gate sur cette branche (HTTP 403). L’indisponibilité est signalée sans bloquer la commande. Les contrôles GitHub restent à vérifier.
+
+### Correspondance après rebase autorisé sur `d95f5ecc`
+
+- OPS-157 : `b5213bc1` → `bf32309c`.
+- OPS-158 : `085f821a` → `bfece711`.
+- OPS-159 : `f98c0576` → `33f71346` ; `b035767c` → `893487f0`.
+- Verdict : `9543ced3` → `2d487488`.
+
+La résolution dans [TEST.md](../../TEST.md) conserve les précisions sur la sortie détaillée et sur l’aperçu SonarQube. La comparaison des séries confirme que les autres changements sont identiques.
