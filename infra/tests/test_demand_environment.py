@@ -126,12 +126,22 @@ class DemandEnvironment(unittest.TestCase):
         with patch('demand_environment.available', return_value=True):
             with patch('demand_environment.compose_run', return_value=0) as execute:
                 self.assertEqual(run(self.first, 'up', 'site'), 0)
+                site_calls = execute.call_args_list
+                execute.reset_mock()
                 self.assertEqual(run(self.first, 'up', 'dashboard'), 0)
-        first, second = execute.call_args_list
-        self.assertTrue(any(value.endswith('-dem-101-site') for value in first.args[0]))
-        self.assertTrue(any(value.endswith('-dem-101-dashboard') for value in second.args[0]))
-        self.assertNotEqual(first.args[2]['PUBLIC_PORT'], second.args[2]['PUBLIC_PORT'])
-        self.assertNotEqual(first.args[2]['DASHBOARD_HOST'], second.args[2]['DASHBOARD_HOST'])
+                dashboard_calls = execute.call_args_list
+
+        for calls, target in ((site_calls, 'site'), (dashboard_calls, 'dashboard')):
+            self.assertTrue(calls)
+            for call in calls:
+                command = call.args[0]
+                project = command[command.index('--project-name') + 1]
+                self.assertTrue(project.endswith(f'-dem-101-{target}'))
+
+        site_environment = site_calls[0].args[2]
+        dashboard_environment = dashboard_calls[0].args[2]
+        self.assertNotEqual(site_environment['PUBLIC_PORT'], dashboard_environment['PUBLIC_PORT'])
+        self.assertNotEqual(site_environment['DASHBOARD_HOST'], dashboard_environment['DASHBOARD_HOST'])
 
     def test_fixture_mode_uses_reserved_port_and_separate_name(self):
         with patch('demand_environment.available', return_value=True):
