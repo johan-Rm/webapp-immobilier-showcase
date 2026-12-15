@@ -1,7 +1,7 @@
 # DEM-046 — Consolider les prévisualisations locales par demande
 
 - Type : consolidation.
-- Statut : implémentation en cours ; OPS-154 validée par l’humain.
+- Statut : validée par l’humain ; en attente de fusion dans `develop`.
 - Origine : échanges et prototype de la session DEM-043 ; suivi de DEM-044 intégrée.
 - Base : `d95f5ecc` (`origin/develop` vérifié), sans modification du checkout principal.
 
@@ -40,3 +40,9 @@ demande. Les constats runtime viennent du prototype, pas d’une recette sur cet
 
 La recette d’ensemble suit les quatre cartes. Les verdicts d’implémentation sont
 consignés dans les cartes correspondantes.
+
+## Vérification et livraison
+
+Verdict humain du 15 décembre 2026 : « ok tout est réussi », puis accord de livraison après déplacement du titre dans le bloc. CI locale : 50 bilans réussis. Les limites de recette restent détaillées dans les cartes.
+
+Références : OPS-154 (162615f0, e9d0be8f), OPS-155 (e8634639, a162a6a4), OPS-156 (80354e1d), OPS-157 (9e834a71, 39ad58d5, c6dc2df2, 2fb1c059, 7ce22a62).
