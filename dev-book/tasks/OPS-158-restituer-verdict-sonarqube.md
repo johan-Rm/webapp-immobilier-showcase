@@ -7,7 +7,7 @@
 - Branche : `demands/DEM-045-verdict-sonarqube`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-045-verdict-sonarqube`
 - Session de réalisation : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35`
-- État : validée avant commit
+- État : validée
 - Dépendances : OPS-157 : contrat du résultat distant. Commit local `b5213bc1`.
 
 ## Chemins autorisés
@@ -41,3 +41,5 @@ Validation humaine explicite : « validé » (15 décembre 2026).
 ## Commits
 
 Commit local autorisé ; référence dans la demande.
+
+Validation globale du 15 décembre 2026 : « validé, c'est good » pour `085f821a`. Voir le [bilan de vérification](../demand/DEM-045-verdict-sonarqube.md#vérification-et-livraison).

@@ -1,7 +1,7 @@
 # DEM-045 — Afficher le verdict SonarQube en local et dans GitHub Actions
 
 - Type : consolidation.
-- État : correctif OPS-159 validé ; vérification d’ensemble en attente.
+- État : validée par l’humain ; livraison en attente.
 - Session de création : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35` (session hôte : `938d2093-cf2d-4695-b947-d69bbdc1660b`).
 - Source : entretien du 15 décembre 2026 à partir de l’analyse de `develop` sur Showcase Immobilier.
 
@@ -129,3 +129,7 @@ Conserver quatre familles dans la recette, avec deux sous-groupes pour les outil
 ## Vérification et livraison
 
 OPS-157 : 33 tests hors réseau réussis, dont 5 relancés avec Bubblewrap. Commit `b5213bc1` vérifié par le contrôleur de commits. OPS-158 : 37 tests hors réseau réussis, validation humaine explicite le 15 décembre 2026. Commit OPS-158 `085f821a` vérifié. OPS-159 : 5 tests du catalogue réussis, sortie Make vérifiée, validation humaine explicite le 15 décembre 2026. OPS-157 validée par l’humain le 15 décembre 2026. Aucune PR ni livraison.
+
+### Verdict global du 15 décembre 2026
+
+« validé, c'est good » pour OPS-157 (`b5213bc1`), OPS-158 (`085f821a`) et OPS-159 (`f98c0576`, correctif `b035767c`). Les 42 tests ciblés ont réussi. L’analyse réelle `AaJ53CBTqzp3cTJju-HT` a été traitée avec succès ; l’organisation refuse la lecture du Quality Gate sur cette branche (HTTP 403). L’indisponibilité est signalée sans bloquer la commande. Les contrôles GitHub restent à vérifier.

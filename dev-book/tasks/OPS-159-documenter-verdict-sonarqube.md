@@ -7,7 +7,7 @@
 - Branche : `demands/DEM-045-verdict-sonarqube`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-045-verdict-sonarqube`
 - Session de réalisation : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35`
-- État : correctif validé avant commit
+- État : validée
 - Dépendances : OPS-158 : restitution stabilisée. Commit local `085f821a`.
 
 ## Chemins autorisés
@@ -44,3 +44,5 @@ Commit initial : `f98c0576`.
 La validation initiale concerne uniquement `f98c0576`. Le nouveau cadrage remplace le choix de commenter les commandes. Dans [TEST.md](../../TEST.md), regrouper les contrôles selon les quatre familles Make, distinguer outils locaux et distants, activer l’analyse sans rendre son verdict bloquant et actualiser les renvois. Vérifier la syntaxe Bash et comparer les commandes actives à la version initiale. Aucun changement des lanceurs.
 
 Contrôles du correctif : deux blocs validés par `bash -n` ; comparaison Python des commandes actives et de leurs préfixes : 28 commandes dans le terminal 2, quatre familles, seule l’analyse distante ajoutée, aucune commande perdue ou doublée. `git diff --check` conforme. Pas de scan réel ni de suite complète. Validation humaine du correctif : « parfait, validé ».
+
+Validation globale du 15 décembre 2026 : « validé, c'est good » pour `f98c0576` et `b035767c`. Voir le [bilan de vérification](../demand/DEM-045-verdict-sonarqube.md#vérification-et-livraison).
