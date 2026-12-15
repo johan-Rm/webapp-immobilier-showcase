@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "webapp/scripts/quality"))
+from sonar_result import Result
+
 SPEC = importlib.util.spec_from_file_location("sonar_run", ROOT / "webapp/scripts/quality/sonar_run.py")
 runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
@@ -59,7 +61,7 @@ class LocalConfiguration(unittest.TestCase):
         branch = "demands/DEM-017-analyse-sonarqube"
         subprocess.run(["git", "init", "-q", "-b", branch], cwd=self.root, check=True)
         with patch.dict(os.environ, {}, clear=True), patch.object(runner, "ROOT", self.root), \
-             patch.object(runner, "run", return_value="Analyse SonarQube soumise") as scan, \
+             patch.object(runner, "run", return_value=runner.Scan(True, "Analyse SonarQube soumise")) as scan, \
              contextlib.redirect_stdout(io.StringIO()) as output:
             self.assertEqual(runner.main(check_config=True), 0)
             scan.assert_not_called()
@@ -106,6 +108,10 @@ class MakeEntryPoint(unittest.TestCase):
 
 class IsolatedScan(unittest.TestCase):
     def setUp(self):
+        reader = patch.object(runner, "follow")
+        self.follow = reader.start()
+        self.follow.return_value = Result("SUCCESS", "OK")
+        self.addCleanup(reader.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name) / "repo"
@@ -124,8 +130,8 @@ class IsolatedScan(unittest.TestCase):
         executable.chmod(0o755)
 
     def test_missing_token_and_bad_configuration(self):
-        self.assertIn("token absent", runner.run(self.root, self.scanner, "", "org", "project", "develop"))
-        self.assertIn("configuration", runner.run(self.root, self.scanner, "secret", "bad value", "project", "develop"))
+        self.assertIn("token absent", runner.run(self.root, self.scanner, "", "org", "project", "develop").message)
+        self.assertIn("configuration", runner.run(self.root, self.scanner, "secret", "bad value", "project", "develop").message)
 
     @unittest.skipUnless(isolated_network_available(), "isolation réseau indisponible")
     def test_confined_fake_scanner_and_report(self):
@@ -137,29 +143,35 @@ class IsolatedScan(unittest.TestCase):
                 self.root, self.scanner, "fake-token", "org", "project", "demands/DEM-017",
                 show_details=True,
             )
+        self.follow.assert_called_once_with("fake", "project", "fake-token")
         self.assertIn("project, branche demands/DEM-017 (1 fichiers préparés)", output.getvalue())
-        self.assertIn("soumise", result)
-        self.assertIn("https://sonarcloud.io/dashboard?id=project&branch=demands%2FDEM-017", result)
-        self.assertIn("https://sonarcloud.io/api/ce/task?id=fake", result)
-        self.assertNotIn("fake-token", output.getvalue() + result)
+        self.assertIn("soumise", result.message)
+        self.assertIn("https://sonarcloud.io/dashboard?id=project&branch=demands%2FDEM-017", result.message)
+        self.assertIn("https://sonarcloud.io/api/ce/task?id=fake", result.message)
+        self.assertNotIn("fake-token", output.getvalue() + result.message)
 
     def test_report_requires_an_id_instead_of_an_arbitrary_url(self):
         report = self.root / "scanner/report-task.txt"
         report.parent.mkdir()
         report.write_text("ceTaskId=https://foreign.invalid/\n")
         self.assertIsNone(runner.report_task_id(self.root))
+        for invalid in ("ceTaskId=A\nceTaskId=B", "ceTaskId=A\n" + "x" * 65536):
+            report.write_text(invalid)
+            self.assertIsNone(runner.report_task_id(self.root))
         report.write_text("ceTaskId=Aa01234_-Ab\n")
         self.assertEqual(runner.report_task_id(self.root), "Aa01234_-Ab")
 
     @unittest.skipUnless(isolated_network_available(), "isolation réseau indisponible")
     def test_no_report_does_not_claim_success(self):
         self.fake_scanner("exit 0")
-        self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop"))
+        self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop").message)
+        self.follow.assert_not_called()
 
     @unittest.skipUnless(isolated_network_available(), "isolation réseau indisponible")
     def test_symlink_report_does_not_claim_success(self):
         self.fake_scanner("mkdir -p /work/scanner; ln -s /etc/passwd /work/scanner/report-task.txt")
-        self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop"))
+        self.assertIn("rapport absent", runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop").message)
+        self.follow.assert_not_called()
 
     def test_pull_request_never_starts_scanner(self):
         output = io.StringIO()
@@ -190,7 +202,8 @@ class IsolatedScan(unittest.TestCase):
                           'mkdir -p /work/scanner && echo ceTaskId=fake > /work/scanner/report-task.txt')
         pr = {"key": "1", "head": head, "base": base, "branch": "feature", "base_branch": "develop"}
         result = runner.run(self.root, self.scanner, "fake-token", "org", "project", "feature", pr)
-        self.assertIn("soumise", result)
+        self.assertIn("pullRequest=1", result.message)
+        self.assertNotIn("Journal privé", result.message)
         (self.root / "webapp/server/api/example.ts").write_text("uncommitted change")
         with self.assertRaisesRegex(ValueError, "différente"):
             runner.run(self.root, self.scanner, "fake-token", "org", "project", "feature", pr)
@@ -199,8 +212,9 @@ class IsolatedScan(unittest.TestCase):
     def test_failed_scanner_does_not_reveal_token(self):
         self.fake_scanner('echo "$SONAR_TOKEN"; echo "$SONAR_TOKEN" >&2; exit 1')
         result = runner.run(self.root, self.scanner, "fake-token", "org", "project", "develop")
-        self.assertIn("échec", result)
-        self.assertNotIn("fake-token", result)
+        self.follow.assert_not_called()
+        self.assertIn("échec", result.message)
+        self.assertNotIn("fake-token", result.message)
         logs = list((self.root / "webapp/.tmp/sonarqube").glob("*.log"))
         self.assertEqual(len(logs), 1)
         self.assertNotIn("fake-token", logs[0].read_text())
