@@ -271,7 +271,8 @@ META = {
     ),
     'third-party-tests-sonar': Control(
         'Code', 'Outils tiers', 'Analyse SonarQube Cloud', 'SonarScanner', 'Service distant',
-        'Soumet à SonarQube Cloud une analyse isolée des sources de Showcase Immobilier.',
+        'Soumet une analyse isolée à SonarQube Cloud et suit son traitement pendant 120 s '
+        'au maximum. Affiche le verdict informatif du Quality Gate et les indicateurs disponibles.',
         'Linux x64, Git, Python 3, Bubblewrap, socat, curl, unzip, sha256sum et accès réseau ; '
         'SONAR_ORGANIZATION, SONAR_PROJECT_KEY et SONAR_TOKEN configurés.',
     ),

@@ -22,6 +22,12 @@ make third-party-tests-format GD_TARGET=showcase-immobilier
 make third-party-tests-types GD_TARGET=showcase-immobilier
 make third-party-tests-security GD_TARGET=showcase-immobilier
 
+# SonarQube facultatif : décommenter uniquement la commande souhaitée.
+# Aperçu local sans envoi :
+# make third-party-tests-sonar-preview
+# Analyse distante avec envoi des sources sélectionnées et verdict informatif :
+# make third-party-tests-sonar GD_TARGET=showcase-immobilier
+
 # 3. Conventions du projet
 make conventions-tests-docs
 make conventions-tests-frontend GD_TARGET=showcase-immobilier

@@ -6,8 +6,9 @@
 - Couche : devops
 - Branche : `demands/DEM-045-verdict-sonarqube`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-045-verdict-sonarqube`
-- État : prête
-- Dépendances : OPS-158 : restitution stabilisée. Aucun SHA de réalisation à ce stade.
+- Session de réalisation : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35`
+- État : validée avant commit
+- Dépendances : OPS-158 : restitution stabilisée. Commit local `085f821a`.
 
 ## Chemins autorisés
 
@@ -24,16 +25,16 @@ Exclusions : pas de changement des seuils, des protections GitHub, des règles d
 
 ## Réalisation et preuves
 
-Non réalisée. Vérification hors réseau prévue : `python3 -m unittest codebase-integrity/domaines/fiabilite-verifications/tests/test_check_catalog.py`. Les régressions de l’outil sont bloquantes, pas le verdict distant.
+Guide et catalogue alignés sur le suivi borné et le verdict informatif. Commandes facultatives commentées dans TEST.md pour éviter un envoi involontaire. Vérification hors réseau réussie (5 tests) : `python3 -m unittest codebase-integrity/domaines/fiabilite-verifications/tests/test_check_catalog.py`. Les régressions de l’outil sont bloquantes, pas le verdict distant.
 
-Comparer le guide et la sortie de make codebase-integrity ; vérifier que le catalogue ne lance aucune analyse, et conserver les résultats du test de catalogue.
+`make codebase-integrity` relancé hors bac à sable pour accéder aux métadonnées Git : aperçu local et service distant distincts, sans analyse. Délai et verdict cohérents avec le guide. Aucun test distant ni validation GitHub.
 
 Consigner les changements, résultats et limites dans cette carte. Vérifier les commandes de [TEST.md](../../TEST.md) pour tout test modifié ; synchronisation du [guide Sonar](../../docs/3.application/sonarqube-cloud.md) et de la recette portée par OPS-159.
 
 ## Verdict humain
 
-Aucun verdict humain.
+Validation humaine explicite : « validé » (15 décembre 2026).
 
 ## Commits
 
-Aucun commit de tâche.
+Commit local autorisé : docs(OPS-159).

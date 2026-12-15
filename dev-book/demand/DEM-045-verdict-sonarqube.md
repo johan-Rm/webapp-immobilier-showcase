@@ -1,7 +1,7 @@
 # DEM-045 — Afficher le verdict SonarQube en local et dans GitHub Actions
 
 - Type : consolidation.
-- État : implémentation en cours ; OPS-158 validée avant commit.
+- État : implémentation terminée ; vérification humaine d’ensemble en attente.
 - Session de création : `01a27866-ab0d-7d00-8a4f-3c0a3e563d35` (session hôte : `938d2093-cf2d-4695-b947-d69bbdc1660b`).
 - Source : entretien du 15 décembre 2026 à partir de l’analyse de `develop` sur Showcase Immobilier.
 
@@ -122,4 +122,4 @@ Les cartes se réalisent dans l’ordre indiqué. La comparaison humaine avec So
 
 ## Vérification et livraison
 
-OPS-157 : 33 tests hors réseau réussis, dont 5 relancés avec Bubblewrap. Commit `b5213bc1` vérifié par le contrôleur de commits. OPS-158 : 37 tests hors réseau réussis, validation humaine explicite le 15 décembre 2026. OPS-159 reste à réaliser. OPS-157 validée par l’humain le 15 décembre 2026. Aucune PR ni livraison.
+OPS-157 : 33 tests hors réseau réussis, dont 5 relancés avec Bubblewrap. Commit `b5213bc1` vérifié par le contrôleur de commits. OPS-158 : 37 tests hors réseau réussis, validation humaine explicite le 15 décembre 2026. Commit OPS-158 `085f821a` vérifié. OPS-159 : 5 tests du catalogue réussis, sortie Make vérifiée, validation humaine explicite le 15 décembre 2026. OPS-157 validée par l’humain le 15 décembre 2026. Aucune PR ni livraison.

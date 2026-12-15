@@ -44,7 +44,10 @@ class CatalogueTest(unittest.TestCase):
         manual = catalog.catalogue(ROOT)
         self.assertIn('make third-party-tests-sonar — Service distant', manual)
         self.assertIn('make third-party-tests-sonar-preview — Aperçu local', manual)
-        self.assertIn('ne lance ni ne soumet d’analyse', ' '.join(manual.split()))
+        text = ' '.join(manual.split())
+        self.assertIn('ne lance ni ne soumet d’analyse', text)
+        self.assertIn('suit son traitement pendant 120 s au maximum', text)
+        self.assertIn('verdict informatif du Quality Gate', text)
 
     def test_missing_duplicate_and_alias_entries_are_reported(self):
         metadata = {'conventions-tests-docs': META['conventions-tests-docs']}
