@@ -54,25 +54,22 @@ Pour arrêter une cible, utilisez `make demand-down TARGET=site` ou `make demand
 
 ## Démarrer depuis VS Code ou Agents
 
-Les tâches s’exécutent depuis le dossier ouvert, sans repli vers le checkout
-principal. Dans le checkout principal :
+Ouvrez le worktree de la demande dans VS Code ou Agents. Les tâches s’exécutent
+depuis le dossier ouvert, sans repli vers le checkout principal.
 
-| Tâche Docker | Adresses par défaut |
-| --- | --- |
-| Site en développement (Showcase Immobilier ou Client 2) | `http://localhost:3000` pour le site sélectionné |
-| Site SSR | `http://showcase-immobilier.preprod.localhost:8080` et `http://client2.preprod.localhost:8080` |
-| Dashboard | `http://dashboard.preprod.localhost:8080/connexion` ; proxy lié à la boucle locale |
+| Tâche Docker | Commande | Adresse de la demande |
+| --- | --- | --- |
+| Démarrer Showcase Immobilier sans SSR | `make demand-up TARGET=site` | `http://showcase-immobilier.dem-XXX.localhost:<port-site>/fr` |
+| Démarrer Showcase Immobilier en SSR | `make demand-up TARGET=site MODE=ssr` | Même adresse ; remplace le mode sans SSR |
+| Démarrer le dashboard sans SSR | `make demand-up TARGET=dashboard` | `http://dashboard.dem-XXX.localhost:<port-dashboard>/connexion` |
+| Lancer la CI locale | `bash infra/scripts/run-local-ci.sh` | — |
 
-Les trois hôtes SSR passent par le proxy Nginx : le port ne suffit pas pour
-choisir le site. Les tâches SSR partagent le port du proxy du checkout principal ;
-ne lancez pas ces deux piles simultanément sur le même port.
-
-Dans un worktree de demande, la tâche site démarre Showcase en développement
-et la tâche dashboard démarre le dashboard en développement. Par exemple pour
-DEM-044, les adresses de proxy sont
-`http://showcase-immobilier.dem-044.localhost:<port-proxy-site>` et
-`http://dashboard.dem-044.localhost:<port-proxy-dashboard>/connexion`.
-Client 2 en développement et le site SSR sont refusés dans ce contexte.
+Utilisez les ports annoncés au démarrage. Le dashboard utilise son propre
+Compose et ne remplace pas Showcase. Dans le checkout principal, les commandes
+Make historiques restent accessibles en terminal (`make dev-webapp-localhost`,
+`make dev-webapp-ssr BUILD=1`, `make dev-dashboard-ssr BUILD=1`) ; elles ne
+démarrent pas les environnements de demande. Client 2 n’est plus proposé
+dans les tâches VS Code ; ses commandes Make ne changent pas.
 
 `make demand-ports` affiche les noms et ports publiés des conteneurs Compose
 actifs, y compris ceux des autres piles. Pour une demande, repérez les

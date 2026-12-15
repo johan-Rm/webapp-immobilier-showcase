@@ -48,6 +48,7 @@ services:
       SAAS_SESSION_DIR: /app/.data/saas-sessions
       SAAS_PUBLICATION_DIR: /app/.data/saas-publication
       NODE_ENV: development
+      NUXT_DEV_CLIENT_RENDERING: "1"
       AIDE_WEBAPP_ROOT: /app
       NODE_PATH: /app/node_modules
       SCHEMAS_PATH: /opt/app-schemas
