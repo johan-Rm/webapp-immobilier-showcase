@@ -168,12 +168,14 @@ run_make -k conventions-tests-docs internal-tests-verifiers internal-tests-deman
   conventions-tests-architecture third-party-tests-security conventions-tests-frontend \
   conventions-tests-types-placement conventions-tests-images conventions-tests-business-logic \
   conventions-tests-script-setup conventions-tests-responsibilities conventions-tests-code-quality \
-  conventions-tests-solid conventions-tests-guards conventions-tests-services GD_TARGET=showcase-immobilier || status=1
+  conventions-tests-solid conventions-tests-guards conventions-tests-services \
+  conventions-tests-webapp-code-duplication-composables conventions-tests-webapp-code-duplication-logic \
+  conventions-tests-webapp-code-duplication-templates GD_TARGET=showcase-immobilier || status=1
 
 targets=(showcase-immobilier client2-immobilier dashboard)
 for target in "${targets[@]}"; do
   run_make -k third-party-tests-lint third-party-tests-format third-party-tests-types \
-    conventions-tests-functions conventions-tests-duplicates internal-tests-unit \
+    conventions-tests-functions internal-tests-unit \
     internal-tests-integration conventions-tests-contracts internal-tests-coverage "GD_TARGET=$target" || status=1
 done
 run_make internal-tests-components GD_TARGET=dashboard || status=1

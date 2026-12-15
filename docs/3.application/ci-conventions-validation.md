@@ -45,7 +45,8 @@ de développement ni charger un fichier d’environnement privé.
 | Qualité | `third-party-tests-lint`, `third-party-tests-format`, `third-party-tests-types` | Trois cibles |
 | Qualité, contrôles transversaux | `conventions-tests-architecture`, `third-party-tests-security` | Dépôt |
 | Conventions | Contrôles `conventions-tests-*` du frontend, des types, images, composants, scripts, responsabilités, qualité, SOLID, gardes et services | Dépôt, sans matrice |
-| Conventions, qualité du code source | `conventions-tests-functions`, `conventions-tests-duplicates` | Trois cibles |
+| Conventions, qualité du code source | `conventions-tests-functions` | Trois cibles |
+| Conventions, duplication | `conventions-tests-webapp-code-duplication-composables`, `conventions-tests-webapp-code-duplication-logic`, `conventions-tests-webapp-code-duplication-templates` | Webapp, une fois hors matrice |
 | Tests internes | `internal-tests-unit`, `internal-tests-integration`, `conventions-tests-contracts`, `internal-tests-coverage` ; `internal-tests-components` pour le dashboard | Trois cibles, sauf composants |
 | Runtime | `checks-fixture-start` (build SSR), `runtime-tests-browser` (Chromium), `runtime-tests-load` (k6) | Trois cibles |
 | AIDE | `conventions-tests-docs`, `internal-tests-verifiers` | Dépôt |
