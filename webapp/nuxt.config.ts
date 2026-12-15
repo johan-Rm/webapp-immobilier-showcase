@@ -30,7 +30,7 @@ export default defineNuxtConfig({
     ? { buildDir: join(siteRoot, '.nuxt'), serverDir: join(siteRoot, 'server') }
     : {}),
   compatibilityDate: '2025-07-15',
-  ssr: true,
+  ssr: process.env.NODE_ENV !== 'development' || process.env.NUXT_DEV_CLIENT_RENDERING !== '1',
   devtools: { enabled: false },
   dir: { public: join(siteRoot, 'public') },
   typescript: { strict: true },

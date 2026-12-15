@@ -2,14 +2,12 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Démarrer le site (Docker)",
+      "label": "Démarrer Showcase Immobilier sans SSR (Docker)",
       "type": "process",
-      "command": "bash",
+      "command": "make",
       "args": [
-        "-c",
-        "set -e\ngit_dir=$(git rev-parse --absolute-git-dir)\ncommon_dir=$(git rev-parse --path-format=absolute --git-common-dir)\nif [[ \"$git_dir\" == \"$common_dir\" ]]; then\n  printf 'Cible en développement : %s\\n' \"$1\"\n  exec make dev-webapp-localhost GD_TARGET=\"$1\"\nfi\nif [[ \"$1\" != \"showcase-immobilier\" ]]; then\n  echo 'Client 2 en développement est disponible uniquement depuis le checkout principal.' >&2\n  exit 1\nfi\nexec make demand-up TARGET=site",
-        "start-site",
-        "${input:siteTarget}"
+        "demand-up",
+        "TARGET=site"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -21,12 +19,13 @@
       "problemMatcher": []
     },
     {
-      "label": "Démarrer le site en SSR (Docker)",
+      "label": "Démarrer Showcase Immobilier en SSR (Docker)",
       "type": "process",
-      "command": "bash",
+      "command": "make",
       "args": [
-        "-c",
-        "set -e\ngit_dir=$(git rev-parse --absolute-git-dir)\ncommon_dir=$(git rev-parse --path-format=absolute --git-common-dir)\nif [[ \"$git_dir\" != \"$common_dir\" ]]; then\n  echo 'Le démarrage SSR utilise la stack du checkout principal. Lancez cette tâche depuis celui-ci.' >&2\n  exit 1\nfi\necho 'Cibles SSR : Showcase Immobilier et Client 2 (proxy local).'\nexec make dev-webapp-ssr BUILD=1"
+        "demand-up",
+        "TARGET=site",
+        "MODE=ssr"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -38,12 +37,12 @@
       "problemMatcher": []
     },
     {
-      "label": "Démarrer le dashboard (Docker)",
+      "label": "Démarrer le dashboard sans SSR (Docker)",
       "type": "process",
-      "command": "bash",
+      "command": "make",
       "args": [
-        "-c",
-        "set -e\ngit_dir=$(git rev-parse --absolute-git-dir)\ncommon_dir=$(git rev-parse --path-format=absolute --git-common-dir)\nif [[ \"$git_dir\" == \"$common_dir\" ]]; then\n  echo 'Cible SSR : dashboard (proxy en boucle locale).'\n  exec make dev-dashboard-ssr BUILD=1\nfi\nexec make demand-up TARGET=dashboard"
+        "demand-up",
+        "TARGET=dashboard"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -69,24 +68,6 @@
         "panel": "new"
       },
       "problemMatcher": []
-    }
-  ],
-  "inputs": [
-    {
-      "id": "siteTarget",
-      "type": "pickString",
-      "description": "Site à démarrer en développement",
-      "options": [
-        {
-          "label": "Showcase Immobilier",
-          "value": "showcase-immobilier"
-        },
-        {
-          "label": "Client 2",
-          "value": "client2-immobilier"
-        }
-      ],
-      "default": "showcase-immobilier"
     }
   ]
 }

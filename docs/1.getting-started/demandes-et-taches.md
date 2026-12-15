@@ -28,45 +28,59 @@ Remplacez l’identifiant, le sujet et le SHA par les valeurs de la demande. Le 
 
 ## Préparer et démarrer un environnement
 
-Dans le worktree de la demande, préparez l’environnement et renseignez les accès API nécessaires :
+Dans le worktree de la demande, démarrez Showcase avec le catalogue de
+démonstration, sans préparer d’accès API :
 
 ```bash
-make demand-env
-make demand-setup TARGET=site
 make demand-up TARGET=site
 ```
 
-Utilisez `TARGET=dashboard` pour préparer et démarrer le dashboard. Les commandes indiquent l’adresse et le port de chaque cible ; le site et le dashboard utilisent des ports et des projets distincts. L’API distante et ses données peuvent être partagées : les écritures nécessitent un projet de test explicitement affecté.
+Cette commande démarre le développement sans SSR. Pour effectuer le build
+standard et démarrer le SSR au même hôte, utilisez
+`make demand-up TARGET=site MODE=ssr`. Les modes se remplacent dans une même
+demande. La commande affiche l’URL `showcase-immobilier.dem-XXX.localhost`
+avec son port réservé.
+
+Le catalogue de démonstration est versionné, pas ses photos. Les deux modes
+montent en lecture seule le dossier `public/images` de Showcase du dépôt
+principal, sans copie dans le worktree de demande. Dans un nouveau clone,
+[restaurez d’abord les originaux dans le dépôt principal](setup-local.md).
+
+Utilisez `TARGET=dashboard` pour démarrer le dashboard, avec son projet et
+son port distincts. L’API distante et ses données peuvent être partagées :
+les écritures nécessitent un projet de test explicitement affecté.
 
 Pour arrêter une cible, utilisez `make demand-down TARGET=site` ou `make demand-down TARGET=dashboard`. Pour consulter ses journaux, utilisez `make demand-logs` avec la cible concernée.
 
 ## Démarrer depuis VS Code ou Agents
 
-Les tâches s’exécutent depuis le dossier ouvert, sans repli vers le checkout
-principal. Dans le checkout principal :
+Ouvrez le worktree de la demande dans VS Code ou Agents. Les tâches s’exécutent
+depuis le dossier ouvert, sans repli vers le checkout principal.
 
-| Tâche Docker | Adresses par défaut |
-| --- | --- |
-| Site en développement (Showcase Immobilier ou Client 2) | `http://localhost:3000` pour le site sélectionné |
-| Site SSR | `http://showcase-immobilier.preprod.localhost:8080` et `http://client2.preprod.localhost:8080` |
-| Dashboard | `http://dashboard.preprod.localhost:8080/connexion` ; proxy lié à la boucle locale |
+| Tâche Docker | Commande | Adresse de la demande |
+| --- | --- | --- |
+| Démarrer Showcase Immobilier sans SSR | `make demand-up TARGET=site` | `http://showcase-immobilier.dem-XXX.localhost:<port-site>/fr` |
+| Démarrer Showcase Immobilier en SSR | `make demand-up TARGET=site MODE=ssr` | Même adresse ; remplace le mode sans SSR |
+| Démarrer le dashboard sans SSR | `make demand-up TARGET=dashboard` | `http://dashboard.dem-XXX.localhost:<port-dashboard>/connexion` |
+| Lancer la CI locale | `bash infra/scripts/run-local-ci.sh` | — |
 
-Les trois hôtes SSR passent par le proxy Nginx : le port ne suffit pas pour
-choisir le site. Les tâches SSR partagent le port du proxy du checkout principal ;
-ne lancez pas ces deux piles simultanément sur le même port.
+Utilisez les ports annoncés au démarrage. Le dashboard utilise son propre
+Compose et ne remplace pas Showcase. Dans le checkout principal, les commandes
+Make historiques restent accessibles en terminal (`make dev-webapp-localhost`,
+`make dev-webapp-ssr BUILD=1`, `make dev-dashboard-ssr BUILD=1`) ; elles ne
+démarrent pas les environnements de demande. Client 2 n’est plus proposé
+dans les tâches VS Code ; ses commandes Make ne changent pas.
 
-Dans un worktree de demande, la tâche site démarre Showcase en développement
-et la tâche dashboard démarre le dashboard en développement. Par exemple pour
-DEM-044, les adresses de proxy sont
-`http://showcase-immobilier.dem-044.localhost:<port-proxy-site>` et
-`http://dashboard.dem-044.localhost:<port-proxy-dashboard>/connexion`.
-Client 2 en développement et le site SSR sont refusés dans ce contexte.
+## Retrouver les URLs des prévisualisations actives
 
-`make demand-ports` affiche les noms et ports publiés des conteneurs Compose
-actifs, y compris ceux des autres piles. Pour une demande, repérez les
-conteneurs de sa cible (site ou dashboard) et utilisez le port publié du
-conteneur Nginx avec l’hôte annoncé au démarrage. Le port du conteneur web
-est l’accès direct, distinct du port du proxy.
+`make demand-urls` liste les URLs publiées dans ce dépôt, avec la demande,
+la cible et le mode (`client` ou `ssr`). Pour limiter la liste à une demande,
+utilisez `make demand-urls DEMAND=DEM-043`. Les services arrêtés et les piles
+étrangères ne sont pas inclus ; la commande n’effectue aucune modification.
+
+Pour diagnostiquer les ports des conteneurs Compose, utilisez
+`make demand-ports`. Le port du conteneur web donne un accès direct,
+distinct de l’URL publiée par le proxy.
 
 ## Utiliser les fixtures de test
 
