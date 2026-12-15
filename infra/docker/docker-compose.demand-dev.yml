@@ -1,11 +1,61 @@
+x-preview-environment: &preview-environment
+  ACCOMMODATION_FIXTURES_ENABLED: "true"
+  CONTENT_PATH: /tmp/showcase-preview-content
+  SITE_URL: ${DEMAND_SITE_URL:?URL de demande requise}
+  NUXT_PUBLIC_SITE_URL: ${DEMAND_SITE_URL:?URL de demande requise}
+  PUBLIC_HOST: ${DASHBOARD_HOST:?Hôte de demande requis}
+
+x-preview-media: &preview-media
+  type: bind
+  source: ${DEMAND_MEDIA_DIR:?Dossier des médias du dépôt principal requis}
+  target: /app/public/images
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-preview-command: &preview-command |
+  mkdir -p "$$CONTENT_PATH"
+  cp -R /preview/content/. "$$CONTENT_PATH/"
+  for locale in fr en es; do
+    rm -rf "$$CONTENT_PATH/$$locale/accommodations"
+  done
+  cp -R /preview/catalog/. "$$CONTENT_PATH/"
+  exec "$$@"
+
 services:
   webapp-localhost:
     extends:
       file: infra/docker/docker-compose.dev.yml
       service: webapp-localhost
     environment:
-      SITE_URL: ${DEMAND_SITE_URL:?URL de demande requise}
-      PUBLIC_HOST: ${DASHBOARD_HOST:?Hôte de demande requis}
+      <<: *preview-environment
+      NUXT_DEV_CLIENT_RENDERING: "1"
+    volumes:
+      - ./webapp/sites/showcase-immobilier/content:/preview/content:ro
+      - ./webapp/fixtures/catalog:/preview/catalog:ro
+      - <<: *preview-media
+        target: /app/sites/showcase-immobilier/public/images
+    command: [sh, -ec, *preview-command, preview, bun, run, dev, --, --host, 0.0.0.0, --port, "3000"]
+  webapp-ssr:
+    profiles: [ssr]
+    extends:
+      file: infra/docker/docker-compose.dev.yml
+      service: webapp-ssr
+    build:
+      args:
+        SITE_URL: ${DEMAND_SITE_URL:?URL de demande requise}
+    environment:
+      <<: *preview-environment
+    networks:
+      default:
+        aliases: [webapp-localhost]
+    volumes:
+      - ./webapp/sites/showcase-immobilier/content:/preview/content:ro
+      - ./webapp/fixtures/catalog:/preview/catalog:ro
+      - <<: *preview-media
+        target: /app/.output/public/images
+      - *preview-media
+    command: [sh, -ec, *preview-command, preview, /entrypoint-ssr.sh]
   nginx:
     image: nginx:1.27-alpine
     environment:
@@ -15,6 +65,14 @@ services:
       webapp-localhost:
         condition: service_healthy
     ports:
-      - "${PUBLIC_PORT:?Port de demande requis}:80"
+      - "127.0.0.1:${PUBLIC_PORT:?Port de demande requis}:80"
+    labels:
+      local.showcase.preview.demand: ${DEMAND_ID:?Identifiant de demande requis}
+      local.showcase.preview.target: showcase-immobilier
+      local.showcase.preview.mode: ${DEMAND_MODE:-client}
+      local.showcase.preview.url: ${DEMAND_SITE_URL:?URL de demande requise}
     volumes:
       - ./infra/nginx/dashboard-dev.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infra/nginx/demand-images.conf:/etc/nginx/local.d/images.conf:ro
+      - <<: *preview-media
+        target: /usr/share/nginx/html/images

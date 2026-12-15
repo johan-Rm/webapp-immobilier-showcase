@@ -1,41 +1,41 @@
 services:
   webapp-localhost:
     build:
-      context: ./webapp
+      context: ${DEV_COMPOSE_ROOT:-.}/webapp
       dockerfile: ../infra/docker/Dockerfile.dev
     user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
     working_dir: /app
     init: true
     command: bun run dev -- --host 0.0.0.0 --port 3000
     volumes:
-      - ./webapp/base:/app/base:ro
-      - ./webapp/sites:/app/sites
-      - ./webapp/server:/app/server
-      - ./webapp/shared:/app/shared
-      - ./webapp/services:/app/services
-      - ./webapp/nuxt.config.ts:/app/nuxt.config.ts
-      - ./webapp/tsconfig.json:/app/tsconfig.json:ro
-      - ./webapp/vitest.config.ts:/app/vitest.config.ts:ro
-      - ./webapp/tailwind.config.ts:/app/tailwind.config.ts:ro
-      - ./webapp/package.json:/app/package.json:ro
-      - ./webapp/eslint.config.ts:/app/eslint.config.ts:ro
-      - ./webapp/prettier.config.cjs:/app/prettier.config.cjs:ro
-      - ./codebase-integrity:/codebase-integrity:ro
-      - ./webapp/schemas:/app/schemas
-      - ./webapp/sites/${GD_TARGET:-showcase-immobilier}/content:/app/content
-      - ./webapp/.data:/app/.data
-      - ./webapp/sites/${GD_TARGET:-showcase-immobilier}/public:/app/public
-      - ./webapp/scripts:/app/scripts
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/base:/app/base:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/sites:/app/sites
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/server:/app/server
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/shared:/app/shared
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/services:/app/services
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/nuxt.config.ts:/app/nuxt.config.ts
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/tsconfig.json:/app/tsconfig.json:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/vitest.config.ts:/app/vitest.config.ts:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/tailwind.config.ts:/app/tailwind.config.ts:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/package.json:/app/package.json:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/eslint.config.ts:/app/eslint.config.ts:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/prettier.config.cjs:/app/prettier.config.cjs:ro
+      - ${DEV_COMPOSE_ROOT:-.}/codebase-integrity:/codebase-integrity:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/schemas:/app/schemas
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/sites/${GD_TARGET:-showcase-immobilier}/content:/app/content
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/.data:/app/.data
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/sites/${GD_TARGET:-showcase-immobilier}/public:/app/public
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/scripts:/app/scripts
       # Setup reads the existing host config; it must not create a container-only .env.
-      - ./webapp/.env:/app/.env:ro
-      - ./webapp/fixtures:/app/fixtures:ro
-      - ${SCHEMAS_PATH:-./webapp/schemas/source}:/opt/app-schemas:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/.env:/app/.env:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/fixtures:/app/fixtures:ro
+      - ${SCHEMAS_PATH:-${DEV_COMPOSE_ROOT:-.}/webapp/schemas/source}:/opt/app-schemas:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
       - "${WEBAPP_DEV_PORT:-3000}:3000"
     env_file:
-      - ./webapp/.env
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/.env
     environment:
       GD_TARGET: ${GD_TARGET:-showcase-immobilier}
       NODE_ENV: development
@@ -77,11 +77,11 @@ services:
 
   webapp-ssr:
     build:
-      context: ./webapp
+      context: ${DEV_COMPOSE_ROOT:-.}/webapp
       dockerfile: ../infra/docker/Dockerfile
       additional_contexts:
-        schemas: ${SCHEMAS_PATH:-./webapp/schemas/source}
-        design: ./design
+        schemas: ${SCHEMAS_PATH:-${DEV_COMPOSE_ROOT:-.}/webapp/schemas/source}
+        design: ${DEV_COMPOSE_ROOT:-.}/design
       args:
         GD_TARGET: showcase-immobilier
         APP_ENV: ${APP_ENV:-dev}
@@ -93,7 +93,7 @@ services:
     working_dir: /app
     init: true
     env_file:
-      - ./webapp/.env
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/.env
     environment:
       GD_TARGET: showcase-immobilier
       NODE_ENV: production
@@ -112,10 +112,10 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - ./webapp/.data:/app/.data
-      - ./webapp/sites/showcase-immobilier/content:/app/content
-      - ${SCHEMAS_PATH:-./webapp/schemas/source}:/opt/app-schemas:ro
-      - ./webapp/sites/showcase-immobilier/public/images:/app/.output/public/images
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/.data:/app/.data
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/sites/showcase-immobilier/content:/app/content
+      - ${SCHEMAS_PATH:-${DEV_COMPOSE_ROOT:-.}/webapp/schemas/source}:/opt/app-schemas:ro
+      - ${DEV_COMPOSE_ROOT:-.}/webapp/sites/showcase-immobilier/public/images:/app/.output/public/images
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/fr || exit 1"]
       interval: 5s

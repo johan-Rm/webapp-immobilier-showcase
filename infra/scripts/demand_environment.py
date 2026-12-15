@@ -193,12 +193,14 @@ def compose_run(command, tree, variables):
     return subprocess.run(command, cwd=tree, env=variables).returncode
 
 
-def run(cwd, action, target):
+def run(cwd, action, target, mode='client'):
     """Piloter uniquement le projet Compose de la demande et de la cible."""
     if target not in ('site', 'dashboard'):
         raise ValueError('Cible attendue : site ou dashboard')
     if action not in ('setup', 'up', 'down', 'logs', 'test-up', 'test-down'):
         raise ValueError('Action inconnue')
+    if mode not in ('client', 'ssr') or (mode == 'ssr' and target != 'site'):
+        raise ValueError('Le mode SSR est réservé à Showcase Immobilier')
     root, tree, demand = identity(cwd)
     fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
     if action in ('test-up', 'test-down'):
@@ -222,18 +224,40 @@ def run(cwd, action, target):
     ports = entry['ports']
     dashboard = target == 'dashboard'
     host = ('dashboard.' if dashboard else 'showcase-immobilier.') + entry['host_suffix']
+    public_port = str(ports[3] if dashboard else ports[1])
+    url = 'http://' + host + ':' + public_port
+    project = 'showcase-' + fingerprint + '-' + demand.lower() + '-' + target
     variables = dict(os.environ, GD_TARGET='dashboard' if dashboard else 'showcase-immobilier',
                      WEBAPP_DEV_PORT=str(ports[2] if dashboard else ports[0]),
-                     PUBLIC_PORT=str(ports[3] if dashboard else ports[1]), DASHBOARD_HOST=host,
-                     DEMAND_SITE_URL='http://' + host + ':' + str(ports[3] if dashboard else ports[1]))
+                     PUBLIC_PORT=public_port, DASHBOARD_HOST=host, DEMAND_SITE_URL=url,
+                     COMPOSE_PROJECT_NAME=project, DEV_COMPOSE_ROOT=str(tree), DEMAND_ID=demand, DEMAND_MODE=mode)
+    if not dashboard:
+        variables['DEMAND_MEDIA_DIR'] = str(root / 'webapp/sites/showcase-immobilier/public/images')
     compose_file = ('infra/docker/docker-compose.dashboard-dev.yml' if dashboard
                     else 'infra/docker/docker-compose.demand-dev.yml')
-    command = ['docker', 'compose', '--project-name', 'showcase-' + fingerprint + '-' + demand.lower() + '-' + target,
+    command = ['docker', 'compose', '--project-name', project,
                '--project-directory', str(tree), '--env-file', str(env_path), '-f', compose_file]
+    if not dashboard:
+        command += ['--profile', 'ssr']
+        if action == 'up':
+            service, previous = ('webapp-ssr', 'webapp-localhost') if mode == 'ssr' else (
+                'webapp-localhost', 'webapp-ssr'
+            )
+            result = compose_run(command + ['up', '--build', '--wait', service], tree, variables)
+            if result:
+                return result
+            result = compose_run(command + ['stop', previous], tree, variables)
+            if result:
+                return result
+            # Reload the upstream address even when an app restarts in the same mode.
+            result = compose_run(command + ['up', '-d', '--no-deps', '--force-recreate', 'nginx'], tree, variables)
+            if not result:
+                print(f'Prévisualisation {demand} · showcase-immobilier · {mode} : {url}', flush=True)
+            return result
     actions = {'setup': ['run', '--rm', '--no-deps', 'webapp-localhost', 'bun', 'run', 'setup:local'],
                'up': ['up', '-d', 'webapp-localhost', 'nginx'], 'down': ['down'],
                'logs': ['logs', '-f', '--tail', '200']}
-    print('Environnement : http://' + host + ':' + variables['PUBLIC_PORT'], flush=True)
+    print('Environnement : ' + url, flush=True)
     return compose_run(command + actions[action], tree, variables)
 
 
@@ -242,6 +266,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['prepare', 'rebind', 'setup', 'up', 'down', 'logs', 'test-up', 'test-down'])
     parser.add_argument('--target', choices=['site', 'dashboard'], default='site')
+    parser.add_argument('--mode', choices=['client', 'ssr'], default='client')
     args = parser.parse_args()
     try:
         if args.action == 'rebind':
@@ -250,7 +275,7 @@ def main():
         if args.action == 'prepare':
             print(prepare(Path.cwd()))
             return 0
-        return run(Path.cwd(), args.action, args.target)
+        return run(Path.cwd(), args.action, args.target, args.mode)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
         print('Erreur : ' + str(error), file=__import__('sys').stderr)
         return 1

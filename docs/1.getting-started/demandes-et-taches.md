@@ -28,15 +28,27 @@ Remplacez l’identifiant, le sujet et le SHA par les valeurs de la demande. Le 
 
 ## Préparer et démarrer un environnement
 
-Dans le worktree de la demande, préparez l’environnement et renseignez les accès API nécessaires :
+Dans le worktree de la demande, démarrez Showcase avec le catalogue de
+démonstration, sans préparer d’accès API :
 
 ```bash
-make demand-env
-make demand-setup TARGET=site
 make demand-up TARGET=site
 ```
 
-Utilisez `TARGET=dashboard` pour préparer et démarrer le dashboard. Les commandes indiquent l’adresse et le port de chaque cible ; le site et le dashboard utilisent des ports et des projets distincts. L’API distante et ses données peuvent être partagées : les écritures nécessitent un projet de test explicitement affecté.
+Cette commande démarre le développement sans SSR. Pour effectuer le build
+standard et démarrer le SSR au même hôte, utilisez
+`make demand-up TARGET=site MODE=ssr`. Les modes se remplacent dans une même
+demande. La commande affiche l’URL `showcase-immobilier.dem-XXX.localhost`
+avec son port réservé.
+
+Le catalogue de démonstration est versionné, pas ses photos. Les deux modes
+montent en lecture seule le dossier `public/images` de Showcase du dépôt
+principal, sans copie dans le worktree de demande. Dans un nouveau clone,
+[restaurez d’abord les originaux dans le dépôt principal](setup-local.md).
+
+Utilisez `TARGET=dashboard` pour démarrer le dashboard, avec son projet et
+son port distincts. L’API distante et ses données peuvent être partagées :
+les écritures nécessitent un projet de test explicitement affecté.
 
 Pour arrêter une cible, utilisez `make demand-down TARGET=site` ou `make demand-down TARGET=dashboard`. Pour consulter ses journaux, utilisez `make demand-logs` avec la cible concernée.
 
