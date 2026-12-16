@@ -196,22 +196,16 @@ def check_recipe(root, name, text):
     }
     errors.extend(f'cible Make inconnue : {target}' for target, _ in commands if target not in targets)
     if name == 'TEST.md':
-        start_commands = [args for target, args in commands if target == 'test-up']
-        if start_commands != [{}]:
-            errors.append('une commande make test-up sans paramètre est requise')
-        fixture_makefile = root / 'infra/make/Makefile.dev'
-        ports = re.findall(
-            r'^WEBAPP_TEST_PORT[ \t]*\?=[ \t]*([0-9]{1,5})[ \t]*$',
-            fixture_makefile.read_text(encoding='utf-8') if fixture_makefile.is_file() else '',
-            re.MULTILINE,
-        )
-        if len(ports) != 1 or not 1024 <= int(ports[0]) <= 65535:
-            errors.append('port par défaut des fixtures introuvable ou invalide dans Makefile.dev')
-        else:
-            origin = f'http://127.0.0.1:{ports[0]}'
-            for target, args in commands:
-                if target in RUNTIME_TARGETS and args.get('WEBAPP_BASE_URL') != origin:
-                    errors.append(f'{target} : origine des fixtures attendue {origin}')
+        expected = [('runtime-tests-browser', ''), ('runtime-tests-load', ''),
+                    ('runtime-tests-lighthouse', 'desktop'), ('runtime-tests-lighthouse', 'mobile')]
+        runtime = [(target, args) for target, args in commands if target in RUNTIME_TARGETS]
+        if sorted((target, args.get('PROFILE', '')) for target, args in runtime) != sorted(expected):
+            errors.append('quatre contrôles runtime attendus : navigateur, charge, ordinateur et mobile')
+        for target, args in runtime:
+            if args.get('TARGET') != 'showcase-immobilier' or 'WEBAPP_BASE_URL' in args or 'GD_TARGET' in args:
+                errors.append(f'{target} : TARGET=showcase-immobilier sans URL imposée attendu')
+        if any(target == 'demand-test-up' for target, _ in commands):
+            errors.append('le serveur partagé doit rester facultatif')
     return errors
 
 

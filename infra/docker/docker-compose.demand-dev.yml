@@ -76,3 +76,8 @@ services:
       - ./infra/nginx/demand-images.conf:/etc/nginx/local.d/images.conf:ro
       - <<: *preview-media
         target: /usr/share/nginx/html/images
+
+networks:
+  default:
+    labels:
+      local.gd.worktree: "${DEV_COMPOSE_ROOT:-}"

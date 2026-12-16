@@ -30,6 +30,8 @@ Le graphe ne couvre ni les auto-imports ni les imports issus des templates. Il n
 
 Les workflows PR couvrent les trois cibles, avec installations verrouillées, tests applicatifs, conventions, contrats et builds SSR. Les contrôles de sécurité restent bloquants. La mutation pilote, la charge locale et Lighthouse se lancent à la demande ; leurs erreurs d’exécution bloquent et les mesures restent informatives tant que les budgets ne sont pas approuvés.
 
+Sans URL, Make réutilise le serveur prêt du worktree et de la cible ou reconstruit l’image, démarre les fixtures puis les arrête après le contrôle. Un contrôle concurrent ou un port occupé provoque un refus. Avec `WEBAPP_BASE_URL` explicite, le demandeur fournit l’image et le serveur ; Make ne gère pas leur cycle de vie. Voir [les commandes des fixtures](../1.getting-started/demandes-et-taches.md#utiliser-les-fixtures-de-test).
+
 Les fixtures simulent les dépendances distantes ; elles ne prouvent ni le fonctionnement d’une API réelle ni la qualité du déploiement de production. Un workflow configuré n’est réputé exécuté qu’après observation de son résultat distant.
 
 ## Rejouer la CI localement
@@ -48,7 +50,7 @@ de développement ni charger un fichier d’environnement privé.
 | Conventions, qualité du code source | `conventions-tests-functions` | Trois cibles |
 | Conventions, duplication | `conventions-tests-webapp-code-duplication-composables`, `conventions-tests-webapp-code-duplication-logic`, `conventions-tests-webapp-code-duplication-templates` | Webapp, une fois hors matrice |
 | Tests internes | `internal-tests-unit`, `internal-tests-integration`, `conventions-tests-contracts`, `internal-tests-coverage` ; `internal-tests-components` pour le dashboard | Trois cibles, sauf composants |
-| Runtime | `checks-fixture-start` (build SSR), `runtime-tests-browser` (Chromium), `runtime-tests-load` (k6) | Trois cibles |
+| Runtime | Serveur SSR isolé (build local), `runtime-tests-browser` (Chromium), `runtime-tests-load` (k6) | Trois cibles |
 | AIDE | `conventions-tests-docs`, `internal-tests-verifiers` | Dépôt |
 
 `internal-tests-demand-management` complète localement les contrôles du dépôt.

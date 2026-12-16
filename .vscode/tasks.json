@@ -7,7 +7,7 @@
       "command": "make",
       "args": [
         "demand-up",
-        "TARGET=site"
+        "TARGET=showcase-immobilier"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -24,7 +24,7 @@
       "command": "make",
       "args": [
         "demand-up",
-        "TARGET=site",
+        "TARGET=showcase-immobilier",
         "MODE=ssr"
       ],
       "options": {
@@ -75,8 +75,7 @@
       "command": "make",
       "args": [
         "runtime-tests-lighthouse",
-        "GD_TARGET=showcase-immobilier",
-        "WEBAPP_BASE_URL=http://127.0.0.1:19856",
+        "TARGET=showcase-immobilier",
         "PROFILE=mobile"
       ],
       "options": {
@@ -94,8 +93,7 @@
       "command": "make",
       "args": [
         "runtime-tests-lighthouse",
-        "GD_TARGET=showcase-immobilier",
-        "WEBAPP_BASE_URL=http://127.0.0.1:19856",
+        "TARGET=showcase-immobilier",
         "PROFILE=desktop"
       ],
       "options": {
@@ -113,8 +111,7 @@
       "command": "make",
       "args": [
         "runtime-tests-load",
-        "GD_TARGET=showcase-immobilier",
-        "WEBAPP_BASE_URL=http://127.0.0.1:19856"
+        "TARGET=showcase-immobilier"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -131,8 +128,7 @@
       "command": "make",
       "args": [
         "runtime-tests-browser",
-        "GD_TARGET=showcase-immobilier",
-        "WEBAPP_BASE_URL=http://127.0.0.1:19856"
+        "TARGET=showcase-immobilier"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
