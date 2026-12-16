@@ -205,7 +205,7 @@ describe('préparation explicite de l’image qualité', () => {
             'infra/make/Makefile.dev',
             ...action.split(' '),
             ...(action === 'quality-verify' ? ['FAMILY=contracts'] : []),
-            `GD_TARGET=${action.includes('components') ? 'dashboard' : 'showcase-immobilier'}`,
+            `TARGET=${action.includes('components') ? 'dashboard' : 'showcase-immobilier'}`,
             'WEBAPP_BASE_URL=http://127.0.0.1:19856',
             `CHECKS_COMPOSE=node ${docker}`,
             `CHECKS_DOCKER=node ${docker}`,
@@ -239,13 +239,13 @@ describe('préparation explicite de l’image qualité', () => {
     }
   }
   it('signale Make absent sans masquer la cause par un journal manquant ou NaN', () => {
-    expect(() => scenario(['checks-prepare'], 0, 0, '/absent-make-dem011')).toThrow(
+    expect(() => scenario(['checks-image-prepare'], 0, 0, '/absent-make-dem011')).toThrow(
       /Impossible de lancer Make.*ENOENT/,
     )
   })
   it('prépare une fois puis réutilise l’image pour plusieurs contrôles', () => {
     const { results, recorded } = scenario(
-      ['checks-prepare', 'conventions-tests-contracts', 'conventions-tests-contracts'],
+      ['checks-image-prepare', 'conventions-tests-contracts', 'conventions-tests-contracts'],
       0,
       1,
     )
@@ -275,17 +275,17 @@ describe('préparation explicite de l’image qualité', () => {
         'showcase-immobilier',
       ],
     ])
-    expect(results[1]!.stdout).toContain('make checks-prepare')
+    expect(results[1]!.stdout).toContain('make checks-image-prepare')
     expect(results[1]!.stdout).not.toContain(String.fromCharCode(27))
   })
   it('ignore les préparations répétées quand l’image existe', () => {
-    const { results, recorded } = scenario(['checks-prepare', 'checks-prepare'], 0, 1)
+    const { results, recorded } = scenario(['checks-image-prepare', 'checks-image-prepare'], 0, 1)
     expect(results.map((result) => result.status)).toEqual([0, 0])
     expect(recorded.filter((args) => args[0] === 'build')).toHaveLength(1)
     expect(results[1]!.stdout).toContain('préparation ignorée')
   })
   it('reconstruit explicitement même si l’image existe déjà', () => {
-    const { results, recorded } = scenario(['checks-rebuild'])
+    const { results, recorded } = scenario(['checks-image-rebuild'])
     expect(results[0]!.status).toBe(0)
     expect(recorded).toEqual([['build', 'verify']])
   })
@@ -345,6 +345,11 @@ describe('préparation explicite de l’image qualité', () => {
     'quality-conventions-check',
     'quality-check',
     'checks-run',
+    'checks-prepare',
+    'checks-rebuild',
+    'quality-prepare',
+    'quality-rebuild',
+    'test-up',
   ])('refuse le regroupement supprimé %s', (name) => {
     expect(() => scenario([name])).toThrow(/No rule to make target/)
   })
@@ -361,8 +366,6 @@ describe('préparation explicite de l’image qualité', () => {
   })
   it.each([
     ['quality-verify', 'conventions-tests-contracts'],
-    ['quality-prepare', 'checks-prepare'],
-    ['quality-rebuild', 'checks-rebuild'],
     ['quality-guards-check', 'conventions-tests-guards'],
     ['quality-services-check', 'conventions-tests-services'],
   ])('conserve %s comme délégation de compatibilité vers %s', (legacy, canonical) => {
@@ -388,7 +391,7 @@ describe('préparation explicite de l’image qualité', () => {
     expect(scenario([legacy]).recorded).toEqual(scenario([canonical]).recorded)
   })
   it('ne prétend pas que l’image est prête si sa préparation échoue', () => {
-    const { results } = scenario(['checks-prepare'], 17, 1)
+    const { results } = scenario(['checks-image-prepare'], 17, 1)
     expect(results[0]!.status).not.toBe(0)
     expect(results[0]!.stdout).not.toContain('Image prête')
   })
