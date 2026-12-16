@@ -36,3 +36,8 @@ Le 16 décembre 2026, l’humain valide le changement présenté pour commit. La
 ## Verdict final du 16 décembre 2026
 
 Validation globale explicite de DEM-047, incluant cette carte (e95eba90) et les tests c8ad4d56. Preuves et limites dans la demande.
+
+## Correctif après ouverture de la PR 44
+
+GitHub : échec du test de compatibilité de quality-verify pour Client 2 et Dashboard. Ajouter check et quality-verify au traitement de TARGET pour que la valeur explicite prime sur GD_TARGET hérité, sans modifier les tests.
+Contrôle local dans Docker : vitest run scripts/quality/ci-plan.vitest.ts avec GD_TARGET successivement à client2-immobilier, dashboard et showcase-immobilier : 67/67 pour chaque cible. Make à sec avec FAMILY=contracts sur les deux commandes : trois cibles reconnues, valeur héritée conservée sans TARGET, site refusé. Correctif validé par l’humain pour publication sur la PR 44 ; nouvelle CI en attente.

@@ -1,4 +1,4 @@
-ifneq ($(filter runtime-tests-% internal-tests-% third-party-tests-% conventions-tests-% demand-test-% _output-% _lane-test-up,$(MAKECMDGOALS)),)
+ifneq ($(filter check quality-verify runtime-tests-% internal-tests-% third-party-tests-% conventions-tests-% demand-test-% _output-% _lane-test-up,$(MAKECMDGOALS)),)
 ifneq ($(origin TARGET),undefined)
 ifneq ($(words $(TARGET)),1)
 $(error Une seule TARGET attendue)
