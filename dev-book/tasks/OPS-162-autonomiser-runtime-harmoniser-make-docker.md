@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-047-consolidation-taches-runtime-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-047-consolidation-taches-runtime-vscode`
-- État : implémentée, validée pour le commit unique incluant le cadrage et la carte.
+- État : validée par l’humain le 16 décembre 2026.
 - Dépendances : OPS-161 fournit les quatre tâches ; OPS-160 est vérifiée dans la recette finale.
 - Chemins autorisés : cette carte et sa demande, TEST.md, .vscode/tasks.json, Makefile, infra/{make,scripts,docker,tests}, documentation et consommateurs concernés dans docs, webapp/scripts/quality, codebase-integrity et .github/workflows.
 
@@ -32,3 +32,7 @@ Appliquer le recadrage de la demande en une seule intervention. Les tâches VS C
 ## Verdict humain
 
 Le 16 décembre 2026, l’humain valide le changement présenté pour commit. La vérification finale reste distincte.
+
+## Verdict final du 16 décembre 2026
+
+Validation globale explicite de DEM-047, incluant cette carte (e95eba90) et les tests c8ad4d56. Preuves et limites dans la demande.

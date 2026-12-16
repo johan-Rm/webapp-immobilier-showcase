@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-047-consolidation-taches-runtime-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-047-consolidation-taches-runtime-vscode`
-- État : validée pour commit
+- État : validée par l’humain le 16 décembre 2026.
 - Chemins autorisés : `TEST.md`, `dev-book/demand/DEM-047-consolidation-taches-runtime-vscode.md`, `dev-book/tasks/OPS-160-reclasser-couverture.md`
 - Dépendances : aucune.
 
@@ -33,3 +33,7 @@ Validation explicite du reclassement le 15 décembre 2026, condition de réussit
 ## Commits
 
 Commit initial identifié par le scope OPS-160.
+
+## Verdict final du 16 décembre 2026
+
+Validation globale explicite de DEM-047, incluant cette carte (218de9b1) et les tests c8ad4d56. Preuves et limites dans la demande.

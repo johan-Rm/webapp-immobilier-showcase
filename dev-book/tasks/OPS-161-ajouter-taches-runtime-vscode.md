@@ -6,7 +6,7 @@
 - Couche : devops
 - Branche : `demands/DEM-047-consolidation-taches-runtime-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-047-consolidation-taches-runtime-vscode`
-- État : validée pour commit
+- État : validée par l’humain le 16 décembre 2026.
 - Chemins autorisés : `.vscode/tasks.json`, `dev-book/demand/DEM-047-consolidation-taches-runtime-vscode.md`, `dev-book/tasks/OPS-161-ajouter-taches-runtime-vscode.md`
 - Dépendances : DEM-044 ; relever le SHA intégré dans develop et vérifier la disponibilité du socle sur la branche de demande. SHA d95f5ecc06682afbf3e62bea45705e8003e47e56 confirmé dans HEAD après rebase sur bd2cafe4. OPS-160 ne conditionne que la comparaison finale.
 
@@ -27,3 +27,7 @@ Validation explicite de la configuration pour commit, hors essais runtime et ver
 ## Commits
 
 Commit initial identifié par le scope OPS-161.
+
+## Verdict final du 16 décembre 2026
+
+Validation globale explicite de DEM-047, incluant cette carte (e18d2068) et les tests c8ad4d56. Preuves et limites dans la demande.

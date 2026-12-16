@@ -5,7 +5,7 @@
 - Branche : `demands/DEM-047-consolidation-taches-runtime-vscode`
 - Worktree : `/home/johan/www/graines-digitales/modern-web-apps/showcase-immobilier.worktrees/DEM-047-consolidation-taches-runtime-vscode`
 - Session hôte : `4fd29728-a787-401f-82a3-b18d83b06036`
-- État : extension implémentée le 16 décembre 2026, validée pour le commit supplémentaire ; vérification finale en attente.
+- État : validée par l’humain le 16 décembre 2026, prête pour livraison.
 
 ## Périmètre initial — historique avant recadrage
 
@@ -58,11 +58,18 @@ Client 2 : conserver ses usages techniques existants ou étendre la prévisualis
 | --- | --- | --- | --- |
 | [OPS-160](../tasks/OPS-160-reclasser-couverture.md) | devops | Couverture uniquement en 3, quatre appels runtime en 4 ; comparaison des blocs et contrôle documentaire | Aucune |
 | [OPS-161](../tasks/OPS-161-ajouter-taches-runtime-vscode.md) | devops | Quatre tâches conformes au tableau ; comparaison de la configuration et validation humaine | DEM-044 intégrée et disponible sur la branche |
-| [OPS-162](../tasks/OPS-162-autonomiser-runtime-harmoniser-make-docker.md) | devops | 8/8 lancements réussis, nettoyage vérifié ; migration simulée, quatre tests à adapter et parcours VS Code à valider | OPS-161 |
+| [OPS-162](../tasks/OPS-162-autonomiser-runtime-harmoniser-make-docker.md) | devops | 8/8 lancements réussis, nettoyage vérifié ; migration simulée, tests adaptés et parcours VS Code validés | OPS-161 |
 
 ## Vérification et livraison — historique initial
 
 Comparer ensemble la recette et les quatre tâches après les deux cartes, sans dépendance de réalisation entre elles. Aucun nouveau vérificateur permanent, aucune modification des tests, de la CI/CD, des seuils, des autres sites ou du scénario SaaS. Scores et latences informatifs ; erreurs techniques bloquantes. OPS-160 : classement validé par l’humain et contrôle documentaire réussi (4/4). Rebase autorisé sur bd2cafe4 : conflit de recette résolu en conservant develop, déjà conforme (sections 3 et 4). OPS-160 : 93670946 → 987e2a3c, traçabilité seule. OPS-161 : socle d95f5ecc intégré, comparaison réussie, configuration validée pour commit.
+
+## Verdict final du 16 décembre 2026
+
+Validation humaine explicite de toute la demande : OPS-160 (218de9b1), OPS-161 (e18d2068), OPS-162 (e95eba90) et tests (c8ad4d56). Version examinée : e95eba90 avec le diff des quatre fichiers de tests, vérifié identique avant commit.
+
+- Recette humaine : 35 bilans réussis, quatre tâches VS Code confirmées. Traitement SonarQube réussi ; Quality Gate indisponible, informatif.
+- Vérification ciblée : 134 tests réussis (35 infrastructure, 32 documentation et catalogue, 67 Vitest). Les quatre échecs initiaux sont résolus. Migration des anciens noms simulée, non vérifiée sur des prévisualisations réelles.
 
 ## Déclaration de contribution
 
