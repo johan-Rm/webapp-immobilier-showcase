@@ -1,3 +1,15 @@
+ifneq ($(filter check quality-verify runtime-tests-% internal-tests-% third-party-tests-% conventions-tests-% demand-test-% _output-% _lane-test-up,$(MAKECMDGOALS)),)
+ifneq ($(origin TARGET),undefined)
+ifneq ($(words $(TARGET)),1)
+$(error Une seule TARGET attendue)
+endif
+ifeq ($(filter showcase-immobilier dashboard client2-immobilier,$(TARGET)),)
+$(error TARGET non prise en charge : $(TARGET))
+endif
+override export GD_TARGET := $(TARGET)
+endif
+endif
+
 GIT_COMMON_DIR := $(shell git rev-parse --path-format=absolute --git-common-dir)
 COMPOSE_FILE := infra/docker/docker-compose.dev.yml
 DOCKER_RUN := docker compose --project-directory . --env-file webapp/.env -f $(COMPOSE_FILE) run --rm webapp-localhost
@@ -185,26 +197,26 @@ CHECKS_DOCKER ?= docker
 CHECKS_COMPOSE = WEBAPP_BASE_URL="$(WEBAPP_BASE_URL)" CHECKS_REPO_ROOT="$(CURDIR)" CHECKS_GIT_COMMON_DIR="$(GIT_COMMON_DIR)" $(CHECKS_DOCKER) compose --project-directory . --env-file /dev/null -f infra/docker/docker-compose.test.yml --profile quality
 CHECKS_INFO = python3 -c 'import os,sys; sys.path.insert(0,"codebase-integrity/commun"); from run_aide_checks import paint,supports_color; print(paint(sys.argv[1],"blue",supports_color(sys.stdout,os.environ)))'
 
-.PHONY: checks-prepare checks-rebuild check
-_output-checks-prepare:
+.PHONY: checks-image-prepare checks-image-rebuild check
+_output-checks-image-prepare:
 	@image=$$($(CHECKS_COMPOSE) config --format json | python3 -c 'import sys,json; c=json.load(sys.stdin); print(c["services"]["verify"].get("image") or c["name"]+"-verify")') || exit 2; \
 	  if $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1; then \
-	    $(CHECKS_INFO) "INFO — Image déjà prête : préparation ignorée, aucun build. Après modification des sources ou dépendances, lancer make checks-rebuild."; \
+	    $(CHECKS_INFO) "INFO — Image déjà prête : préparation ignorée, aucun build. Après modification des sources ou dépendances, lancer make checks-image-rebuild."; \
 	  else \
-	    $(MAKE) --no-print-directory checks-rebuild; \
+	    $(MAKE) --no-print-directory checks-image-rebuild; \
 	  fi
 
-_output-checks-rebuild:
+_output-checks-image-rebuild:
 	@$(CHECKS_INFO) "INFO — Construit l’image des tests avec les sources et dépendances actuelles ; aucun serveur web démarré."
 	@$(CHECKS_COMPOSE) build verify
 	@$(CHECKS_INFO) "INFO — Image prête. Les commandes de contrôle peuvent maintenant la réutiliser sans reconstruction."
 
 # Chaque commande exécute sa propre recette, même lors d’un appel Make multiple.
 define run-control
-	@$(CHECKS_INFO) "INFO — Utilise l’image existante, sans build ni téléchargement. Si elle manque, lancer make checks-prepare ; après modification des sources, lancer make checks-rebuild."
+	@$(CHECKS_INFO) "INFO — Utilise l’image existante, sans build ni téléchargement. Si elle manque, lancer make checks-image-prepare ; après modification des sources, lancer make checks-image-rebuild."
 	@mkdir -p webapp/.tmp/quality/console-tmp
 	@image=$$($(CHECKS_COMPOSE) config --format json | python3 -c 'import sys,json; c=json.load(sys.stdin); print(c["services"]["verify"].get("image") or c["name"]+"-verify")') || exit 2; \
-	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image des contrôles absente ou Docker indisponible : lancer make checks-prepare."; exit 2; }
+	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image des contrôles absente ou Docker indisponible : lancer make checks-image-prepare."; exit 2; }
 	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm $(2) verify $(1) $(if $(3),,--target $(if $(GD_TARGET),$(GD_TARGET),showcase-immobilier) $(if $(PROFILE),--profile $(PROFILE),))
 
 endef
@@ -214,10 +226,10 @@ define run-integrity-control
 endef
 
 define run-integrity-control-container
-	@$(CHECKS_INFO) "INFO — Utilise l’image de contrôles préparée par make checks-rebuild."
+	@$(CHECKS_INFO) "INFO — Utilise l’image de contrôles préparée par make checks-image-rebuild."
 	@mkdir -p webapp/.tmp/quality/console-tmp
 	@image=$$($(CHECKS_COMPOSE) config --format json | python3 -c 'import sys,json; c=json.load(sys.stdin); print(c["services"]["verify"].get("image") or c["name"]+"-verify")') || exit 2; \
-	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image des contrôles absente ou Docker indisponible : lancer make checks-prepare."; exit 2; }
+	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image des contrôles absente ou Docker indisponible : lancer make checks-image-prepare."; exit 2; }
 	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm $(2) --workdir /workspace --entrypoint bun verify $(1)
 endef
 
@@ -315,15 +327,10 @@ _output-internal-tests-verifiers:
 
 
 # Compatibilité des recettes existantes : toute exécution délègue au nom canonique.
-.PHONY: quality-verify quality-prepare quality-rebuild quality-guards-check quality-services-check
+.PHONY: quality-verify quality-guards-check quality-services-check
 quality-verify:
 	@$(MAKE) --no-print-directory check
 
-quality-prepare:
-	@$(MAKE) --no-print-directory checks-prepare
-
-quality-rebuild:
-	@$(MAKE) --no-print-directory checks-rebuild
 
 quality-guards-check:
 	@$(MAKE) --no-print-directory conventions-tests-guards
@@ -412,7 +419,7 @@ internal-tests-components:
 
 .PHONY: runtime-tests-browser _output-runtime-tests-browser
 runtime-tests-browser:
-	@python3 -B codebase-integrity/commun/check_presentation.py runtime-tests-browser -- $(MAKE) --no-print-directory _output-runtime-tests-browser
+	@python3 -B infra/scripts/runtime_server.py runtime-tests-browser
 
 .PHONY: internal-tests-mutation _output-internal-tests-mutation
 internal-tests-mutation:
@@ -457,11 +464,11 @@ third-party-tests-security:
 
 .PHONY: runtime-tests-load _output-runtime-tests-load
 runtime-tests-load:
-	@python3 -B codebase-integrity/commun/check_presentation.py runtime-tests-load -- $(MAKE) --no-print-directory _output-runtime-tests-load
+	@python3 -B infra/scripts/runtime_server.py runtime-tests-load
 
 .PHONY: runtime-tests-lighthouse _output-runtime-tests-lighthouse
 runtime-tests-lighthouse:
-	@python3 -B codebase-integrity/commun/check_presentation.py runtime-tests-lighthouse -- $(MAKE) --no-print-directory _output-runtime-tests-lighthouse
+	@python3 -B infra/scripts/runtime_server.py runtime-tests-lighthouse
 
 .PHONY: conventions-tests-frontend _output-conventions-tests-frontend
 conventions-tests-frontend:
@@ -496,46 +503,29 @@ _output-internal-tests-demand-management:
 	$(call run-demand-tests,test_demand_delivery.py,Vérifier les conditions de publication et de livraison)
 	$(call run-demand-tests,test_demand_environment.py,Vérifier la préparation et la traçabilité des environnements)
 
-.PHONY: checks-prepare _output-checks-prepare
-checks-prepare:
-	@python3 -B codebase-integrity/commun/check_presentation.py checks-prepare -- $(MAKE) --no-print-directory _output-checks-prepare
+.PHONY: checks-image-prepare _output-checks-image-prepare
+checks-image-prepare:
+	@python3 -B codebase-integrity/commun/check_presentation.py checks-image-prepare -- $(MAKE) --no-print-directory _output-checks-image-prepare
 
-.PHONY: checks-rebuild _output-checks-rebuild
-checks-rebuild:
-	@python3 -B codebase-integrity/commun/check_presentation.py checks-rebuild -- $(MAKE) --no-print-directory _output-checks-rebuild
+.PHONY: checks-image-rebuild _output-checks-image-rebuild
+checks-image-rebuild:
+	@python3 -B codebase-integrity/commun/check_presentation.py checks-image-rebuild -- $(MAKE) --no-print-directory _output-checks-image-rebuild
 
 
 # Serveur de fixtures explicite : construction SSR et service dans le même conteneur.
 WEBAPP_TEST_PORT ?= 19856
 CHECKS_FIXTURE_TARGET = $(if $(GD_TARGET),$(GD_TARGET),showcase-immobilier)
-CHECKS_FIXTURE_NAME = $(notdir $(CURDIR))-checks-fixture-$(CHECKS_FIXTURE_TARGET)
-.PHONY: test-up checks-fixture-start checks-fixture-stop
-test-up:
-	@$(CHECKS_DOCKER) info --format '{{.ServerVersion}}' >/dev/null
-	@$(MAKE) --no-print-directory checks-prepare
-	@$(MAKE) --no-print-directory _lane-test-up
-
-checks-fixture-start: _lane-test-up
-
+.PHONY: _lane-test-up
 _lane-test-up:
 	@case "$(CHECKS_FIXTURE_TARGET)" in showcase-immobilier|client2-immobilier|dashboard) ;; *) echo "Cible de fixtures inconnue"; exit 2 ;; esac
-	@python3 -c 'import socket,sys; port=int(sys.argv[1]); 1024 <= port <= 65535 or sys.exit(2); s=socket.socket(); s.bind(("127.0.0.1",port)); s.close()' "$(WEBAPP_TEST_PORT)" 2>/dev/null || { echo "Port local invalide ou indisponible : $(WEBAPP_TEST_PORT). Aucun conteneur lancé."; exit 2; }
+	@python3 -B -c 'import sys; sys.path.insert(0,"infra/scripts"); from demand_environment import available; port=int(sys.argv[1]); sys.exit(not (1024 <= port <= 65535 and available([port])))' "$(WEBAPP_TEST_PORT)" 2>/dev/null || { echo "Port local invalide ou indisponible : $(WEBAPP_TEST_PORT). Aucun conteneur lancé."; exit 2; }
 	@mkdir -p webapp/.tmp/quality/console-tmp
 	@image=$$($(CHECKS_COMPOSE) config --format json | python3 -c 'import sys,json; c=json.load(sys.stdin); print(c["services"]["verify"].get("image") or c["name"]+"-verify")') || exit 2; \
-	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image absente : lancer make checks-prepare."; exit 2; }
+	  $(CHECKS_DOCKER) image inspect "$$image" >/dev/null 2>&1 || { echo "Image absente : lancer make checks-image-prepare."; exit 2; }
 	@$(CHECKS_INFO) "Démarrage de l’environnement de test — $(CHECKS_FIXTURE_TARGET)"
 	@printf '%s\n' '  Image Docker des contrôles   Prête' '  Conteneur de test            Application Nuxt en mode SSR' '  Données de test              Catalogue et médias de démonstration' '  API de test                  Réponses simulées'
 	@$(CHECKS_INFO) "Construction : webapp/.tmp/quality/browser-fixture-build-$(CHECKS_FIXTURE_TARGET).log"
-	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm --name "$(CHECKS_FIXTURE_NAME)" -e GD_TARGET="$(CHECKS_FIXTURE_TARGET)" -e WEBAPP_TEST_PORT="$(WEBAPP_TEST_PORT)" -e BROWSER_FIXTURES=1 -e MEDIA_FIXTURES=1 app-test
-
-checks-fixture-stop: _lane-test-down
-
-_lane-test-down:
-	@case "$(CHECKS_FIXTURE_TARGET)" in showcase-immobilier|client2-immobilier|dashboard) ;; *) echo "Cible de fixtures inconnue"; exit 2 ;; esac
-	@$(CHECKS_INFO) "INFO — Arrête uniquement le conteneur de fixtures $(CHECKS_FIXTURE_NAME)."
-	@$(CHECKS_DOCKER) stop --timeout 15 "$(CHECKS_FIXTURE_NAME)"
-
-.PHONY: _lane-test-up _lane-test-down
+	@$(CHECKS_COMPOSE) run --pull never --no-deps --rm $(if $(FIXTURE_OWNER),-d --label local.gd.runtime.owner=$(FIXTURE_OWNER)) --name "$(CHECKS_FIXTURE_NAME)" -e GD_TARGET="$(CHECKS_FIXTURE_TARGET)" -e WEBAPP_TEST_PORT="$(WEBAPP_TEST_PORT)" -e BROWSER_FIXTURES=1 -e MEDIA_FIXTURES=1 app-test
 
 .PHONY: conventions-tests-types-placement _output-conventions-tests-types-placement
 conventions-tests-types-placement:

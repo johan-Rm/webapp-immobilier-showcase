@@ -2,7 +2,6 @@
 """Contrôler la publication ou libérer un espace documentaire livré."""
 import argparse
 import fcntl
-import hashlib
 import os
 import subprocess
 import tempfile
@@ -12,6 +11,7 @@ from pathlib import Path
 import re
 import sys
 
+from demand_environment import assert_runtime_absent, projects
 from demand_worktree import context, demand_branch, git
 
 
@@ -79,11 +79,8 @@ def environment_guard(root, identifier, destination):
 
 def clean_environment(root, identifier, destination, allow_cleanup=True):
     """Nettoyer uniquement des objets Compose identifiés, après contrôle complet."""
-    fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
-    prefix = 'showcase-' + fingerprint + '-' + identifier.lower() + '-'
     containers, networks = [], []
-    for target in ('site', 'dashboard', 'test'):
-        project = prefix + target
+    for project in projects(root, identifier):
         args = ['--filter', 'label=com.docker.compose.project=' + project]
         container_ids = docker('ps', '-aq', *args).splitlines()
         network_ids = docker('network', 'ls', '-q', *args).splitlines()
@@ -100,9 +97,11 @@ def clean_environment(root, identifier, destination, allow_cleanup=True):
         if network_ids:
             for item in json.loads(docker('network', 'inspect', *network_ids)):
                 labels = item.get('Labels') or {}
-                if labels.get('com.docker.compose.project') != project:
+                if (labels.get('com.docker.compose.project') != project
+                        or project.startswith('gd-') and labels.get('local.gd.worktree') != str(destination)):
                     raise ValueError('Réseau étranger ou ambigu ; aucun nettoyage')
                 networks.append((item['Id'], set((item.get('Containers') or {}).keys())))
+    assert_runtime_absent(identifier)
     owned = {item[0] for item in containers}
     if any(attached - owned for _, attached in networks):
         raise ValueError('Réseau partagé avec un conteneur étranger ; aucun nettoyage')

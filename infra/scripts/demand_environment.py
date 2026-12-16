@@ -34,13 +34,33 @@ def available(ports):
         for port in ports:
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sockets.append(sock)
+            # Autoriser les connexions terminées (TIME_WAIT), jamais un autre écouteur.
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             sock.bind(('127.0.0.1', port))
+            sock.listen()
         return True
     except OSError:
         return False
     finally:
         for sock in sockets:
             sock.close()
+
+
+def legacy_prefix(root, demand):
+    fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
+    return f'showcase-{fingerprint}-{demand.lower()}-'
+
+
+def projects(root, demand):
+    return [legacy_prefix(root, demand) + key for key in ('site', 'dashboard', 'test')] + [
+        f'gd-{demand.lower()}-{target}' for target in ('showcase-immobilier', 'dashboard')]
+
+
+def assert_runtime_absent(demand):
+    from demand_delivery import docker
+    pattern = f'name=^/gd-{demand.lower()}-.*-runtime-server$'
+    if docker('ps', '-aq', '--filter', pattern):
+        raise ValueError('Serveur de test présent : vérifier sa cible et utiliser demand-test-down')
 
 
 def assert_rebind_safe(root, demand, old_path, tree):
@@ -59,9 +79,7 @@ def assert_rebind_safe(root, demand, old_path, tree):
             or tree.parent.is_symlink() or tree.is_symlink()
             or old.exists() or any(r.get('worktree') == str(old) for r in records)):
         raise ValueError('Ancien ou nouveau worktree ambigu ; correction refusée')
-    fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
-    for target in ('site', 'dashboard', 'test'):
-        project = 'showcase-' + fingerprint + '-' + demand.lower() + '-' + target
+    for project in projects(root, demand):
         filters = ['--filter', 'label=com.docker.compose.project=' + project]
         ids = docker('ps', '-aq', *filters).splitlines()
         if ids:
@@ -72,6 +90,8 @@ def assert_rebind_safe(root, demand, old_path, tree):
                     raise ValueError('Conteneur lié à un autre chemin ou ambigu ; correction refusée')
         if docker('network', 'ls', '-q', *filters):
             raise ValueError('Réseau de la demande présent ; correction refusée')
+
+    assert_runtime_absent(demand)
 
 
 def reserve(cwd, rebind=False):
@@ -188,6 +208,22 @@ def prepare(cwd):
     return env_path
 
 
+def project_present(tree, project):
+    from demand_delivery import docker
+    filters = ['--filter', 'label=com.docker.compose.project=' + project]
+    ids = docker('ps', '-aq', *filters).splitlines()
+    if ids:
+        for item in json.loads(docker('inspect', *ids)):
+            if item['Config']['Labels'].get('com.docker.compose.project.working_dir') != str(tree):
+                raise ValueError('Projet Docker occupé par un autre worktree')
+    networks = docker('network', 'ls', '-q', *filters).splitlines()
+    if networks and project.startswith('gd-'):
+        for network in json.loads(docker('network', 'inspect', *networks)):
+            if network['Labels'].get('local.gd.worktree') != str(tree):
+                raise ValueError('Réseau Docker étranger ou ambigu')
+    return bool(ids or networks)
+
+
 def compose_run(command, tree, variables):
     import subprocess
     return subprocess.run(command, cwd=tree, env=variables).returncode
@@ -195,27 +231,21 @@ def compose_run(command, tree, variables):
 
 def run(cwd, action, target, mode='client'):
     """Piloter uniquement le projet Compose de la demande et de la cible."""
-    if target not in ('site', 'dashboard'):
-        raise ValueError('Cible attendue : site ou dashboard')
-    if action not in ('setup', 'up', 'down', 'logs', 'test-up', 'test-down'):
+    if target not in ('showcase-immobilier', 'dashboard'):
+        raise ValueError('Cible attendue : showcase-immobilier ou dashboard')
+    if action not in ('setup', 'up', 'down', 'logs'):
         raise ValueError('Action inconnue')
-    if mode not in ('client', 'ssr') or (mode == 'ssr' and target != 'site'):
+    if mode not in ('client', 'ssr') or (mode == 'ssr' and target != 'showcase-immobilier'):
         raise ValueError('Le mode SSR est réservé à Showcase Immobilier')
     root, tree, demand = identity(cwd)
-    fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
-    if action in ('test-up', 'test-down'):
-        from fixture_container import prepare_test_container
-        name = 'showcase-' + fingerprint + '-' + demand.lower() + '-test'
-        entry = reserve(tree)
-        if action == 'test-down' and not prepare_test_container(tree, name):
-            raise ValueError('Serveur de test absent ; aucune action effectuée')
-        test_target = 'dashboard' if target == 'dashboard' else 'showcase-immobilier'
-        return compose_run(['make', '--no-print-directory',
-                            'test-up' if action == 'test-up' else 'checks-fixture-stop',
-                            'GD_TARGET=' + test_target,
-                            'CHECKS_FIXTURE_NAME=' + name,
-                            'WEBAPP_TEST_PORT=' + str(entry['ports'][4])], tree,
-                           dict(os.environ, COMPOSE_PROJECT_NAME='showcase-' + fingerprint + '-' + demand.lower() + '-test'))
+    project = f'gd-{demand.lower()}-{target}'
+    old = legacy_prefix(root, demand) + ('site' if target == 'showcase-immobilier' else target)
+    if project_present(tree, old):
+        if action not in ('down', 'logs'):
+            raise ValueError('Ancienne prévisualisation : lancer demand-down avant migration')
+        project = old
+    else:
+        project_present(tree, project)
     env_path = tree / 'webapp/.env'
     if action in ('down', 'logs') and not env_path.is_file():
         raise ValueError('Environnement absent ; aucune action effectuée')
@@ -226,7 +256,6 @@ def run(cwd, action, target, mode='client'):
     host = ('dashboard.' if dashboard else 'showcase-immobilier.') + entry['host_suffix']
     public_port = str(ports[3] if dashboard else ports[1])
     url = 'http://' + host + ':' + public_port
-    project = 'showcase-' + fingerprint + '-' + demand.lower() + '-' + target
     variables = dict(os.environ, GD_TARGET='dashboard' if dashboard else 'showcase-immobilier',
                      WEBAPP_DEV_PORT=str(ports[2] if dashboard else ports[0]),
                      PUBLIC_PORT=public_port, DASHBOARD_HOST=host, DEMAND_SITE_URL=url,
@@ -264,8 +293,8 @@ def run(cwd, action, target, mode='client'):
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['prepare', 'rebind', 'setup', 'up', 'down', 'logs', 'test-up', 'test-down'])
-    parser.add_argument('--target', choices=['site', 'dashboard'], default='site')
+    parser.add_argument('action', choices=['prepare', 'rebind', 'setup', 'up', 'down', 'logs'])
+    parser.add_argument('--target', choices=['showcase-immobilier', 'dashboard'], default='showcase-immobilier')
     parser.add_argument('--mode', choices=['client', 'ssr'], default='client')
     args = parser.parse_args()
     try:

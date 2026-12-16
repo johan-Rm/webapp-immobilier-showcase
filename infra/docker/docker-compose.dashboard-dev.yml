@@ -72,3 +72,8 @@ services:
       - "${PUBLIC_PORT:-19405}:80"
     volumes:
       - ./infra/nginx/dashboard-dev.conf.template:/etc/nginx/templates/default.conf.template:ro
+
+networks:
+  default:
+    labels:
+      local.gd.worktree: "${DEV_COMPOSE_ROOT:-}"

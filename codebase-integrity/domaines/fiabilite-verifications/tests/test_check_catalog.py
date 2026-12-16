@@ -25,7 +25,7 @@ class CatalogueTest(unittest.TestCase):
         self.assertEqual(len(displayed_tests), 36)
         self.assertEqual(len(names), len(set(names)))
         self.assertLessEqual(set(names), expected)
-        for name in ('dev-playwright', 'preprod-check', 'checks-prepare'):
+        for name in ('dev-playwright', 'preprod-check', 'checks-image-prepare', 'checks-image-rebuild'):
             self.assertIn(name, names)
         self.assertNotIn('conventions-tests-frontend-check', names)
         self.assertNotIn('test-unit', names)

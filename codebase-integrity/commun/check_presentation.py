@@ -18,8 +18,8 @@ from run_aide_checks import paint, supports_color
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECK_IMAGE = 'Image des contrôles préparée.'
-TARGETED = f'{CHECK_IMAGE} GD_TARGET si nécessaire (showcase-immobilier par défaut).'
-FIXTURES = f'{TARGETED} Serveur de fixtures démarré ; WEBAPP_BASE_URL explicite.'
+TARGETED = f'{CHECK_IMAGE} TARGET si nécessaire (showcase-immobilier par défaut).'
+FIXTURES = 'Docker ; serveur automatique ou WEBAPP_BASE_URL explicite avec image préparée.'
 LOCAL_FIXTURES = f'{FIXTURES} Origine HTTP de boucle locale.'
 NO_REQUIREMENTS = 'Aucun (commande inactive).'
 
@@ -37,23 +37,23 @@ class Control:
 
 # Métadonnées utilisées par le bandeau d’exécution et le manuel consultatif.
 META = {
-    'checks-fixture-start': Control(
-        'Serveur de test', 'Environnement', 'Démarrage des fixtures', 'Docker Compose', 'Préparation',
-        'Démarre le serveur de fixtures sans préparer l’image.',
-        'Image des contrôles préparée ; GD_TARGET et WEBAPP_TEST_PORT pour les fixtures.',
+    'demand-test-status': Control(
+        'Serveur de test', 'Environnement', 'État des fixtures', 'Docker Compose', 'Préparation',
+        'Indique si le serveur de la cible est prêt.',
+        'Docker ; TARGET si nécessaire.',
     ),
-    'checks-fixture-stop': Control(
+    'demand-test-down': Control(
         'Serveur de test', 'Environnement', 'Arrêt des fixtures', 'Docker', 'Préparation',
         'Arrête le conteneur de fixtures de la cible sans arrêter les autres.',
-        'Docker et conteneur de fixtures de la cible ; GD_TARGET si nécessaire.',
+        'Docker et conteneur de fixtures de la cible ; TARGET si nécessaire.',
     ),
-    'checks-prepare': Control(
+    'checks-image-prepare': Control(
         'Préparation', 'Environnement', 'Réutiliser ou construire l’image', 'Docker Compose', 'Prérequis',
         'Vérifie la présence de l’image Docker des contrôles et la construit lorsqu’elle est absente '
         'pour préparer les prochaines commandes.',
         'Docker Compose ; réseau si une construction est nécessaire.',
     ),
-    'checks-rebuild': Control(
+    'checks-image-rebuild': Control(
         'Préparation', 'Environnement', 'Construire explicitement l’image', 'Docker Compose', 'Prérequis',
         'Reconstruit l’image Docker des contrôles à partir des sources et dépendances actuelles du '
         'worktree.',
@@ -167,7 +167,7 @@ META = {
         'Composants', 'Tests internes', 'Pilote Dashboard', 'Nuxt / Vitest', 'Bloquant',
         'Monte le formulaire pilote Dashboard dans un environnement Nuxt et vérifie ses champs, ses '
         'interactions et ses états.',
-        'Image des contrôles préparée ; GD_TARGET=dashboard uniquement.',
+        'Image des contrôles préparée ; TARGET=dashboard uniquement.',
     ),
     'internal-tests-coverage': Control(
         'Couverture', 'Tests internes', 'Code exécuté', 'Vitest / V8', 'Exécution bloquante ; résultat informatif',
@@ -245,10 +245,10 @@ META = {
         'Contrôle de charge des lectures SaaS suspendu ; aucun test exécuté.',
         NO_REQUIREMENTS,
     ),
-    'test-up': Control(
+    'demand-test-up': Control(
         'Serveur de test', 'Environnement', 'Démarrage des fixtures', 'Docker Compose', 'Préparation',
         'Prépare l’image si nécessaire et construit le serveur SSR de fixtures.',
-        'Docker Compose ; GD_TARGET et WEBAPP_TEST_PORT si le port par défaut ne convient pas.',
+        'Docker Compose ; TARGET et WEBAPP_TEST_PORT si le port par défaut ne convient pas.',
     ),
     'third-party-tests-format': Control(
         'Code', 'Outils tiers', 'Mise en forme des fichiers', 'Prettier', 'Bloquant',
@@ -305,7 +305,7 @@ def precondition(command, env):
     if command in ('runtime-tests-browser', 'runtime-tests-load', 'runtime-tests-lighthouse') and not env.get('WEBAPP_BASE_URL'):
         return 'WEBAPP_BASE_URL absente ; préparer un serveur de test séparément.'
     if command == 'internal-tests-components' and env.get('GD_TARGET', 'showcase-immobilier') != 'dashboard':
-        return 'Le pilote de composants est disponible uniquement avec GD_TARGET=dashboard.'
+        return 'Le pilote de composants est disponible uniquement avec TARGET=dashboard.'
     return None
 
 

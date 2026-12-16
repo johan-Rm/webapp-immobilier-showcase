@@ -17,7 +17,7 @@ FAMILIES = (
 EXTRAS = (
     ('PARCOURS ET RAPPORTS DE DÉVELOPPEMENT', ('dev-playwright', 'dev-playwright-report')),
     ('PRÉPARATION ET FIXTURES', (
-        'checks-prepare', 'checks-rebuild', 'test-up', 'checks-fixture-start', 'checks-fixture-stop',
+        'checks-image-prepare', 'checks-image-rebuild', 'demand-test-up', 'demand-test-status', 'demand-test-down',
     )),
     ('DIAGNOSTICS D’EXPLOITATION', (
         'dev-check-ssr', 'dev-check-dashboard-ssr', 'preprod-check', 'prod-check',
@@ -86,7 +86,7 @@ def catalogue(root):
     lines = [
         'CODEBASE INTEGRITY — MANUEL DES CONTRÔLES',
         'Ce manuel décrit les commandes sans exécuter de contrôle ni préparer d’environnement.',
-        'Quand GD_TARGET est indiqué, les cibles sont showcase-immobilier, client2-immobilier et dashboard',
+        'Quand TARGET est indiqué, les cibles sont showcase-immobilier, client2-immobilier et dashboard',
         '(sauf cible imposée par la commande).',
     ]
     for label, commands in sections:

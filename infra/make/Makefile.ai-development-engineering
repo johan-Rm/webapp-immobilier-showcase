@@ -90,7 +90,7 @@ demand-publication-check:
 demand-release:
 	python3 -B infra/scripts/demand_delivery.py release "$${DEMAND}" --target "$${TARGET}" --squash "$${SQUASH}"
 
-.PHONY: demand-env demand-env-rebind demand-setup demand-up demand-down demand-logs demand-test-up demand-test-down
+.PHONY: demand-env demand-env-rebind demand-setup demand-up demand-down demand-logs
 .PHONY: demand-ports demand-urls
 
 demand-urls:
@@ -104,5 +104,9 @@ demand-env:
 demand-env-rebind:
 	python3 -B infra/scripts/demand_environment.py rebind
 
-demand-setup demand-up demand-down demand-logs demand-test-up demand-test-down:
-	python3 -B infra/scripts/demand_environment.py $(patsubst demand-%,%,$@) --target "$${TARGET:-site}" --mode "$${MODE:-client}"
+demand-setup demand-up demand-down demand-logs:
+	python3 -B infra/scripts/demand_environment.py $(patsubst demand-%,%,$@) --target "$${TARGET:-showcase-immobilier}" --mode "$${MODE:-client}"
+
+.PHONY: demand-test-up demand-test-down demand-test-status
+demand-test-up demand-test-down demand-test-status:
+	@python3 -B infra/scripts/runtime_server.py $@

@@ -16,7 +16,8 @@ def docker(*args):
 
 def active_urls(root, worktrees, demand_filter):
     fingerprint = hashlib.sha256(str(root).encode()).hexdigest()[:8]
-    pattern = re.compile(rf'showcase-{fingerprint}-(dem-[0-9]{{3,}})-(site|dashboard)')
+    current = re.compile(r'gd-(dem-[0-9]{3,})-(showcase-immobilier|dashboard)')
+    legacy = re.compile(rf'showcase-{fingerprint}-(dem-[0-9]{{3,}})-(site|dashboard)')
     branches = {record['worktree']: record.get('branch', '') for record in worktrees}
     ids = docker('ps', '--filter', 'label=com.docker.compose.project',
                  '--filter', 'status=running', '--format', '{{.ID}}').splitlines()
@@ -35,7 +36,7 @@ def active_urls(root, worktrees, demand_filter):
         if running != 'true' or not labels:
             continue
         project = labels.get('com.docker.compose.project', '')
-        match = pattern.fullmatch(project)
+        match = current.fullmatch(project) or legacy.fullmatch(project)
         if not match or labels.get('com.docker.compose.oneoff') != 'False':
             continue
         demand, target = match[1].upper(), match[2]
@@ -43,11 +44,11 @@ def active_urls(root, worktrees, demand_filter):
         if not re.fullmatch(rf'refs/heads/demands/{demand}-[a-z0-9]+(?:-[a-z0-9]+)*', branch):
             continue
         if not demand_filter or demand == demand_filter:
-            services = projects.setdefault((demand, target), {})
+            services = projects.setdefault((demand, target, project), {})
             services[labels.get('com.docker.compose.service')] = labels, ports or {}
 
     entries = []
-    for (demand, target), services in sorted(projects.items()):
+    for (demand, target, _), services in sorted(projects.items()):
         if 'nginx' not in services:
             continue
         labels, ports = services['nginx']

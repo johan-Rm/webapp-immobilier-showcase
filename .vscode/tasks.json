@@ -7,7 +7,7 @@
       "command": "make",
       "args": [
         "demand-up",
-        "TARGET=site"
+        "TARGET=showcase-immobilier"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -24,7 +24,7 @@
       "command": "make",
       "args": [
         "demand-up",
-        "TARGET=site",
+        "TARGET=showcase-immobilier",
         "MODE=ssr"
       ],
       "options": {
@@ -59,6 +59,76 @@
       "command": "bash",
       "args": [
         "infra/scripts/run-local-ci.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Audit mobile (Lighthouse)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-lighthouse",
+        "TARGET=showcase-immobilier",
+        "PROFILE=mobile"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Audit ordinateur (Lighthouse)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-lighthouse",
+        "TARGET=showcase-immobilier",
+        "PROFILE=desktop"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Montée en charge (k6)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-load",
+        "TARGET=showcase-immobilier"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "inAgents": true,
+      "presentation": {
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests runtime : Parcours utilisateur (Playwright)",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "runtime-tests-browser",
+        "TARGET=showcase-immobilier"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

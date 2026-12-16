@@ -32,12 +32,12 @@ Dans le worktree de la demande, démarrez Showcase avec le catalogue de
 démonstration, sans préparer d’accès API :
 
 ```bash
-make demand-up TARGET=site
+make demand-up TARGET=showcase-immobilier
 ```
 
 Cette commande démarre le développement sans SSR. Pour effectuer le build
 standard et démarrer le SSR au même hôte, utilisez
-`make demand-up TARGET=site MODE=ssr`. Les modes se remplacent dans une même
+`make demand-up TARGET=showcase-immobilier MODE=ssr`. Les modes se remplacent dans une même
 demande. La commande affiche l’URL `showcase-immobilier.dem-XXX.localhost`
 avec son port réservé.
 
@@ -50,7 +50,7 @@ Utilisez `TARGET=dashboard` pour démarrer le dashboard, avec son projet et
 son port distincts. L’API distante et ses données peuvent être partagées :
 les écritures nécessitent un projet de test explicitement affecté.
 
-Pour arrêter une cible, utilisez `make demand-down TARGET=site` ou `make demand-down TARGET=dashboard`. Pour consulter ses journaux, utilisez `make demand-logs` avec la cible concernée.
+Pour arrêter une cible, utilisez `make demand-down TARGET=showcase-immobilier` ou `make demand-down TARGET=dashboard`. Pour consulter ses journaux, utilisez `make demand-logs` avec la cible concernée.
 
 ## Démarrer depuis VS Code ou Agents
 
@@ -59,8 +59,8 @@ depuis le dossier ouvert, sans repli vers le checkout principal.
 
 | Tâche Docker | Commande | Adresse de la demande |
 | --- | --- | --- |
-| Démarrer Showcase Immobilier sans SSR | `make demand-up TARGET=site` | `http://showcase-immobilier.dem-XXX.localhost:<port-site>/fr` |
-| Démarrer Showcase Immobilier en SSR | `make demand-up TARGET=site MODE=ssr` | Même adresse ; remplace le mode sans SSR |
+| Démarrer Showcase Immobilier sans SSR | `make demand-up TARGET=showcase-immobilier` | `http://showcase-immobilier.dem-XXX.localhost:<port-site>/fr` |
+| Démarrer Showcase Immobilier en SSR | `make demand-up TARGET=showcase-immobilier MODE=ssr` | Même adresse ; remplace le mode sans SSR |
 | Démarrer le dashboard sans SSR | `make demand-up TARGET=dashboard` | `http://dashboard.dem-XXX.localhost:<port-dashboard>/connexion` |
 | Lancer la CI locale | `bash infra/scripts/run-local-ci.sh` | — |
 
@@ -84,14 +84,19 @@ distinct de l’URL publiée par le proxy.
 
 ## Utiliser les fixtures de test
 
-Depuis le worktree de la demande, démarrez ou arrêtez les fixtures de la cible :
+Les contrôles runtime et les quatre tâches VS Code fonctionnent seuls. Pour enchaîner des contrôles sans reconstruire le serveur, démarrez-le dans un terminal et consultez son état ou arrêtez-le depuis un autre :
 
 ```bash
-make demand-test-up TARGET=site
-make demand-test-down TARGET=site
+make demand-test-up TARGET=showcase-immobilier
+make demand-test-status TARGET=showcase-immobilier
+make demand-test-down TARGET=showcase-immobilier
 ```
 
-Remplacez `site` par `dashboard` si nécessaire. Le mode test utilise le port réservé à la demande et ne lit pas les secrets de développement.
+Le serveur manuel reste actif jusqu’à Ctrl+C ou à son arrêt explicite. Après modification des sources, arrêtez-le puis lancez `make checks-image-rebuild`. La préparation simple (`make checks-image-prepare`) ne construit que si l’image manque.
+
+Les trois cibles techniques sont `showcase-immobilier`, `dashboard` et `client2-immobilier`. La dernière ne propose pas de prévisualisation de demande. Le port de test est commun aux cibles d’une demande : arrêtez la cible précédente avant de changer. Hors demande, le port par défaut est 19856, configurable par `WEBAPP_TEST_PORT`.
+
+Pour DEM-047, le proxy se nomme `gd-dem-047-showcase-immobilier-nginx-1` et le serveur de test `gd-dem-047-showcase-immobilier-runtime-server`. Un autre clone ne doit pas les reprendre. Avant migration, utilisez `demand-down` pour les anciennes prévisualisations et `demand-test-down` pour les anciennes fixtures, avec la cible concernée.
 
 ## Après un déplacement du worktree
 

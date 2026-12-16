@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import runtime_server
 from demand_environment import available, prepare, reserve, run
 from demand_worktree import git, open_demand
 
@@ -119,24 +120,25 @@ class DemandEnvironment(unittest.TestCase):
         self.assertEqual(first, prepare(self.first).read_text())
         self.assertEqual(env.stat().st_mode & 0o777, 0o600)
 
-    def test_commands_target_distinct_compose_projects(self):
+    @patch("demand_environment.project_present", return_value=False)
+    def test_commands_target_distinct_compose_projects(self, _present):
         webapp = self.first / 'webapp'
         webapp.mkdir()
         (webapp / '.env.example').write_text('COMPOSE_PROJECT_NAME=default\n')
         with patch('demand_environment.available', return_value=True):
             with patch('demand_environment.compose_run', return_value=0) as execute:
-                self.assertEqual(run(self.first, 'up', 'site'), 0)
+                self.assertEqual(run(self.first, 'up', 'showcase-immobilier'), 0)
                 site_calls = execute.call_args_list
                 execute.reset_mock()
                 self.assertEqual(run(self.first, 'up', 'dashboard'), 0)
                 dashboard_calls = execute.call_args_list
 
-        for calls, target in ((site_calls, 'site'), (dashboard_calls, 'dashboard')):
+        for calls, target in ((site_calls, 'showcase-immobilier'), (dashboard_calls, 'dashboard')):
             self.assertTrue(calls)
             for call in calls:
                 command = call.args[0]
                 project = command[command.index('--project-name') + 1]
-                self.assertTrue(project.endswith(f'-dem-101-{target}'))
+                self.assertEqual(project, f'gd-dem-101-{target}')
 
         site_environment = site_calls[0].args[2]
         dashboard_environment = dashboard_calls[0].args[2]
@@ -144,16 +146,32 @@ class DemandEnvironment(unittest.TestCase):
         self.assertNotEqual(site_environment['DASHBOARD_HOST'], dashboard_environment['DASHBOARD_HOST'])
 
     def test_fixture_mode_uses_reserved_port_and_separate_name(self):
-        with patch('demand_environment.available', return_value=True):
-            with patch('demand_environment.compose_run', return_value=0) as execute:
-                self.assertEqual(run(self.first, 'test-up', 'site'), 0)
-                self.assertEqual(run(self.second, 'test-up', 'dashboard'), 0)
-        first, second = execute.call_args_list
-        self.assertIn('GD_TARGET=showcase-immobilier', first.args[0])
-        self.assertIn('GD_TARGET=dashboard', second.args[0])
-        self.assertNotEqual(first.args[0][-1], second.args[0][-1])
-        self.assertNotEqual(first.args[0][-2], second.args[0][-2])
-        self.assertFalse((self.first / 'webapp/.env').exists())
+        for tree, demand, target in ((self.first, '101', 'showcase-immobilier'),
+                                     (self.second, '102', 'dashboard')):
+            with (patch.object(runtime_server, 'TREE', tree),
+                  patch.dict('os.environ', {'GD_TARGET': target}, clear=True),
+                  patch('demand_environment.available', return_value=True),
+                  patch('runtime_server.inspect_server', return_value=None),
+                  patch('runtime_server.available', return_value=True),
+                  patch('runtime_server.start', return_value=0) as start):
+                self.assertEqual(runtime_server.run('demand-test-up'), 0)
+                port = reserve(tree)['ports'][4]
+                self.assertEqual(start.call_args.args[2:], (
+                    f'gd-dem-{demand}-{target}-runtime-server', target, port, f'http://127.0.0.1:{port}'))
+                self.assertFalse((tree / 'webapp/.env').exists())
+
+    def test_shared_runtime_is_not_rebuilt_or_stopped(self):
+        with (patch.object(runtime_server, 'TREE', self.first),
+              patch.dict('os.environ', {}, clear=True),
+              patch('demand_environment.available', return_value=True),
+              patch('runtime_server.inspect_server', return_value={'Id': 'shared'}),
+              patch('runtime_server.ready', return_value=True),
+              patch('runtime_server.control', return_value=7) as control,
+              patch('runtime_server.start') as start, patch('runtime_server.docker') as docker):
+            self.assertEqual(runtime_server.run('runtime-tests-load'), 7)
+            control.assert_called_once_with('runtime-tests-load', f"http://127.0.0.1:{reserve(self.first)['ports'][4]}")
+            start.assert_not_called()
+            docker.assert_not_called()
 
     def test_occupied_local_port_is_not_available(self):
         with socket.socket() as listener:

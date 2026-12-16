@@ -113,7 +113,7 @@ run_runtime() {
   port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
   url="http://127.0.0.1:$port"
   fixture_name="$COMPOSE_PROJECT_NAME-$target"
-  setsid make checks-fixture-start "GD_TARGET=$target" "CHECKS_FIXTURE_NAME=$fixture_name" "WEBAPP_TEST_PORT=$port" \
+  setsid make _lane-test-up "TARGET=$target" "CHECKS_FIXTURE_NAME=$fixture_name" "WEBAPP_TEST_PORT=$port" \
     > "$run_dir/$target-fixture.log" 2>&1 3>&- 4>&- 9>&- &
   fixture_pid=$!
 
@@ -135,14 +135,14 @@ run_runtime() {
 
   local marker="$run_dir/$target.started" report=webapp/.tmp/playwright/report
   touch "$marker"
-  run_make runtime-tests-browser "GD_TARGET=$target" "WEBAPP_BASE_URL=$url" || status=1
+  run_make runtime-tests-browser "TARGET=$target" "WEBAPP_BASE_URL=$url" || status=1
   if [[ "$report/index.html" -nt "$marker" ]]; then
     cp -a -- "$report" "$run_dir/$target-playwright"
   else
     printf 'Rapport Chromium absent ou antérieur au contrôle : %s\n' "$target" >&2
     status=1
   fi
-  run_make runtime-tests-load "GD_TARGET=$target" "WEBAPP_BASE_URL=$url" LOAD_PROFILE=smoke || status=1
+  run_make runtime-tests-load "TARGET=$target" "WEBAPP_BASE_URL=$url" LOAD_PROFILE=smoke || status=1
   local load_dir load_report=0
   for load_dir in "$quality_dir/load/$target"-smoke-*; do
     if [[ "$load_dir" -nt "$marker" ]]; then
@@ -162,7 +162,7 @@ run_runtime() {
 echo 'CI locale : qualité, conventions, tests internes, SSR, Playwright et charge.'
 echo 'Exclusions : règles propres aux PR, publication des artefacts GitHub et SonarQube distant.'
 docker_started=1
-run_make checks-rebuild
+run_make checks-image-rebuild
 status=0
 run_make -k conventions-tests-docs internal-tests-verifiers internal-tests-demand-management \
   conventions-tests-architecture third-party-tests-security conventions-tests-frontend \
@@ -170,15 +170,15 @@ run_make -k conventions-tests-docs internal-tests-verifiers internal-tests-deman
   conventions-tests-script-setup conventions-tests-responsibilities conventions-tests-code-quality \
   conventions-tests-solid conventions-tests-guards conventions-tests-services \
   conventions-tests-webapp-code-duplication-composables conventions-tests-webapp-code-duplication-logic \
-  conventions-tests-webapp-code-duplication-templates GD_TARGET=showcase-immobilier || status=1
+  conventions-tests-webapp-code-duplication-templates TARGET=showcase-immobilier || status=1
 
 targets=(showcase-immobilier client2-immobilier dashboard)
 for target in "${targets[@]}"; do
   run_make -k third-party-tests-lint third-party-tests-format third-party-tests-types \
     conventions-tests-functions internal-tests-unit \
-    internal-tests-integration conventions-tests-contracts internal-tests-coverage "GD_TARGET=$target" || status=1
+    internal-tests-integration conventions-tests-contracts internal-tests-coverage "TARGET=$target" || status=1
 done
-run_make internal-tests-components GD_TARGET=dashboard || status=1
+run_make internal-tests-components TARGET=dashboard || status=1
 
 for target in "${targets[@]}"; do
   run_runtime "$target"
