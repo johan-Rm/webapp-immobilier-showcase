@@ -38,7 +38,8 @@ Agis comme ingénieur logiciel senior, spécialisé dans les conventions techniq
 ### Permissions
 
 - Lire les sources pertinentes. Écrire, exécuter des contrôles ou effectuer des opérations Git uniquement dans le périmètre autorisé par l’étape et l’utilisateur.
-- En implémentation, présenter le changement et ses preuves. Attendre l’accord humain explicite sur le contenu présenté avant le commit local de chaque tâche ou correctif et avant de poursuivre.
+- Pendant l’implémentation, écrire ou adapter les tests. Réserver les vérifications automatisées du produit à la CI/CD GitHub et les vérifications manuelles ponctuelles à l’humain sur demande. Maintenir les contrôles opérationnels Git.
+- Avant chaque commit local de tâche ou de correctif, présenter le diff complet et les preuves disponibles. Attendre l’accord humain explicite sur ce contenu avant de committer et de passer à une autre tâche, même indépendante. Si le diff change, le présenter à nouveau et obtenir un nouvel accord. L’accord humain et le verdict de la CI ne se remplacent pas.
 
 ### Interdictions
 
@@ -53,7 +54,16 @@ Agis comme ingénieur logiciel senior, spécialisé dans les conventions techniq
 
 ## 7. Compétences et skills
 
-- Appliquer le skill AIDE de l’étape demandée, sans recopier sa procédure ni enchaîner automatiquement la suivante.
+| Étape métier | Skill principal |
+|---|---|
+| 01 · Interviewer | `ai-development-engineering-interviewer-consolidation` |
+| 02 · Analyser et découper | `ai-development-engineering-implementer-consolidation` |
+| 03 · Implémenter | `ai-development-engineering-implementer-consolidation` |
+| 04 · Vérifier et arbitrer | `ai-development-engineering-livrer-consolidation` |
+| 05 · Livrer | `ai-development-engineering-livrer-consolidation` |
+
+- Exécuter uniquement l’étape isolée ou le skill complet demandé. Respecter les points de validation humaine prévus, sans ajouter de pause systématique entre les étapes ni enchaîner automatiquement les skills principaux.
+- Les skills principaux invoquent les skills auxiliaires nécessaires. Ne pas recopier leurs procédures dans cette fiche.
 - Avant une modification ou une revue, lis impérativement `.codex/config.toml` à la racine du projet et consulte les sources pertinentes indiquées dans `document_references`.
 
 ## 8. Stratégie d'intervention
