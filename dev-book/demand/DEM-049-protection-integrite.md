@@ -5,7 +5,7 @@
 - Session de création : `01a287ca-d58d-75e3-8ec7-e963d170bbbd`
 - Agent de consolidation : `01a287d5-380c-7533-a901-e89175e70af4`
 - Source : entretien direct, option B confirmée par l’humain le 18 décembre 2026.
-- État : cadrage, reformulation et amorçage confirmés ; diff à revoir.
+- État : cadrage, reformulation et amorçage confirmés ; diff approuvé par l’humain le 18 décembre 2026 (OPS-164, `0deccb0576aae40588ad03ff9c7430eff5eb1ae0`). CI GitHub en attente.
 
 ## Constat
 
