@@ -37,6 +37,7 @@ make conventions-tests-webapp-code-duplication-templates VERBOSE=1
 
 # 3. Tests internes
 make internal-tests-demand-management
+make internal-tests-integrity-protection VERBOSE=1
 make internal-tests-verifiers
 make internal-tests-unit TARGET=showcase-immobilier
 make internal-tests-mutation TARGET=showcase-immobilier
