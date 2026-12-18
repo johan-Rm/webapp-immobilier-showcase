@@ -71,3 +71,13 @@ une erreur fonctionnelle, une fixture absente ou un échec navigateur bloque.
 - **Charge locale** : utiliser une origine de boucle locale explicite et des fixtures isolées, sans écriture sur un backend réel. Refuser les redirections, les origines étrangères et les contenus inattendus. Borner utilisateurs, itérations, durée et processus ; arrêter uniquement les conteneurs du contrôle. Les erreurs fonctionnelles ou d’exécution bloquent. Les latences et le matériel sont documentés sans engagement de capacité de production ; tout budget nécessite une revue humaine.
 - **Charge SaaS** : la commande est inactive et ne lance aucune mesure. Le protocole est manuel, limité aux lectures métier sélectionnées via un BFF local, avec session protégée et rapports sans secrets ni contenus privés. Les temps ne distinguent pas Symfony du réseau et du BFF.
 - **Lighthouse** : vérifier l’URL finale et le contenu des pages SSR du serveur de test, avec des sessions fictives isolées pour les pages privées. Verrouiller les versions de Lighthouse et du navigateur. Refuser toute erreur d’exécution et toute catégorie ou mesure absente. Effectuer trois observations par route et profil, conserver les rapports bruts et présenter leurs médianes et conditions de mesure. Les scores restent informatifs tant qu’aucun budget n’a été approuvé ; arrêter uniquement les processus du contrôle.
+
+## Protection de l’intégrité
+
+`make internal-tests-integrity-protection` compare les commits de la branche courante depuis sa divergence avec `develop` local, sans filtre de site. Les changements non commités sont exclus. Un renommage compte comme suppression et ajout.
+
+Si la contribution touche `codebase-integrity/`, `AGENTS.md` à la racine ou `.github/agents/`, la branche `demands/DEM-NNN-sujet` doit correspondre à une seule demande de même identifiant dans la révision source. Déclarer dans cette demande la branche exacte et `Type : consolidation`. Sinon, le contrôle indique le motif et les chemins refusés. Sans changement protégé, il ne lit aucune demande.
+
+Pour les PR vers `develop`, le workflow AIDE utilise les SHA de la PR et le vérificateur de la base. Seule la PR interne d’introduction DEM-049 est dispensée si la base ne contient pas encore le script. Les autres erreurs Git bloquent le contrôle. Ce dispositif prévient les erreurs de périmètre, pas une fausse déclaration volontaire.
+
+Avec `VERBOSE=1`, la commande affiche les branches, le nombre de commits et de fichiers modifiés, les chemins protégés et le motif du verdict. Elle précise pourquoi la demande est ignorée ou indique son identifiant et son type lorsqu’ils sont disponibles.

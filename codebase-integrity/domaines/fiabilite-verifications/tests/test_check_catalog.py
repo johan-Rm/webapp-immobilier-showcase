@@ -22,7 +22,7 @@ class CatalogueTest(unittest.TestCase):
         names = re.findall(r'^  make ([a-z0-9-]+) —', manual, re.MULTILINE)
         expected = set(catalog.declared_targets(ROOT))
         displayed_tests = [name for name in names if name.startswith(catalog.PREFIXES)]
-        self.assertEqual(len(displayed_tests), 36)
+        self.assertEqual(len(displayed_tests), 37)
         self.assertEqual(len(names), len(set(names)))
         self.assertLessEqual(set(names), expected)
         for name in ('dev-playwright', 'preprod-check', 'checks-image-prepare', 'checks-image-rebuild'):

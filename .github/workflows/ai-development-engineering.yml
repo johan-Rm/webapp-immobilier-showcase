@@ -62,3 +62,30 @@ jobs:
               print(error, file=sys.stderr)
           sys.exit(bool(errors))
           PY
+  integrity-protection:
+    if: github.event_name == 'pull_request' && github.base_ref == 'develop'
+    runs-on: ubuntu-latest
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Vérifier les chemins protégés avec la règle de la base
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=codebase-integrity/domaines/construction-livraison/scripts/check_integrity_protection.py
+          entry=$(git ls-tree "$BASE_SHA" -- "$script")
+          if [[ -z "$entry" && "$SOURCE_REPO" == "$GITHUB_REPOSITORY" &&
+                "$GITHUB_HEAD_REF" == demands/DEM-049-protection-integrite ]]; then
+            git cat-file -e "$HEAD_SHA:$script"
+            echo "::notice::DEM-049 : introduction du vérificateur absent de la base, verdict dispensé."
+            exit 0
+          fi
+          git show "$BASE_SHA:$script" > "$RUNNER_TEMP/integrity.py"
+          python3 -I "$RUNNER_TEMP/integrity.py" --base "$BASE_SHA" --head "$HEAD_SHA" --branch="$GITHUB_HEAD_REF"

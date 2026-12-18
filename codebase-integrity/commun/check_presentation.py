@@ -174,6 +174,11 @@ META = {
         'Mesure la couverture Vitest Node et indique les sources non mesurables ainsi que les '
         'environnements non exécutés.',
     ),
+    'internal-tests-integrity-protection': Control(
+        'Demandes', 'Tests internes', 'Protection de l’intégrité', 'Git et Python 3', 'Bloquant',
+        'Réserve les changements des contrôles et des instructions des agents aux consolidations.',
+        'Historique Git complet et branche develop locale ; seuls les commits sont comparés.',
+    ),
     'internal-tests-demand-management': Control(
         'Demandes', 'Tests internes', 'Gestion des demandes', 'Python unittest', 'Bloquant',
         'Vérifie la création des worktrees, la gestion des environnements et la livraison des demandes '
@@ -366,7 +371,7 @@ def run(command, argv, env=None, report_root=None):
     if command.startswith('conventions-tests-webapp-code-duplication-'):
         target, profile = 'webapp', ''
     else:
-        target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers')
+        target = ('Codebase Integrity' if command in ('conventions-tests-docs', 'internal-tests-verifiers', 'internal-tests-integrity-protection')
                   else env.get('GD_TARGET') or 'showcase-immobilier')
         profile = env.get('PROFILE', '')
     control = META[command]
@@ -475,7 +480,8 @@ def run(command, argv, env=None, report_root=None):
             missing = str(error)
     raw = log.read_text(errors='replace')
     log.write_text(ANSI.sub('', raw))
-    for line in ([] if missing or verbose else details(raw, bool(code))):
+    concise = raw.splitlines() if command == 'internal-tests-integrity-protection' else details(raw, bool(code))
+    for line in ([] if missing or verbose else concise):
         say('DÉTAIL', line, 'gray')
     if command == 'conventions-tests-docs' and not verbose:
         for line in raw.splitlines():

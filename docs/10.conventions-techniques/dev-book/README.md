@@ -19,4 +19,4 @@ Chaque runbook est propre à une seule livraison. Aucune procédure générique 
 
 ### Absence de contrôle
 
-Il est interdit de tester le contenu ou la présence des fichiers du dev-book.
+Les fichiers du dev-book ne font l'objet d'aucun contrôle de conformité documentaire. Leurs métadonnées peuvent toutefois être utilisées pour déterminer les autorisations associées à une demande.

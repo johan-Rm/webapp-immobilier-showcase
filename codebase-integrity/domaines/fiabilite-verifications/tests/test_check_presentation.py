@@ -79,7 +79,7 @@ class PresentationTest(unittest.TestCase):
             self.assertIn('Information : source globale absente', output.getvalue())
 
     def test_transverse_commands_display_codebase_integrity_for_any_target(self):
-        for command in ('conventions-tests-docs', 'internal-tests-verifiers'):
+        for command in ('conventions-tests-docs', 'internal-tests-verifiers', 'internal-tests-integrity-protection'):
             for env in ({}, {'GD_TARGET': 'dashboard'}):
                 with self.subTest(command=command, env=env), tempfile.TemporaryDirectory() as directory:
                     output = io.StringIO()
